@@ -1,0 +1,4 @@
+q=13: g is symplectic; 50 representatives, orbit lengths [17], 850 points
+2380 totally isotropic lines; by number of points of the set: {5: 2380}
+equal to the set in the json file: True
+VERIFIED: the set printed in the paper is a 5-ovoid of W(3,13)

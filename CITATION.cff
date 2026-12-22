@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you cite this deposit, please cite the paper."
+title: "m-ovoids of W(3,q) with m odd for q ≡ 1 (mod 4): new examples, a classification for q = 9 and collineations, with a Lean 4 core"
+authors:
+  - family-names: Bald
+    given-names: Josh
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-22
+version: "1.0.0"
+repository-code: "https://github.com/jpbald93/m-ovoids-w3q-odd-m-examples-classification"
+license: CC-BY-4.0
+type: software
+abstract: >-
+  An m-ovoid of the symplectic generalised quadrangle W(3,q) is a set of
+  points meeting every totally isotropic line in exactly m points. For q
+  ≡ 1 (mod 4) we give a 5-ovoid of W(3,13) and a 7-ovoid of W(3,17),
+  computer-found and checked independently; in all three examples m =
+  (q+1)/2 − 2 and the stabiliser is cyclic of prime order 5, 17, 29. In
+  W(3,13) only m = 3, 11 remain open to our knowledge, and in W(3,17) only
+  m = 3, 5, 13, 15. We show by a complete computer enumeration that, up to
+  equivalence, W(3,9) has exactly six 3-ovoids with an automorphism of
+  order 5, and we describe the sets invariant under the group of order
+  (q+1)/2 that fixes a hyperbolic line pointwise by an array of zeros and
+  ones with q+1 rows and 2(q−1) columns. The searches were guided by
+  results on the collineations that can stabilise an m-ovoid: an involution
+  in PGSp(4,q) stabilising an m-ovoid with m odd forces m = (q+1)/2, an
+  element of order p stabilising a non-trivial m-ovoid forces m = (p+1)/2,
+  semisimple elements of odd prime order give congruences for m, and an
+  m-ovoid invariant under the cyclic group of order (q²+1)/2 has m even or
+  m = (q+1)/2. In the language of regular systems, the examples give
+  m-regular systems of Q(4,q) with m odd and 2m-regular systems of the Klein
+  quadric Q+(5,q) with 2m = 6, 10, 14. The counting and congruence core is
+  formalised in Lean 4 for an abstract counting frame with the axioms of a
+  generalised quadrangle of order (q,q); no Lean instance of W(3,q) is
+  constructed. The deposit carries the paper in house format, the Lean
+  project and its battery records, the independent checkers, the
+  reproduction of the author's supplement, the prior-art gate, the layer 13
+  blind re-formalisation, and the overlapping vendor reviews with their
+  triage.

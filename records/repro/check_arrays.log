@@ -1,0 +1,7 @@
+class 1: 54 orbits, 246 points; 3-ovoid on all 820 t.i. lines: True; equal to c1_q9_class1.sol: True
+class 2: 54 orbits, 246 points; 3-ovoid on all 820 t.i. lines: True; equal to c1_q9_class2.sol: True
+class 3: 54 orbits, 246 points; 3-ovoid on all 820 t.i. lines: True; equal to c1_q9_class3.sol: True
+class 4: 54 orbits, 246 points; 3-ovoid on all 820 t.i. lines: True; equal to c1_q9_class4.sol: True
+class 5: 54 orbits, 246 points; 3-ovoid on all 820 t.i. lines: True; equal to c1_q9_class5.sol: True
+class 6: 54 orbits, 246 points; 3-ovoid on all 820 t.i. lines: True; equal to c1_q9_class6.sol: True
+VERIFIED: the six arrays printed in the paper are 3-ovoids of W(3,9)

@@ -1,0 +1,8 @@
+classify9_A2.json : case A2 , status OPTIMAL , complete: True , 6 solutions
+ hyperbolic lines [321, 885, 1320, 1590] ; nauty key 5b652671 ; in the six classes: True ; stabiliser order 5
+ hyperbolic lines [351, 815, 1330, 1650] ; nauty key f63fa940 ; in the six classes: True ; stabiliser order 5
+ hyperbolic lines [306, 935, 1255, 1650] ; nauty key 557a8214 ; in the six classes: True ; stabiliser order 5
+ hyperbolic lines [291, 935, 1390, 1410] ; nauty key 16b21734 ; in the six classes: True ; stabiliser order 5
+ hyperbolic lines [331, 865, 1310, 1630] ; nauty key 259ec767 ; in the six classes: True ; stabiliser order 5
+ hyperbolic lines [361, 755, 1480, 1450] ; nauty key 8eb70a76 ; in the six classes: True ; stabiliser order 5
+pairwise inequivalent and all in the six classes: True

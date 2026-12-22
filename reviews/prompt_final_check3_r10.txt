@@ -1,0 +1,25 @@
+You raised H4 on the r10 layer-8 text: the carried-over-records parenthetical had been inserted mid-phrase in the report.md note. The note was rewritten. Check only that the sentences now read correctly and that the facts match your earlier check (42 jobs, 2 skipped, 40 searched; repair adds only the two binder slots in memory, harness file unchanged). Answer 'H4 — OK / ISSUE: <one sentence>' and one line '**Verdict: accept | minor revision**'.
+
+## Note on the layer-8 pass (2026-12-22)
+
+The first battery run (see report.log) was interrupted during step 2b after 2 of the 42 statements
+(`colSum_split` SAT-CERTIFIED, `array_row_total` unresolved; kept as results_first_pass_partial.jsonl).
+The remaining 40 statements were searched on 2026-12-22 01:27–02:04 UTC at the same commit `fe38dea` in a
+git worktree `movoidb_lean_l8` whose six module files have the same SHA-256 as the battery files
+(Frame 2b864541, Congruence 472efd7e, Arrays a9d70f92, Bridge e09a6578, Orbit fc5710d2, Regular b1e6562b),
+with the same harness copy (`lc_mod.py`, OUT=l8run, SAT_BUDGET=60000, TRIES=3, local model qwen3:32b).
+The two first-pass records were carried over, not re-run: the harness logged `step2b jobs: 42` and skipped
+the two existing records. Logs: layer8_completion_20261222.log; per-statement status and the Frame-binder
+column are in `layer8_statements.tsv`.
+
+In the completion pass the statement builder had missed the two auto-implicit binders `{m : ℕ}` `{O : Finset G.Pt}`
+of `erase_card`, whose existential statement failed to elaborate (`stmt-invalid`). The repair run
+(layer8_erase_fix_20261222.log) adds only those two binder slots to the `erase_card` statement in memory —
+the harness file is unchanged — after which the statement elaborates and the witness search reports
+`unresolved`.
+
+Final layer 8: 12 SAT-CERTIFIED (`root_identity_zero`, `root_identity_one` by a deterministic witness;
+`colSum_split`, `inv_I1_arith`, `inv_I2_arith`, `root_group_conclusion`, `type4_congr`, `type22_minus`,
+`ss_S1_congr`, `ss_S3_congr`, `ss_C2_dvd`, `card_modEq_fixed` by a model-proposed witness that Lean
+accepted), 30 unresolved (26 of them carry a `G : Frame q` binder), 0 statement-invalid.
+

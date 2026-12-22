@@ -1,0 +1,5 @@
+group induced by N(H) on the 172 labels: order 5760 (expected 5760)
+orbits of 4-subsets of l1 have sizes [30, 180]
+case A1: A=[2, 5, 6, 7, 8, 9], orbits of l2: []; stabiliser of the case in N(H)/H has order 192
+case A1: status INFEASIBLE after 456 s; 0 solutions; enumeration complete: True
+different invariants: 0

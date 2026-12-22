@@ -1,0 +1,11 @@
+frozen_r7_at 2026-12-22T01:05:15Z
+frozen_after Fable 5.2 review of r5 (round 6) and r6 re-reviews (Astra r6, Fable delta r6)
+lean_commit 8082858424503f02081667120217604d9051f615
+battery_pin fe38dea0a1cf08e6fb4c48cbe856b3b40675c29d
+d1476efccc2b18ee3301a6c5c6f2be7467f0246d53e0e60444c956a65d52c3a6  PAPER.md
+7ec392547e848e24850d17de2fd44417e229538f38d9be07fa8fabc42dc531e8  paper.pdf
+eae39c1d6e7b54a69407f96426e0ee12d2ed8b405c33eef3f3e40e5fd27e5383  paper.tex
+17baf047a62a6bdf4ad7acfc38cbb4841b461ebbde5af956b629c9bf6d104ebe  VERIFICATION.md
+f1d6664bc0fd6f3cba4e0ee6f6c0a24fcaafcb5ff7cbce0074140132a8c02ea0  STATEMENT_SHEET.md
+0199c582422919623a55f63778c8e7078977703704cb089d5b4a228c73f0fc51  REVIEW_TRIAGE.md
+43f6773eb5300593fe04793390828ff3372e8ddb31c72ef059a672074a8e6406  reviews/prompt_full_r7.txt

@@ -1,0 +1,5 @@
+drop: sat|2b864541218306eb4b058c2d3eef846530c409a33882170cf8db095bcc5ab89b|erase_card stmt-invalid
+old binders: ' (hO : G.IsMOvoid m O) {l : G.Line} (P : G.Pt) (hl : G.on P l) '
+stmt before: ∃ (q : ℕ) (G : Frame q) (hO : G.IsMOvoid m O) (l : G.Line) (P : G.Pt) (hl : G.on P l), True
+stmt after : ∃ (q : ℕ) (G : Frame q) (m : ℕ) (O : Finset G.Pt) (hO : G.IsMOvoid m O) (l : G.Line) (P : G.Pt) (hl : G.on P l), True
+DONE

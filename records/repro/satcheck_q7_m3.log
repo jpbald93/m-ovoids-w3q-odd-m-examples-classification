@@ -1,0 +1,2 @@
+q=7 m=3 class Irr (5, 0, 0, 0) matrix [[5, 3, 5, 5], [4, 5, 3, 2], [6, 5, 3, 3], [3, 4, 0, 2]]: orbits 80, clauses 4840, CaDiCaL says UNSAT in 1.3 s
+q=7 m=3 class S1 (3, 10, 16, 2) matrix [[2, 0, 0, 0], [0, 4, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]: orbits 140, clauses 8768, CaDiCaL says UNSAT in 90.6 s

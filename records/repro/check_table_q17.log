@@ -1,0 +1,4 @@
+q=17: g is symplectic; 70 representatives, orbit lengths [29], 2030 points
+5220 totally isotropic lines; by number of points of the set: {7: 5220}
+equal to the set in the json file: True
+VERIFIED: the set printed in the paper is a 7-ovoid of W(3,17)

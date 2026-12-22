@@ -1,0 +1,2 @@
+ok: gpt-6.2-astra -> REVIEW_ASTRA_R7.md (9701 chars, 109s) usage={'prompt_tokens': 67457, 'completion_tokens': 6102, 'total_tokens': 73559, 'prompt_tokens_details': {'cached_tokens': 0}}
+rc=0

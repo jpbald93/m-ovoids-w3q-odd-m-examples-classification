@@ -1,0 +1,124 @@
+You reviewed revision r9 of this mathematics paper (PaperMOvoidB) and accepted it. Nothing in the mathematics, the numbered statements, the Lean sources, the tables or the other sections changed. One verification record was completed and the two sentences that report it were rewritten.
+
+What happened: in the r9 text the layer-8 satisfiability audit (a witness search: for each Lean theorem it asks Lean to certify an existential statement "exists the bound variables, True", i.e. that the hypotheses are jointly satisfiable) had been stopped after 2 of 42 statements and was reported as a coverage hole. The author (on the requester's instruction) completed the pass on the remaining 40 statements: same commit fe38dea, a git worktree whose six module files have identical SHA-256, same harness copy (`lc_mod.py`, temperature 0.3, local model qwen3:32b, 3 tries), run 2026-12-22 01:27-02:04 UTC. One harness artefact was repaired: for `erase_card` the statement builder had missed the two auto-implicit binders `{m : ℕ}` `{O : Finset G.Pt}`, so its constructed statement failed to elaborate (`stmt-invalid`); with the two binders added the statement elaborates and the search reports `unresolved`.
+
+Changed text (unified diff of PAPER.md r9 -> r10; only +/- lines shown):
+=== PAPER.md diff ===
+--- deposit/PaperMOvoidB-deposit/PAPER.md	2026-12-21 20:09:42.041337887 -0500
++++ PAPER.md	2026-12-21 21:06:14.128881104 -0500
+@@ -479,7 +479,7 @@
+-| satisfiability (layer 8; run at `fe38dea`) | partial: the local-model witness pass was stopped after 2 of the 42 statements — `colSum_split` SAT-CERTIFIED, `array_row_total` unresolved; the other 40 statements were not audited (a coverage hole, not a pass) |
++| satisfiability (layer 8; run at `fe38dea`) | all 42 statements were searched in the completed pass (a proposed witness is accepted only if Lean certifies the existential statement built by the harness): 12 SAT-CERTIFIED (`root_identity_zero`, `root_identity_one` by a deterministic witness; `colSum_split`, `inv_I1_arith`, `inv_I2_arith`, `root_group_conclusion`, `type4_congr`, `type22_minus`, `ss_S1_congr`, `ss_S3_congr`, `ss_C2_dvd`, `card_modEq_fixed` by a model-proposed witness checked by Lean), 30 unresolved, 0 statement-invalid. Of the 30 unresolved, 26 carry a `G : Frame q` binder (the development contains no term of this type) and four do not (`array_row_total`, `array_total_size`, `inv_mem_of_mem`, and `type4_nontrivial`, whose conclusion is `False`); unresolved is recorded as unresolved, not as a pass |
+
+=== VERIFICATION.md diff ===
+--- deposit/PaperMOvoidB-deposit/VERIFICATION.md	2026-12-21 20:09:54.781176407 -0500
++++ VERIFICATION.md	2026-12-21 21:06:14.129309705 -0500
+@@ -19,7 +19,7 @@
+-| satisfiability (layer 8) | only 2 of the 42 statements were processed before the local-model witness pass was stopped on the loaded host: `colSum_split` SAT-CERTIFIED (witness proposed by the local model and checked by Lean), `array_row_total` unresolved; no statement-invalid. The remaining 40 statements were **not audited**; this is a coverage hole, not a pass |
++| satisfiability (layer 8) | all 42 statements were searched in the completed pass (2026-12-22; the 23:24 UTC pass had stopped after 2; logs `records/battery_fe38dea/layer8_completion_20261222.log`, `layer8_erase_fix_20261222.log`; note in `report.md`): 12 SAT-CERTIFIED — `root_identity_zero`, `root_identity_one` by a deterministic witness; `colSum_split`, `inv_I1_arith`, `inv_I2_arith`, `root_group_conclusion`, `type4_congr`, `type22_minus`, `ss_S1_congr`, `ss_S3_congr`, `ss_C2_dvd`, `card_modEq_fixed` by a witness proposed by the local model and checked by Lean — 30 unresolved, 0 statement-invalid. 26 of the 30 unresolved carry a `G : Frame q` binder (no term of this type is constructed in the development); the four others are `array_row_total`, `array_total_size`, `inv_mem_of_mem` and `type4_nontrivial` (hypotheses expected to be unsatisfiable, conclusion `False`). Unresolved is recorded as unresolved, not as a pass |
+@@ -92,7 +92,7 @@
+-is not a proof), layer 8 is a witness search and was only partly run (2 of 42 statements), and none of
++is not a proof), layer 8 is a witness search (its completed pass certifies 12 of the 42 statements and records 30 unresolved, 26 of them with a `G : Frame q` binder), and none of
+
+Raw records of the completed pass (verbatim):
+=== records/battery_fe38dea/summary.md ===
+# Lean statement audit (compute host)
+
+Generated 2026-12-22 02:04 UTC
+
+## TOTAL (per repo, duplicates counted in each repo)
+{"thm": 42, "mut": 98, "killed": 97, "surv": 1, "tout": 0, "contra": 0, "sat": 12, "unres": 30, "nohyp": 0, "invalid": 0}
+
+Baseline failures (files skipped): 0
+
+## movoidb_lean
+- theorems: 42
+- step 1 mutants: 98 | killed 97 | killed-timeout 0 | SURVIVED 1 | unattributed 0
+- step 2a contradiction probe: CONTRADICTORY 0 | ok 29 | no-hyp 13 | invalid 0 | timeout 0
+- step 2b satisfiable: CERTIFIED 12 | unresolved 30 | stmt-invalid 0 | llm-error 0
+- step 2b+ satisfiable by linked hand-written witness (separate from CERTIFIED): 0 [0 of them not certified by step 2b] | rejected claims 0
+  - SURVIVED detail: 
+  - SURVIVOR `type4_nontrivial` [False->True@1]: `False` -> `True`
+  - needs manual satisfiability check: `array_row_total` (unresolved)
+  - needs manual satisfiability check: `bridge_IsMOvoid` (unresolved)
+  - needs manual satisfiability check: `bridge_linePts` (unresolved)
+  - needs manual satisfiability check: `array_total_size` (unresolved)
+  - needs manual satisfiability check: `bridge_colPts` (unresolved)
+  - needs manual satisfiability check: `bridge_nP_eq` (unresolved)
+  - needs manual satisfiability check: `bridge_hyp_sum` (unresolved)
+  - needs manual satisfiability check: `bridge_fixed_line_ti` (unresolved)
+  - needs manual satisfiability check: `bridge_regCount` (unresolved)
+  - needs manual satisfiability check: `fixed_line_ti` (unresolved)
+  - needs manual satisfiability check: `fixed_line_hyp` (unresolved)
+  - needs manual satisfiability check: `fixed_pair_congr` (unresolved)
+  - needs manual satisfiability check: `inv_caseF_even` (unresolved)
+  - needs manual satisfiability check: `type4_nontrivial` (unresolved)
+  - needs manual satisfiability check: `ss_C1_congr` (unresolved)
+  - needs manual satisfiability check: `ss_C3_dvd` (unresolved)
+  - needs manual satisfiability check: `mem_linePts` (unresolved)
+  - needs manual satisfiability check: `mem_linesThrough` (unresolved)
+  - needs manual satisfiability check: `mem_colPts` (unresolved)
+  - needs manual satisfiability check: `mem_erase_inter` (unresolved)
+  - needs manual satisfiability check: `linePts_card` (unresolved)
+  - needs manual satisfiability check: `linesThrough_card` (unresolved)
+  - needs manual satisfiability check: `sum_lines_card_eq` (unresolved)
+  - needs manual satisfiability check: `ovoid_size` (unresolved)
+  - needs manual satisfiability check: `colPts_eq_union` (unresolved)
+  - needs manual satisfiability check: `nP_eq` (unresolved)
+  - needs manual satisfiability check: `hyp_sum` (unresolved)
+  - needs manual satisfiability check: `inv_mem_of_mem` (unresolved)
+  - needs manual satisfiability check: `klein_regular` (unresolved)
+  - needs manual satisfiability check: `erase_card` (unresolved)
+  - no mutants generated (manual look): inv_caseF_even, inv_mem_of_mem, mem_colPts, mem_linePts, mem_linesThrough, ss_C2_dvd, ss_C3_dvd
+
+
+
+=== note added to records/battery_fe38dea/report.md ===
+## Note on the layer-8 pass (2026-12-22)
+
+The first battery run (see report.log) was interrupted during step 2b after 2 of the 42 statements
+(`colSum_split` SAT-CERTIFIED, `array_row_total` unresolved; kept as results_first_pass_partial.jsonl).
+The remaining 40 statements were searched on 2026-12-22 01:27–02:04 UTC at the same commit `fe38dea` in a
+git worktree `movoidb_lean_l8` whose six module files have the same SHA-256 as the battery files
+(Frame 2b864541, Congruence 472efd7e, Arrays a9d70f92, Bridge e09a6578, Orbit fc5710d2, Regular b1e6562b),
+with the same harness copy (`lc_mod.py`, OUT=l8run, SAT_BUDGET=60000, TRIES=3, local model qwen3:32b).
+Log: layer8_completion_20261222.log. In the first pass the statement builder had missed the two
+auto-implicit binders `{m : ℕ}` `{O : Finset G.Pt}` of `erase_card`, whose existential statement failed
+to elaborate (`stmt-invalid`); with the two binders added the statement elaborates and the witness search
+reports `unresolved` (layer8_erase_fix_20261222.log). Final layer 8: 12 SAT-CERTIFIED (`root_identity_zero`,
+`root_identity_one` by a deterministic witness; `colSum_split`, `inv_I1_arith`, `inv_I2_arith`,
+`root_group_conclusion`, `type4_congr`, `type22_minus`, `ss_S1_congr`, `ss_S3_congr`, `ss_C2_dvd`,
+`card_modEq_fixed` by a model-proposed witness that Lean accepted), 30 unresolved (26 of them carry a
+`G : Frame q` binder), 0 statement-invalid.
+
+LEANCHECK DONE Mon Dec 21 11:36:02 PM UTC 2026
+
+
+=== records/battery_fe38dea/layer8_completion_20261222.log ===
+2026-12-22 01:27:22 unique files 6, unique theorems 42, repos 1
+2026-12-22 01:27:22 baseline: 6 ok of 6
+2026-12-22 01:27:22 step1+2a jobs: 140
+2026-12-22 01:27:22 step 1 + 2a done; summary written
+2026-12-22 01:27:22 step2b jobs: 42
+2026-12-22 01:33:59 step2b 10/42
+2026-12-22 01:44:14 step2b 20/42
+2026-12-22 01:54:16 step2b 30/42
+2026-12-22 02:02:20 step2b 40/42
+2026-12-22 02:02:51 layer 8b: 0 witness links, 0 rejected claims
+2026-12-22 02:02:51 ALL DONE
+
+
+=== records/battery_fe38dea/layer8_erase_fix_20261222.log ===
+drop: sat|2b864541218306eb4b058c2d3eef846530c409a33882170cf8db095bcc5ab89b|erase_card stmt-invalid
+old binders: ' (hO : G.IsMOvoid m O) {l : G.Line} (P : G.Pt) (hl : G.on P l) '
+stmt before: ∃ (q : ℕ) (G : Frame q) (hO : G.IsMOvoid m O) (l : G.Line) (P : G.Pt) (hl : G.on P l), True
+stmt after : ∃ (q : ℕ) (G : Frame q) (m : ℕ) (O : Finset G.Pt) (hO : G.IsMOvoid m O) (l : G.Line) (P : G.Pt) (hl : G.on P l), True
+DONE
+
+
+Check only the changed text and the numbers it quotes against these records. Answer:
+(A) Does the new §13 table row in PAPER.md, and the new layer-8 row and interpretation-gap sentence in VERIFICATION.md, state the record accurately (12 SAT-CERTIFIED — 2 deterministic, 10 model-proposed-witness-checked-by-Lean; 30 unresolved; 26 of the 30 carry a `G : Frame q` binder; the four others are `array_row_total`, `array_total_size`, `inv_mem_of_mem`, `type4_nontrivial`)? Is any claim overstated (e.g. "certified" = hypotheses jointly satisfiable, not a proof of the theorem; "unresolved" not a pass; the Frame-binder explanation)?
+(B) Does the change introduce any inconsistency with the rest of §13 or VERIFICATION.md (e.g. the sentence "no satisfiability witness for `Frame q` is given", the "What not proved in Lean" paragraph, the layer-8b row, the interpretation-gap paragraph), or any new overclaim about coverage?
+(C) Any wording defect in the changed sentences (a wrong number, a wrong noun, a misleading clause, a missing qualifier)?
+
+Output format: first line `**Verdict: accept | minor revision | major revision**` and one sentence; then a numbered list `**E<n>. -> OK | ISSUE**: <one or two terse sentences>`. Do not re-review unchanged text; do not introduce new review topics; do not invent problems; do not praise.

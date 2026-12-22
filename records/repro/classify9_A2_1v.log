@@ -1,0 +1,17 @@
+group induced by N(H) on the 172 labels: order 5760 (expected 5760)
+orbits of 4-subsets of l1 have sizes [30, 180]
+case A2: A=[0, 2, 4, 6, 7, 8], orbits of l2: []; stabiliser of the case in N(H)/H has order 32
+  solution 1 after 5 s
+  solution 2 after 9 s
+  solution 3 after 369 s
+  solution 4 after 416 s
+  solution 5 after 592 s
+  solution 6 after 937 s
+case A2: status OPTIMAL after 1148 s; 6 solutions; enumeration complete: True
+  3-ovoid: True ; hyperbolic lines by intersection: [331, 865, 1310, 1630]
+  3-ovoid: True ; hyperbolic lines by intersection: [306, 935, 1255, 1650]
+  3-ovoid: True ; hyperbolic lines by intersection: [291, 935, 1390, 1410]
+  3-ovoid: True ; hyperbolic lines by intersection: [321, 885, 1320, 1590]
+  3-ovoid: True ; hyperbolic lines by intersection: [351, 815, 1330, 1650]
+  3-ovoid: True ; hyperbolic lines by intersection: [361, 755, 1480, 1450]
+different invariants: 6

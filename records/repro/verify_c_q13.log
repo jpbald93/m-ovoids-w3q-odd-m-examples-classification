@@ -1,0 +1,3 @@
+q=13 m=5: 850 distinct points read (0 repeated), expected 850
+2380 points of PG(3,13); 33320 (point, t.i. line) incidences visited, i.e. 2380 t.i. lines; counts: 5:2380
+VERIFIED: the set is a 5-ovoid of W(3,13)

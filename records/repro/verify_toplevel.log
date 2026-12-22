@@ -1,0 +1,7 @@
+eps = 0 : lhs-rhs = m*q*(-m*q + 3*m + q**2 - 2*q - 1)
+eps = 1 : lhs-rhs = q*(-m + q + 1)*(m*q - 3*m + 2)
+ovoid_q3_m2.txt size 20 | plane sections: True | hyperbolic pairs sum to 2m: True | plane moments: True | distribution of |l∩O| over hyperbolic lines: {0: 10, 1: 20, 2: 30, 3: 20, 4: 10}
+ovoid_q5_m2.txt size 52 | plane sections: True | hyperbolic pairs sum to 2m: True | plane moments: True | distribution of |l∩O| over hyperbolic lines: {0: 88, 1: 168, 2: 138, 3: 168, 4: 88}
+ovoid_q5_m3.txt size 78 | plane sections: True | hyperbolic pairs sum to 2m: True | plane moments: True | distribution of |l∩O| over hyperbolic lines: {0: 16, 1: 72, 2: 153, 3: 168, 4: 153, 5: 72, 6: 16}
+ovoid_q7_m2.txt size 100 | plane sections: True | hyperbolic pairs sum to 2m: True | plane moments: True | distribution of |l∩O| over hyperbolic lines: {0: 388, 1: 548, 2: 578, 3: 548, 4: 388}
+ovoid_q7_m4.txt size 200 | plane sections: True | hyperbolic pairs sum to 2m: True | plane moments: True | distribution of |l∩O| over hyperbolic lines: {0: 10, 1: 97, 2: 314, 3: 511, 4: 586, 5: 511, 6: 314, 7: 97, 8: 10}

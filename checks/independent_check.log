@@ -1,0 +1,22 @@
+q=13: 2380 points, 2380 totally isotropic lines
+  g symplectic; projective order 17 in PGSp(4,13); g^17 = -I; no smaller power is scalar
+  140 orbits of length 17
+  50 table words parsed
+  union of the 50 orbits: 850 points; t.i. lines by intersection size {5: 2380}
+q=17: 5220 points, 5220 totally isotropic lines
+  g symplectic; projective order 29 in PGSp(4,17); g^29 = +I; no smaller power is scalar
+  180 orbits of length 29
+  70 table words parsed
+  union of the 70 orbits: 2030 points; t.i. lines by intersection size {7: 5220}
+model q=9: 720 pairs (alpha,beta), 144 distinct pair equations, 20 row equations, 164 distinct equations in total, rank 91 over F_1000003
+all six arrays: row equations and all 720 pair equations hold; 246 points each
+independent geometry of W(3,9) in the model E+E: 820 points, 820 t.i. lines, 6642 hyperbolic lines
+hyperbolic-line distributions (0,1,2,3 points) of the six arrays:
+  class 1 (paper numbering): (351, 815, 1330, 1650); equal to the paper list (351, 815, 1330, 1650): True
+  class 2 (paper numbering): (321, 885, 1320, 1590); equal to the paper list (321, 885, 1320, 1590): True
+  class 3 (paper numbering): (291, 935, 1390, 1410); equal to the paper list (291, 935, 1390, 1410): True
+  class 4 (paper numbering): (306, 935, 1255, 1650); equal to the paper list (306, 935, 1255, 1650): True
+  class 5 (paper numbering): (331, 865, 1310, 1630); equal to the paper list (331, 865, 1310, 1630): True
+  class 6 (paper numbering): (361, 755, 1480, 1450); equal to the paper list (361, 755, 1480, 1450): True
+INDEPENDENT CHECK OK
+EXIT=0

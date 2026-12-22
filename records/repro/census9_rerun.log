@@ -1,0 +1,19 @@
+50 solutions; 6 invariants
+100 solutions; 6 invariants
+150 solutions; 6 invariants
+200 solutions; 6 invariants
+250 solutions; 6 invariants
+300 solutions; 6 invariants
+350 solutions; 6 invariants
+400 solutions; 6 invariants
+450 solutions; 6 invariants
+500 solutions; 6 invariants
+550 solutions; 6 invariants
+seeds 1..600: 598 solutions (all verified 3-ovoids), 2 runs without a solution
+(number of points of l1 in O, number of H-orbits of l2 in O): {(6, 0): 598}
+  hyperbolic lines meeting O in 0,1,2,3 points: (306, 935, 1255, 1650): 109 solutions  [class 4]
+  hyperbolic lines meeting O in 0,1,2,3 points: (291, 935, 1390, 1410): 108 solutions  [class 3]
+  hyperbolic lines meeting O in 0,1,2,3 points: (331, 865, 1310, 1630): 103 solutions  [class 5]
+  hyperbolic lines meeting O in 0,1,2,3 points: (351, 815, 1330, 1650): 96 solutions  [class 1 (Theorem 8.5)]
+  hyperbolic lines meeting O in 0,1,2,3 points: (361, 755, 1480, 1450): 91 solutions  [class 6]
+  hyperbolic lines meeting O in 0,1,2,3 points: (321, 885, 1320, 1590): 91 solutions  [class 2]

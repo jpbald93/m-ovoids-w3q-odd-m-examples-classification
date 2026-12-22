@@ -1,0 +1,1837 @@
+You are reviewing a mathematics paper for a strict, careful referee report. Read everything below and then write the report only (no preamble).
+
+This is a full review of the current revision of the paper: the whole text below is the revision under review.
+
+THE PAPER (Markdown, house format):
+
+# m-ovoids of W(3,q) with m odd for q ≡ 1 (mod 4): new examples, a classification for q = 9 and collineations, with a Lean 4 core
+
+*Final version, 2026-12-21. House format of the author's manuscript of 20 December 2026. Prior-art gate, supplement reproduction, Lean battery (layers 1–9), two independent full-remit reviews (layer 12) and blind re-formalisation (layer 13) applied. The Lean pin is `fe38dea`; the deposit is pinned by its SHA256SUMS.*
+
+## Abstract
+
+An m-ovoid of the symplectic generalised quadrangle W(3,q) is a set of points meeting every totally isotropic line in exactly m points. For q odd, m-ovoids are known for every even m and for m = (q+1)/2, and there is none with m odd when q ≡ 3 (mod 4). For q ≡ 1 (mod 4) the first m-ovoid with m odd and m ≠ (q+1)/2, a 3-ovoid of W(3,9), was given in a companion paper. Here we study this case. We give a 5-ovoid of W(3,13) and a 7-ovoid of W(3,17), found by computer and checked by independent programs; in all three examples m = (q+1)/2 − 2 and the stabiliser is cyclic of prime order 5, 17, 29. In W(3,13) only m = 3, 11 remain open, and in W(3,17) only m = 3, 5, 13, 15. We show by a complete computer enumeration that, up to equivalence, W(3,9) has exactly six 3-ovoids with an automorphism of order 5, and we describe the sets invariant under the group of order (q+1)/2 that fixes a hyperbolic line pointwise as arrays of zeros and ones with q+1 rows and 2(q−1) columns. The searches were guided by results on the collineations that can stabilise an m-ovoid: an involution stabilising an m-ovoid with m odd forces m = (q+1)/2, for q prime an element of order q forces m = (q+1)/2, semisimple elements of odd prime order give congruences for m, and an m-ovoid invariant under the cyclic group of order (q²+1)/2 has m even or m = (q+1)/2. For W(3,9) an m-ovoid invariant under a transvection has 3 ≤ m ≤ 7. In the language of regular systems, the examples give m-regular systems of Q(4,q) with m odd and 2m-regular systems of the Klein quadric Q+(5,q) with 2m = 6, 10, 14. The counting and congruence core is formalised in Lean 4.
+
+## 1. Introduction
+
+Let q be a prime power and let W(3,q) be the generalised quadrangle of the points of PG(3,q) and the lines that are totally isotropic (t.i.) for a non-degenerate alternating form B on V = GF(q)⁴. An *m-ovoid* of W(3,q) is a set O of points meeting every t.i. line in exactly m points; then |O| = m(q²+1). The notion is due to Thas [14]; m-ovoids and tight sets are the two kinds of intriguing sets of a generalised quadrangle [4, 3]. The complement of an m-ovoid is a (q+1−m)-ovoid; the empty set and the whole point set are the trivial m-ovoids (m = 0 and m = q+1). For q even, W(3,q) has ovoids and m-ovoids for every m [6]. For q odd there is no ovoid (m = 1) [11, 3.4.1], the point set can be partitioned into 2-ovoids, so that m-ovoids exist for every even m [4], and there are (q+1)/2-ovoids [6, 4].
+
+Bamberg, Law and Penttila ask whether there is a 3-ovoid of W(3,q) for an odd prime power q > 5 [4, Section 9], and Feng, Wang and Xiang describe the existence problem for m ≥ 2 as wide open [9]; the later papers we read [9, 8, 5] report no m-ovoid of W(3,q), q odd, with m odd and m ≠ (q+1)/2. In the companion paper [2] it is shown that W(3,q) has no m-ovoid with m odd when q ≡ 3 (mod 4) [2, Theorem 1.1], and a 3-ovoid of W(3,9) is given [2, Theorem 1.2]. So the open values are the odd m with 3 ≤ m ≤ q−2 and m ≠ (q+1)/2 for q ≡ 1 (mod 4). This paper is about that case. Section 12 says what our search of the literature covered.
+
+### 1.1 The results
+
+**Theorem 1.1** (*computer-assisted; (a) reproduced computation + solver output; (b) reproduced computation; (c) reproduced computation*). (a) Up to the automorphism group of W(3,9) there are exactly six 3-ovoids of W(3,9) that admit an automorphism of order 5. Each of them has a stabiliser of order 5. (b) The generalised quadrangle W(3,13) has a 5-ovoid, and hence a 9-ovoid. It has an m-ovoid for every m with 2 ≤ m ≤ 12 except possibly m = 3 and m = 11. (c) The generalised quadrangle W(3,17) has a 7-ovoid, and hence an 11-ovoid. It has an m-ovoid for every m with 2 ≤ m ≤ 16 except possibly m ∈ {3, 5, 13, 15}.
+
+These are Theorems 9.2, 8.2 and 8.4; in the last two the sets are written down, and the six sets of (a) are in Table 7. One of the six is the 3-ovoid of [2], a union of six fixed points and 48 orbits of an element of order 5 that fixes a hyperbolic line pointwise; the 5-ovoid of W(3,13) is a union of 50 orbits of an element of order 17, and the 7-ovoid of W(3,17) a union of 70 orbits of an element of order 29. They were found by searches that prescribed such an element; among the elements of prime order, the results on collineations described below leave little else to try (Section 8). In all three examples m = (q+1)/2 − 2, and the full stabiliser in the automorphism group of W(3,q) is the prescribed cyclic group, of order 5, 17 and 29. The examples are not unique: besides the six classes for q = 9, W(3,13) has at least thirteen inequivalent 5-ovoids with an automorphism of order 17. That the sets are m-ovoids does not depend on the searches: short separate programs build W(3,q) from the definitions and check that every t.i. line contains exactly m points of the set. We did not find a 5-ovoid of W(3,13) or a 7-ovoid of W(3,17) in the literature. The smallest open case is now a 3-ovoid of W(3,13); our searches for it are reported in Section 8.2.
+
+Part (a) is a complete enumeration by computer, and it rests on a description of the sets in question that may be of independent use. For the group H of order (q+1)/2 that fixes a hyperbolic line pointwise we give an explicit model, in which an invariant set is an array of zeros and ones with q+1 rows and 2(q−1) columns and the entries stand for points of one line and for halves of conics (Proposition 9.1). With the normaliser of H used to break the symmetry, a solver lists all 3-ovoids of W(3,9) that are invariant under H in less than half an hour (Theorem 9.2). For q = 13 and q = 17 the prescribed group has order (q²+1)/10 and the sets are unions of cyclotomic classes of GF(q⁴); we do not know whether they belong to an infinite family (Section 8.4). Since Q(4,q) is the dual of W(3,q), the results can be stated for regular systems of Q(4,q), and an m-ovoid of W(3,q) gives a 2m-regular system of the Klein quadric Q+(5,q) with respect to points; this is done in Section 10.
+
+Most constructions of m-ovoids prescribe a group, and the transitive m-ovoids with an irreducible group are classified [8], except that the transitive m-ovoids of W(3,q) with stabiliser in a group of type ΓU₁(q²) are not classified there [8, Remark 3.21]. Here we ask the opposite question: which collineations can stabilise an m-ovoid at all? The question was treated for Cameron–Liebler line classes of PG(3,q) in [1], and the present note follows the same plan with different identities. The answer limits the groups worth prescribing in a search for the missing odd values of m.
+
+**Theorem 1.2** (*involutions; (a) Lean; (b) arithmetic conclusion Lean, congruence prose; (c) arithmetic conclusion Lean, congruence prose; the classification Lemma 4.1 is prose*). Let q be odd and let O be a non-trivial m-ovoid of W(3,q) stabilised by an involution g ∈ PGSp(4,q). (a) If g fixes no point, then m is even. (b) If g fixes a hyperbolic line ℓ and its polar ℓ⊥ pointwise, then m = (q+1)/2, m is odd (so q ≡ 1 (mod 4)), and O contains one of ℓ, ℓ⊥ and is disjoint from the other. (c) If g fixes two skew t.i. lines pointwise and m is odd, then m = (q+1)/2. Every involution of PGSp(4,q) is of one of these three kinds. Hence, if m is odd and m ≠ (q+1)/2, the stabiliser of O in PGSp(4,q) has odd order.
+
+**Theorem 1.3** (*root groups and elements of order p; (a),(b) arithmetic identity and conclusion Lean, group theory prose*). The following hold for m-ovoids of W(3,q). (a) Let q ≥ 3 be any prime power and C a point. The group of all transvections of Sp(4,q) with centre C (of order q) stabilises only the trivial m-ovoids. (b) Let q = p be an odd prime and let g ∈ PGSp(4,p) of order p stabilise a non-trivial m-ovoid. Then m = (p+1)/2, and g = 1 + N with N² = 0, rank N = 2 and the symmetric form (x, y) ↦ B(Nx, y) on V/ker N anisotropic. In particular, for p an odd prime, the stabiliser in PGSp(4,p) of a non-trivial m-ovoid with m ≠ (p+1)/2 has order prime to p.
+
+**Theorem 1.4** (*semisimple elements; congruences Lean, classification prose*). Let q be odd, let r be an odd prime not dividing q, and let g ∈ PGSp(4,q) of order r stabilise a non-trivial m-ovoid. (a) If r | q+1 and g fixes no point, then r | m. (b) If r | q−1, then m = (q+1)/2 or m ≡ 0, 1, 2 (mod r); if moreover g fixes two skew t.i. lines pointwise, then m = (q+1)/2.
+
+More precise statements are Theorems 4.2, 5.1, 5.3 and 6.2; the last one also describes O on the fixed points of g. If r | q²+1 the element fixes no point and no line, and this method says nothing. There is one statement for such elements, of a different kind: an m-ovoid that is invariant under the whole cyclic group of order (q²+1)/2 containing g has m even or m = (q+1)/2, because every orbit of that group is fixed by an involution (Proposition 8.6). The examples for q = 13 and q = 17 show that this fails for the subgroup of index 5. For q ≡ 3 (mod 4) these theorems say nothing new about odd m, because such m-ovoids do not exist [2]; for even m and for m = (q+1)/2 they hold for all odd q, and Section 7 shows for q = 3, 5, 7 which types of elements do occur. Their main use is for q ≡ 1 (mod 4): they guided the searches that produced the examples of Theorem 1.1, and they enter the proof of part (a) of that theorem. For W(3,9), where a transvection has order 3 and does not generate a root group, we add a counting argument: an m-ovoid of W(3,9) that is invariant under a transvection has 3 ≤ m ≤ 7 (Proposition 9.4). Together with the classification this shows that the stabiliser of a 3-ovoid of W(3,9) either has order 5 or is a 3-group of transvections (Corollary 9.3).
+
+We work in PGSp(4,q), the group induced on PG(3,q) by the similitudes of B; for q prime this is the full automorphism group of W(3,q). Throughout, χ is the characteristic function of O. Sections 2–6 contain the counting identities and the theorems on collineations, and Section 7 the tables for q = 3, 5, 7. Section 8 gives the examples for q = 13 and q = 17, the searches for q = 9, 13, 17, and a summary of what is known for q ≤ 25. Section 9 contains the explicit model and the classification for q = 9, Section 10 the statements on regular systems, Section 11 open problems, and Section 12 a description of the computations with a list of the statements that depend on them.
+
+### 1.2 What is formalised
+
+The Lean 4 development (Lean 4.25.0, Mathlib v4.25.0) is in `Frame.lean`, `Orbit.lean`, `Congruence.lean`, `Arrays.lean`, `Regular.lean` and `Bridge.lean` at the pinned commit `fe38dea`. It formalises an abstract counting frame for W(3,q) — a finite generalised quadrangle of order (q,q) with its incidence axioms, its hyperbolic lines and the polarity on them as structure fields (`Frame`, `Frame.lean:28`) — and in that frame:
+
+- **Lemma 2.1(a)** `nP_eq` (`Frame.lean:158`), with `ovoid_size` (`Frame.lean:125`): `|O ∩ P⊥| + q χ(P) = m(q+1)` for an m-ovoid of the frame. **Lemma 2.1(b)** `hyp_sum` (`Frame.lean:236`): `|H ∩ O| + |H⊥ ∩ O| = 2m` for a hyperbolic line H.
+- **Lemma 3.1** `card_modEq_fixed` (`Orbit.lean:42`) is the orbit congruence for a cyclic group of prime order: for a permutation σ with σ^p = 1 and a σ-invariant finset A, `|A| ≡ |A ∩ Fix σ| (mod p)`; this is the form in which the paper uses the lemma (orders 2, p, r are prime). In the frame: `fixed_line_ti` (`Congruence.lean:30`), `fixed_line_hyp` (`Congruence.lean:42`) and formula (1), `fixed_pair_congr` (`Congruence.lean:54`).
+- **Theorem 4.2**: `inv_caseF_even` (`Congruence.lean:69`) for case (F) (no fixed point, a fixed t.i. line, an involution ⇒ m even); the arithmetic conclusions of (b) and (c) are `inv_I1_arith` (`Congruence.lean:87`) and `inv_I2_arith` (`Congruence.lean:137`).
+- **Theorem 5.1**: the two algebraic identities of the proof are `root_identity_zero` (`Congruence.lean:161`) and `root_identity_one` (`Congruence.lean:168`), and the arithmetic conclusion (only m = 0 and m = q+1 for 3 ≤ q) is `root_group_conclusion` (`Congruence.lean:177`).
+- **Theorem 5.3**: `type4_congr` (`Congruence.lean:209`) and `type4_nontrivial` (`Congruence.lean:235`) for the types (4) and (2,2)⁺ (m ≡ χ(P₀) mod p forces m ∈ {0, 1, p, p+1}), and `type22_minus` (`Congruence.lean:243`) for type (2,2)⁻ (c = χ(u) + χ(τu) constant, 2m ≡ c mod p, 2m = (p+1)c ⇒ c = 1 and 2m = p+1).
+- **Theorem 6.2**: `ss_S1_congr` (`Congruence.lean:270`) and `ss_S3_congr` (`Congruence.lean:293`) (m ≡ e + f mod r), `ss_C1_congr` (`Congruence.lean:310`) (|ℓ2 ∩ O| ≡ 0 and |ℓ1 ∩ O| ≡ 2m mod r), `ss_C2_dvd` (`Congruence.lean:337`) (r | 2m and r odd ⇒ r | m) and `ss_C3_dvd` (`Congruence.lean:347`) (r | m).
+- **Proposition 9.1, counting part**: for the array model of type (C1) with q+1 rows and 2(q−1) columns, `colSum_split` (`Arrays.lean:29`) and `array_row_total` (`Arrays.lean:46`) give `Σ_c t(i,c) + 2 a_i + b_0 + b_1 = 2m` for every row, and `array_total_size` (`Arrays.lean:62`) gives `|O| = m(q²+1)` from the row equations and `σ = Σ a + ((q+1)/2)(b_0 + b_1) = 2m`.
+- **Corollary 10.2**: `klein_regular` (`Regular.lean:30`): at every point x of the Klein quadric the number of generators from O through x (points of O on x plus points of O on x⊥) is 2m. The dual notion behind Corollary 10.1 is `IsDualRegularSystem` (`Regular.lean:40`).
+- `Bridge.lean` supplies the layer-10 definition bridges (`bridge_IsMOvoid`, `bridge_linePts`, `bridge_colPts`, `bridge_nP_eq`, `bridge_hyp_sum`, `bridge_fixed_line_ti`, `bridge_regCount`); they connect the local definitions to the prose notions, not to a finite-field model.
+
+The paper's theorems are unconditional; their Lean forms are statements about an abstract `Frame q` with the counting axioms as fields. No Lean object instantiates W(3,q), and the classification of elements of prime order (Lemma 4.1, Proposition 6.1), the linear algebra of the proofs, and the group actions on lines are prose. For a hyperbolic line the frame carries the polarity as a function on the type of hyperbolic lines with the axioms used in the proofs (`polar_mem`, `hyp_dichotomy`).
+
+### 1.3 What is not formalised and what is not claimed
+
+Not formalised: no Lean instance of W(3,q); the classification of involutions (Lemma 4.1) and of semisimple elements of odd prime order (Proposition 6.1); the passage from an eigenspace decomposition to the fixed-line structure; the identities of Lemma 2.1(c) (used in the paper proofs of Theorems 5.1 and Proposition 9.4 as arithmetic, see `root_identity_zero`, `root_identity_one` and the case analysis for Proposition 9.4); the array model construction (Proposition 9.1 except the counting clauses), the enumeration Theorem 9.2, the parallel-tempering experiment Proposition 9.5 and the transvection count Proposition 9.4; all numerical contents (Tables 1–7, Propositions 8.1, 8.3, 8.5, Theorems 8.2, 8.4, Corollary 9.3) are reproduced computation or solver output as labelled. Layers 1–9 of the Lean battery do not show that the formal statement means what the prose says; the definition bridges (layer 10), the name anchors (layer 11), independent review (layer 12) and the blind re-formalisation (layer 13, timeboxed to the formalised core) narrow this interpretation gap but do not close it. The blind writer worked from a prose extract without the frame axioms; its comparison with the Lean statements is recorded in `LAYER13_BLIND.md`.
+
+## 2. Counting identities
+
+A line of PG(3,q) is t.i. or hyperbolic. Every point P lies on q+1 t.i. lines, which are the lines through P in the plane P⊥, and on q² hyperbolic lines. If ℓ is hyperbolic, so is ℓ⊥, the two are skew, and the (q+1)² lines joining a point of ℓ to a point of ℓ⊥ are t.i. Let O be an m-ovoid and write n_P = |P⊥ ∩ O|.
+
+**Lemma 2.1** (*Lean: (a) `nP_eq`, (b) `hyp_sum`; (c) prose*). Let O be an m-ovoid of W(3,q). (a) n_P = m(q+1) − qχ(P) for every point P. (b) |ℓ ∩ O| + |ℓ⊥ ∩ O| = 2m for every hyperbolic line ℓ. (c) For every point P, the q² lines λ of P⊥ not through P satisfy Σ_λ |λ ∩ O| = q(n_P − χ(P)) and Σ_λ |λ ∩ O|(|λ ∩ O| − 1) = n_P(n_P − 1) − (q+1)m(m−1). These lines are hyperbolic, and they are the polars of the q² hyperbolic lines through P.
+
+Parts (a) and (b) are known: (a) says that O is an intriguing set, and (b) is the case of [4, Theorem 4.3] (an m-ovoid meets an i-tight set in mi points) in which the tight set is the 2-tight set ℓ ∪ ℓ⊥. We include the short proofs.
+
+*Proof.* (a) The q+1 t.i. lines through P partition P⊥ \ {P} and each contains m − χ(P) points of O \ {P}. (b) Count the pairs (X, Y) with X ∈ ℓ, Y ∈ O and Y ∈ X⊥. By (a) the number is m(q+1)² − q|ℓ ∩ O|. A point Y is perpendicular to all points of ℓ if Y ∈ ℓ⊥ and to exactly one otherwise, so the number is also |O| + q|ℓ⊥ ∩ O|. (c) A t.i. line in P⊥ passes through P. A point of P⊥ other than P lies on q lines of P⊥ not through P, which gives the first sum. The second counts the ordered pairs of distinct points of P⊥ ∩ O not on a common line through P: each of the q+1 lines through P in P⊥ contains exactly m points of O. *q.e.d.*
+
+**Lemma 2.2** (*cited [11, 3.4.1]; proof recalled*). For q odd, W(3,q) has no 1-ovoid and no q-ovoid.
+
+*Proof.* Let O be a 1-ovoid and P ∉ O. The set K = P⊥ ∩ O has q+1 points, one on each line through P. By Lemma 2.1(b) a line of P⊥ not through P contains at most two points of K. So K is an oval of the plane P⊥ and all q+1 lines through P are tangents, whereas for q odd a point off an oval lies on at most two tangents [12]. The case m = q follows by complementation. *q.e.d.*
+
+So for q odd a non-trivial m-ovoid has 2 ≤ m ≤ q−1.
+
+## 3. Fixed lines
+
+**Lemma 3.1** (*Lean: prime-order form `card_modEq_fixed`, `fixed_line_ti`, `fixed_line_hyp`, `fixed_pair_congr`*). Let a group H ≤ PGSp(4,q) stabilise an m-ovoid O and a line L, let F be the set of points of L fixed by H, and suppose that every other H-orbit on L has length divisible by d. If L is t.i., then m ≡ |O ∩ F| (mod d). If L is hyperbolic, then H stabilises L⊥ and |L ∩ O| ≡ |O ∩ F| (mod d).
+
+*Proof.* O ∩ L is a union of H-orbits. *q.e.d.*
+
+We use this with Lemma 2.1(b): if H fixes a hyperbolic line ℓ, and F, F′ are its fixed points on ℓ and ℓ⊥, and all other orbits on ℓ ∪ ℓ⊥ have length divisible by d, then
+
+```text
+2m ≡ |O ∩ F| + |O ∩ F′|   (mod d).      (1)
+```
+
+The Lean form proves the congruence for a cyclic group of prime order p (σ^p = 1 is the hypothesis; then every orbit on the line has length 1 or p), which is the case of all applications (d = 2, p, r).
+
+## 4. Involutions
+
+Let q be odd. An element of PGSp(4,q) is the image of a matrix A with B(Ax, Ay) = μB(x, y) for all x, y; μ is the multiplier of A.
+
+**Lemma 4.1** (*prose: linear algebra*). Let g ∈ PGSp(4,q) be an involution, the image of A with A² = c. Exactly one of the following holds. (I1) c is a square and g fixes pointwise a hyperbolic line ℓ and its polar ℓ⊥, and no other point. (I2) c is a square and g fixes pointwise two skew t.i. lines M₁, M₂, and no other point. (F) c is a non-square, g fixes no point, the fixed lines of g are the q²+1 lines ⟨x, Ax⟩, and at least one of them is t.i.
+
+*Proof.* If c is a square we may take A² = 1, so V = V₊ ⊕ V₋ with A = ±1 on V±, and μ = ±1. If μ = 1, then B(x, y) = B(Ax, Ay) = −B(x, y) for x ∈ V₊, y ∈ V₋, so V₊ ⊥ V₋; both are non-degenerate, hence of dimension 2 (as A ≠ ±1), and V₋ = V₊⊥: this is (I1). If μ = −1, the same computation with x, y in one eigenspace shows that V₊ and V₋ are totally isotropic, so both have dimension 2: this is (I2). If c is a non-square, A has no eigenvalue in GF(q), and an A-invariant 2-space is ⟨x, Ax⟩. From B(A²x, A²y) = c²B(x, y) we get μ = ±c. If μ = c, then cB(x, Ax) = B(Ax, A²x) = cB(Ax, x), so B(x, Ax) = 0 for all x and every fixed line is t.i. If μ = −c, then Q(x) = B(x, Ax) is a quadratic form in four variables over GF(q), which has a non-trivial zero x, and ⟨x, Ax⟩ is t.i. *q.e.d.*
+
+**Theorem 4.2** (*Lean: (a) `inv_caseF_even`, (b) `inv_I1_arith`, (c) `inv_I2_arith` for the arithmetic steps; the congruences on the lines and the group action are prose*). Let q be odd and let an involution g ∈ PGSp(4,q) stabilise a non-trivial m-ovoid O. (a) In case (F), m is even. (b) In case (I1), m = (q+1)/2 is odd, and {|ℓ ∩ O|, |ℓ⊥ ∩ O|} = {0, q+1}. (c) In case (I2), let X′ = X⊥ ∩ M₂ for X ∈ M₁. Then χ(X) + χ(X′) ≡ m (mod 2) for every X ∈ M₁; if m is odd, exactly one of X, X′ lies in O for every X, and m = (q+1)/2.
+
+*Proof.* (a) On a fixed t.i. line all orbits of g have length 2; apply Lemma 3.1. (b) For X ∈ ℓ and Y ∈ ℓ⊥ the line XY is t.i. and fixed, X and Y are its only fixed points, and the other q−1 points fall into orbits of length 2. So χ(X) + χ(Y) ≡ m (mod 2) for all such X, Y. If m is even, χ takes one value on ℓ ∪ ℓ⊥, so |ℓ ∩ O| + |ℓ⊥ ∩ O| ∈ {0, 2q+2} and Lemma 2.1(b) gives m ∈ {0, q+1}. If m is odd, χ is constant on ℓ, constant on ℓ⊥, and the two constants differ; then 2m = q+1. (c) The line XX′ is t.i. and fixed, with fixed points X, X′ and orbits of length 2 elsewhere, which gives the congruence. If m is odd, exactly one of X, X′ is in O; as X ↦ X′ is a bijection M₁ → M₂ and both lines are t.i., 2m = |M₁ ∩ O| + |M₂ ∩ O| = q+1. *q.e.d.*
+
+**Corollary 4.3** (*Lean: the clauses of Theorem 4.2 recombined; prose*). Let q be odd and O an m-ovoid of W(3,q) with m odd and m ≠ (q+1)/2. Then the stabiliser of O in PGSp(4,q) has odd order. This applies to every odd m when q ≡ 3 (mod 4). For q ≡ 3 (mod 4), no non-trivial m-ovoid, for any m, is stabilised by an involution of type (I1).
+
+**Remark 4.4** (*reproduced computation, Table 2*). For q = 5 and m = 3 = (q+1)/2, 3-ovoids stabilised by an involution of type (I1), and by one of type (I2), exist (Table 2); so (b) and (c) cannot be improved in general.
+
+## 5. Root groups and elements of order p
+
+For a point C = ⟨c⟩ the transvections x ↦ x + aB(x, c)c, a ∈ GF(q), form the root group E(C) of order q. It fixes every point of C⊥ and every line through C, and is regular on the q points other than C of each hyperbolic line through C.
+
+**Theorem 5.1** (*Lean: the identities `root_identity_zero`, `root_identity_one` and the arithmetic conclusion `root_group_conclusion`; prose: the group action and the counting step*). Let q ≥ 3 be a prime power. If E(C) stabilises an m-ovoid O of W(3,q), then O is trivial.
+
+*Proof.* Let ε = χ(C) and n = n_C = m(q+1) − qε. For a hyperbolic line ℓ ∋ C the set ℓ \ {C} is an orbit, so |ℓ ∩ O| = ε + qδ_ℓ with δ_ℓ ∈ {0, 1}, and by Lemma 2.1(b) |ℓ⊥ ∩ O| = 2m − ε − qδ_ℓ. The lines ℓ⊥ are the q² lines of C⊥ not through C. Let N₁ be the number of ℓ with δ_ℓ = 1. The first identity of Lemma 2.1(c) gives q²(2m − ε) − qN₁ = q(n − ε), that is N₁ = m(q−1) + ε. Inserting this in the second identity, with b = 2m − ε,
+
+```text
+(q² − N₁) b(b − 1) + N₁ (b − q)(b − q − 1) = n(n − 1) − (q + 1)m(m − 1).
+```
+
+The difference of the two sides is mq(q² − 2q − 1 − m(q − 3)) (ε = 0) and q(q+1−m)((q−3)m + 2) (ε = 1). If ε = 1, then m = q+1, because (q−3)m + 2 > 0. If ε = 0 and m ≠ 0, then (q−3)(m−q−1) = 2, which is impossible for q ≥ 3 and m ≤ q+1. *q.e.d.*
+
+**Remark 5.2** (*prose + reproduced computation*). For q = 2 the equations have the solutions m = 1 with ε = 0 and m = 2 with ε = 1: the ovoids of W(3,2) and their complements are stabilised by transvections. For q even a single transvection is an involution and does not generate E(C); the elliptic quadric ovoids are stabilised by such involutions, so the full root group is needed in Theorem 5.1. It is needed for odd q as well: in W(3,9) a transvection has order 3, and there is a 5-ovoid of W(3,9) that is invariant under a transvection (found by computer and checked on all lines; Section 12).
+
+Now let q = p be an odd prime. An element of order p of PGSp(4,p) is the image of a matrix A with A^p = c; replacing A by c⁻¹A we get A^p = 1, and then μ^p = 1 forces μ = 1. So g = 1 + N with N nilpotent and g ∈ Sp(4,p). Since the adjoint of N is g⁻¹ − 1 = −g⁻¹N,
+
+```text
+(ker N^k)⊥ = im N^k   (k ≥ 1).      (2)
+```
+
+The Jordan type of N is (2,1,1), (2,2) or (4): type (3,1) would give a 2-space ker N with 1-dimensional radical ker N ∩ im N, and type (4) has order p only for p ≥ 5. Type (2,1,1) is a transvection and generates a root group.
+
+For type (2,2) put L₀ = ker N = im N, a t.i. line by (2), fixed pointwise. From B(gx, gy) = B(x, y) and B(Nx, Ny) = 0 we get B(Nx, y) = B(Ny, x), so β(x, y) = B(Nx, y) is a non-degenerate symmetric bilinear form on the 2-space V/L₀. We call g of type (2,2)⁺ if β has an isotropic vector and of type (2,2)⁻ otherwise. The fixed lines of g other than L₀ are the lines ⟨v, Nv⟩, v ∉ L₀; such a line has the single fixed point ⟨Nv⟩, its other p points form one orbit, and it is t.i. if and only if β(v, v) = 0. Let τ be the map of L₀ that sends ⟨Nv⟩ to ⟨Nz⟩, where β(z, v) = 0; it is the polarity of β carried to L₀ by N, and in type (2,2)⁻ it is an involution without fixed points.
+
+**Theorem 5.3** (*Lean: `type4_nontrivial` and `type22_minus` for the arithmetic of the types (4), (2,2)⁺ and (2,2)⁻; prose: the line structure*). Let p be an odd prime and let g ∈ PGSp(4,p) of order p stabilise a non-trivial m-ovoid O of W(3,p). Then g is of type (2,2)⁻, m = (p+1)/2, and O contains exactly one of u, τ(u) for every u ∈ L₀.
+
+*Proof.* Type (2,1,1) is excluded by Theorem 5.1. In type (4) the line L₀ = ker N² equals im N², so it is t.i. by (2); g fixes its point P₀ = ker N and permutes its other p points in one orbit. By Lemma 3.1, m ≡ χ(P₀) (mod p), so m ∈ {0, 1, p, p+1}, and O is trivial by Lemma 2.2. In type (2,2)⁺ a fixed t.i. line ⟨v, Nv⟩ gives m ≡ χ(⟨Nv⟩) (mod p) in the same way. Let g be of type (2,2)⁻, and let ℓ = ⟨v, Nv⟩ with v ∉ L₀, a hyperbolic line with fixed point u = ⟨Nv⟩. Its polar ℓ⊥ is a fixed hyperbolic line, and its fixed point is the point of L₀ perpendicular to v, namely ⟨Nz⟩ with B(Nz, v) = β(z, v) = 0, that is τ(u). By (1), 2m ≡ χ(u) + χ(τu) (mod p) for every u ∈ L₀. As p ≥ 3, the integer χ(u) + χ(τu) ∈ {0, 1, 2} is a constant c. Summing over u ∈ L₀ gives 2m = (p+1)c, and c = 1 because O is non-trivial. *q.e.d.*
+
+**Corollary 5.4** (*Lean: `ss_C2_dvd` for r | 2m ⇒ r | m and the clauses of Theorem 5.3; prose*). Let p be an odd prime and O a non-trivial m-ovoid of W(3,p) with m ≠ (p+1)/2. Then p does not divide the order of the stabiliser of O in PGSp(4,p).
+
+**Remark 5.5** (*prose*). The proofs use only that the group is regular on the non-fixed points of the relevant lines. For q = p^h odd and N of type (2,2) the maps 1 + aN, a ∈ GF(q), form a subgroup of Sp(4,q) of order q with this property, and the conclusion of Theorem 5.3 holds for it. Single elements of order p for h ≥ 2 are not covered. For p ∈ {3, 5, 7} and m = (p+1)/2, m-ovoids stabilised by an element of type (2,2)⁻ exist (Section 7).
+
+## 6. Semisimple elements of odd prime order
+
+Let q be odd, r an odd prime not dividing q, and g ∈ PGSp(4,q) of order r. Then g is the image of some A ∈ Sp(4,q) with A^r = 1, and exactly one of the following holds.
+
+**Proposition 6.1** (*prose: linear algebra*). (S1) r | q−1; g fixes a hyperbolic line ℓ₁ pointwise and exactly two points E₁, E₂ of ℓ₂ = ℓ₁⊥. (S2) r | q−1; g fixes two skew t.i. lines M₁, M₂ pointwise and no other point. (S3) r | q−1, r ≥ 5; g fixes exactly four points, E₁, E₂ on a hyperbolic line ℓ and E₃, E₄ on ℓ⊥. (C1) r | q+1; g fixes a hyperbolic line ℓ₁ pointwise and no point of ℓ₂ = ℓ₁⊥. (C2) r | q+1, r ≥ 5; g fixes no point, and its fixed lines are a hyperbolic line and its polar. (C3) r | q+1; g fixes no point, its fixed lines form a spread, and at least one of them is t.i. (Irr) r | q²+1; g fixes no point and no line.
+
+*Proof.* Let A be a matrix inducing g, with A^r = c and multiplier μ. If c is not an r-th power in GF(q), then r | q−1 and x^r − c is irreducible over GF(q); the characteristic polynomial of A would be a power of it, but r ∤ 4. So we may take A^r = 1, and then μ^r = 1. If r ∤ q−1 this gives μ = 1; if r | q−1, replacing A by ζA for a suitable r-th root of unity ζ multiplies μ by ζ² and makes μ = 1. So A ∈ Sp(4,q) is semisimple, its eigenvalues are r-th roots of unity, their multiset is closed under inversion and under λ ↦ λ^q, and eigenspaces V_a, V_b over the algebraic closure are perpendicular unless ab = 1. If r | q−1 the eigenvalues lie in GF(q) and the multiset is {λ, λ⁻¹, 1, 1}, {λ, λ⁻¹, λ, λ⁻¹} or {λ, λ⁻¹, ν, ν⁻¹} with ν ≠ 1, λ^{±1}; these are (S1), (S2), (S3). If r | q+1 the non-trivial eigenvalues satisfy λ^q = λ⁻¹ ≠ λ and the multiset is {λ, λ⁻¹, 1, 1}, {λ, λ⁻¹, ν, ν⁻¹} with ν ≠ λ^{±1}, or {λ, λ, λ⁻¹, λ⁻¹}. The first two are (C1) and (C2): the sums of the eigenspaces for λ^{±1} and for ν^{±1} (or for 1) are defined over GF(q), non-degenerate and perpendicular. In the third case A satisfies an irreducible quadratic equation A² − tA + 1 = 0, so the invariant 2-spaces are the q²+1 subspaces ⟨x, Ax⟩, and Q(x) = B(x, Ax) is a quadratic form in four variables, which has a non-trivial zero: (C3). Otherwise r ∤ q²−1, the eigenvalues form one orbit of length 4 under λ ↦ λ^q, and A is irreducible. *q.e.d.*
+
+**Theorem 6.2** (*Lean: the congruences `ss_S1_congr`, `ss_S3_congr`, `ss_C1_congr`, `ss_C2_dvd`, `ss_C3_dvd`; prose: the line structure*). In the situation of Proposition 6.1, let g stabilise a non-trivial m-ovoid O. (S1) χ is constant on ℓ₁, with value f, and χ(E₁) = χ(E₂) = e, and m ≡ e + f (mod r). If f = 1, then ℓ₁ ⊆ O, |ℓ₂ ∩ O| = 2m − q−1 and m ≥ (q+1)/2; if f = 0, then ℓ₁ ∩ O = ∅, |ℓ₂ ∩ O| = 2m and m ≤ (q+1)/2. (S2) m = (q+1)/2, and O contains exactly one of X and X⊥ ∩ M₂ for every X ∈ M₁. (S3) χ(E₁) = χ(E₂) = e, χ(E₃) = χ(E₄) = f and m ≡ e + f (mod r). (C1) |ℓ₂ ∩ O| ≡ 0 and |ℓ₁ ∩ O| ≡ 2m (mod r). (C2) r | m. (C3) r | m. (Irr) No condition.
+
+*Proof.* In all cases the orbits of g on the non-fixed points of a fixed line have length r. (S1) For X ∈ ℓ₁ the line XE_i is t.i. and fixed, with fixed points X and E_i. So χ(X) + χ(E_i) ≡ m (mod r) for all X ∈ ℓ₁ and i = 1, 2; as r ≥ 3, the sums are equal as integers, which gives e, f and the congruence. The rest is Lemma 2.1(b). (S2) For X ∈ M₁ and X′ = X⊥ ∩ M₂ the line XX′ is t.i. and fixed, so χ(X) + χ(X′) is a constant c ≡ m (mod r), and 2m = |M₁ ∩ O| + |M₂ ∩ O| = (q+1)c. (S3) The four lines E_iE_j, i ∈ {1, 2}, j ∈ {3, 4}, are t.i. and fixed, so χ(E_i) + χ(E_j) ≡ m. (C1) Lemma 3.1 on ℓ₂, and Lemma 2.1(b). (C2) By (1), r | 2m. (C3) Lemma 3.1 on a fixed t.i. line. *q.e.d.*
+
+Theorem 1.4 follows: in (S1) and (S3), m ≡ e + f ∈ {0, 1, 2}.
+
+**Corollary 6.3** (*Lean: the clauses of Theorems 4.2, 5.3 and 6.2 combined; prose*). Let p be an odd prime and O a non-trivial m-ovoid of W(3,p) with m odd and m ≠ (p+1)/2. If a prime r divides the order of the stabiliser of O in PGSp(4,p), then r is odd, r ≠ p, and one of the following holds: r | p²+1; or r | p+1, and the elements of order r are of type (C1) unless r | m; or r | p−1, m ≡ 0, 1, 2 (mod r), and the elements of order r are of type (S1) or (S3).
+
+## 7. Small fields
+
+For q ∈ {3, 5, 7} we determined, for every type of element of prime order of PGSp(4,q) and every m, whether an m-ovoid stabilised by such an element exists. Tables 1–3 give the outcome, for one representative of each type of element of prime order. The classes are named as in Lemma 4.1, Section 5 (T for transvections, U₄ for type (4), U₂₂^± for type (2,2)^±) and Proposition 6.1. An entry E means that an example was found and checked; ∗ means excluded by a theorem above (and confirmed by the search); c means excluded by the computer search only. The values m = 1 and m = q are omitted (Lemma 2.2). Every type with an entry c is a single conjugacy class of subgroups, so one representative suffices; the entries ∗ do not depend on the representative, and the type (F) is split into F₁ (exactly q+1 fixed lines are t.i.) and F₂ (all q²+1 fixed lines are t.i.).
+
+**Table 1** (*reproduced computation*). Elements of prime order r of PGSp(4,3), with their numbers of fixed points, fixed t.i. lines and fixed hyperbolic lines, and the m-ovoids of W(3,3) they stabilise.
+
+| type | r | pts | t.i. | hyp. | m=2 |
+|---|---|---|---|---|---|
+| I1 | 2 | 8 | 16 | 2 | ∗ |
+| I2 | 2 | 8 | 6 | 12 | E |
+| F₁ | 2 | 0 | 4 | 6 | E |
+| F₂ | 2 | 0 | 10 | 0 | E |
+| T | 3 | 13 | 4 | 18 | ∗ |
+| U₂₂⁺ | 3 | 4 | 7 | 6 | ∗ |
+| U₂₂⁻ | 3 | 4 | 1 | 12 | E |
+| Irr | 5 | 0 | 0 | 0 | E |
+
+**Table 2** (*reproduced computation*). Elements of prime order r of PGSp(4,5).
+
+| type | r | pts | t.i. | hyp. | m=2 | m=3 | m=4 |
+|---|---|---|---|---|---|---|---|
+| I1 | 2 | 12 | 36 | 2 | ∗ | E | ∗ |
+| I2 | 2 | 12 | 8 | 30 | E | E | E |
+| F₁ | 2 | 0 | 6 | 20 | E | ∗ | E |
+| F₂ | 2 | 0 | 26 | 0 | E | ∗ | E |
+| T | 5 | 31 | 6 | 50 | ∗ | ∗ | ∗ |
+| U₂₂⁺ | 5 | 6 | 11 | 20 | ∗ | ∗ | ∗ |
+| U₂₂⁻ | 5 | 6 | 1 | 30 | ∗ | E | ∗ |
+| U₄ | 5 | 1 | 1 | 0 | ∗ | ∗ | ∗ |
+| C1 | 3 | 6 | 0 | 2 | E | E | E |
+| C3 | 3 | 0 | 6 | 20 | ∗ | E | ∗ |
+| Irr | 13 | 0 | 0 | 0 | E | c | E |
+
+**Table 3** (*reproduced computation*). Elements of prime order r of PGSp(4,7).
+
+| type | r | pts | t.i. | hyp. | m=2 | m=3 | m=4 | m=5 | m=6 |
+|---|---|---|---|---|---|---|---|---|---|
+| I1 | 2 | 16 | 64 | 2 | ∗ | ∗ | ∗ | ∗ | ∗ |
+| I2 | 2 | 16 | 10 | 56 | E | ∗ | E | ∗ | E |
+| F₁ | 2 | 0 | 8 | 42 | E | ∗ | E | ∗ | E |
+| F₂ | 2 | 0 | 50 | 0 | E | ∗ | E | ∗ | E |
+| T | 7 | 57 | 8 | 98 | ∗ | ∗ | ∗ | ∗ | ∗ |
+| U₂₂⁺ | 7 | 8 | 15 | 42 | ∗ | ∗ | ∗ | ∗ | ∗ |
+| U₂₂⁻ | 7 | 8 | 1 | 56 | ∗ | ∗ | E | ∗ | ∗ |
+| U₄ | 7 | 1 | 1 | 0 | ∗ | ∗ | ∗ | ∗ | ∗ |
+| S1 | 3 | 10 | 16 | 2 | ∗ | c | E | c | ∗ |
+| S2 | 3 | 16 | 10 | 56 | ∗ | ∗ | E | ∗ | ∗ |
+| Irr | 5 | 0 | 0 | 0 | E | c | E | c | E |
+
+### 7.1 q = 3 and q = 5
+
+In W(3,3) the only non-trivial value is m = 2, and in W(3,5) the values are 2, 3, 4. In both cases every entry not excluded by Theorems 4.2, 5.1, 5.3 and 6.2 is realised, except that no 3-ovoid of W(3,5) admits an element of order 13.
+
+### 7.2 q = 7
+
+By [2, Theorem 1.1] the non-trivial m-ovoids of W(3,7) have m ∈ {2, 4, 6}. All three values occur, and the tables give the stabilising elements. The two entries c of Table 3 (m = 3 for type S1 and for type Irr) are excluded by the solver; for them a second run of CP-SAT with representatives from an independent random search gave the same answer, and the SAT solver CaDiCaL on a clause encoding of the same systems, written by a separate program, reports them unsatisfiable. In the tables the solver always agrees with the theorems: no example was found in a cell excluded by a theorem.
+
+## 8. Examples for q = 9, 13, 17
+
+### 8.1 q = 9
+
+For q = 9 the theorems of Sections 4–6 leave few elements of prime order that could stabilise a 3-ovoid: there is no involution (Theorem 4.2), and an element of order 5 must be of type (C1), with |ℓ₁ ∩ O| ∈ {1, 6} and |ℓ₂ ∩ O| ∈ {0, 5, 10} (Theorem 6.2); the other prime divisors of |PGSp(4,9)| are 3 and 41. A search with an element of type (C1) found an example in a few seconds. It is the 3-ovoid of [2, Theorem 3.3], and we recall how it is given there.
+
+Write GF(9) = GF(3)(i) with i² = −1, and denote the element a + bi, a, b ∈ {0, 1, 2}, by the digit a + 3b; so 3 = i, 4 = 1 + i, 5 = 2 + i, 6 = 2i, 7 = 1 + 2i, 8 = 2 + 2i. A word x₀x₁x₂x₃ of four digits denotes the point (x₀, x₁, x₂, x₃). The form is B(x, y) = x₀y₁ − x₁y₀ + x₂y₃ − x₃y₂, so that ℓ₁ = ⟨e₀, e₁⟩ and ℓ₂ = ℓ₁⊥ = ⟨e₂, e₃⟩ are hyperbolic lines. Let h be the matrix with rows (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1 + i, 2 + 2i), (0, 0, 2 + i, 0) ∈ Sp(4, 9), acting on column vectors. It has order 5, fixes ℓ₁ pointwise and fixes no point of ℓ₂. The 3-ovoid O of [2] is the union of six points of ℓ₁ and of 48 orbits of ⟨h⟩, of which representatives are listed in [2, Table 1]; that it is a 3-ovoid is a direct count. It meets ℓ₁ in six points and is disjoint from ℓ₂, in agreement with Theorem 6.2 (C1). The numbers of hyperbolic lines meeting O in 0, 1, …, 6 points are 351, 815, 1330, 1650, 1330, 815, 351; the symmetry of this list is Lemma 2.1(b). In Section 9 the set O is given again, in other coordinates, as the first array of Table 7.
+
+**Proposition 8.1** (*computer-assisted: (a)–(c) solver output; (d) reproduced computation and nauty*). (a) Order 5: there are 3-ovoids stabilised by an element of type (C1); types (C2) and (C3) are excluded by Theorem 6.2. No 3-ovoid is stabilised by the group of order 25 generated by h and the element of order 5 fixing ℓ₂ pointwise and acting on ℓ₁ as h acts on ℓ₂, and none by the group of order 15 generated by h and a transvection with centre on ℓ₁. (b) Order 41: no 3-ovoid is stabilised by an element of order 41. (c) Order 3: no 3-ovoid is stabilised by an element 1 + N with N² = 0, rank N = 2 and the form B(Nx, y) on V/ker N anisotropic. Nor is one stabilised by such an element with that form isotropic. For a single transvection the search was undecided after 200 s; see Proposition 9.4 for what is known in this case; the group of all transvections with a given centre is excluded by Theorem 5.1. (d) The 3-ovoid O of [2] has a stabiliser of order 5 in PΓSp(4, 9), the automorphism group of W(3, 9). There are at least six 3-ovoids of W(3, 9) that are pairwise inequivalent under this group. Each of the six is stabilised by an element of type (C1), has a stabiliser of order 5, and meets ℓ₁ in six points whose complement in ℓ₁ is not a Baer subline. The numbers of hyperbolic lines that meet them in 0, 1, 2, 3 points are (351, 815, 1330, 1650) for the set O of [2], and (321, 885, 1320, 1590), (291, 935, 1390, 1410), (306, 935, 1255, 1650), (331, 865, 1310, 1630), (361, 755, 1480, 1450) for the others.
+
+The six sets are in the supplement. They were obtained as follows. The model for h was solved 150 times by a local search from random starting points (Section 12), and 39 and 36 further solutions were produced by CP-SAT in two enumerations that did not finish, the second with the six points of O on ℓ₁ prescribed (25 minutes). With canonical forms computed by nauty [10], all these solutions fall into six classes, each of which occurred at least 17 times among the 150 random solutions and at least 4 times in the second enumeration; the six lists of numbers above show without nauty that the classes are different, and each of the six sets was checked by the independent program. These are in fact all the 3-ovoids of W(3, 9) that admit an element of order 5: an enumeration that uses the normaliser of ⟨h⟩ to break the symmetry of the model ran to completion in all cases (Theorem 9.2 in Section 9). Two cases were left undecided by CP-SAT, without an example: the case in which the four points of ℓ₁ outside O form a Baer subline (400 s), and the case |ℓ₁ ∩ O| = 1, |ℓ₂ ∩ O| = 5, which Theorem 6.2 also allows (300 s and 500 s). None of the 150 random solutions is of either kind, and both cases are excluded by the enumeration of Theorem 9.2. The group PGSp(4, 9) has index 2 in the automorphism group of W(3, 9); in the searches of (a)–(c) field automorphisms were not considered. We do not know whether the complement of O contains a 2-ovoid, in which case O would be a 5-ovoid with a 2-ovoid removed; it contains none that is invariant under h, and a search with CP-SAT on the 574 points of the complement, without any symmetry, was undecided after 1200 s.
+
+### 8.2 q = 13: a 5-ovoid
+
+For q = 13 we have (q+1)/2 = 7, and the values to decide are m = 3 and m = 5 (with their complements 11 and 9). The odd primes dividing |PGSp(4, 13)| are 3, 5, 7, 13, 17. An element of order 13 forces m = 7 (Theorem 5.3); an element of order 7 must be of type (C1), and then |ℓ₁ ∩ O| = 6, |ℓ₂ ∩ O| = 0 if m = 3, by Theorem 6.2 and Lemma 2.1(b), exactly as in the example for q = 9; elements of order 5 and 17 are of type (Irr), for which Theorem 6.2 gives no restriction (but see Proposition 8.6). A search with an element of order 17 found a 5-ovoid in six seconds. Let g be the matrix with rows (10, 5, 10, 11), (4, 11, 6, 12), (1, 7, 7, 9), (2, 3, 7, 7) ∈ Sp(4, 13), acting on column vectors. We have g¹⁷ = −1, so g induces a collineation of order 17; it fixes no point, and has 140 orbits of length 17 on the points. In Table 4 a word x₀x₁x₂x₃ denotes the point (x₀, x₁, x₂, x₃), with a, b, c for 10, 11, 12.
+
+**Theorem 8.2** (*computer-assisted; reproduced computation*). The union of the orbits under ⟨g⟩ of the 50 points of Table 4 is a 5-ovoid of W(3, 13). Consequently W(3, 13) has an m-ovoid for every m with 2 ≤ m ≤ 12, except possibly m = 3 and m = 11.
+
+*Proof.* The set has 50 · 17 = 850 = 5 · 170 points, and each of the 2380 t.i. lines of W(3, 13) contains exactly five of them; this was checked by a separate program that builds the points and the t.i. lines from the definitions. The complement is a 9-ovoid; m-ovoids exist for m even [4] and for m = 7 [6]. *q.e.d.*
+
+**Table 4** (*reproduced computation; the printed representatives*). Representatives of the 50 orbits of ⟨g⟩ in the 5-ovoid of Theorem 8.2.
+
+```text
+0014 0015 0016 0017 0102 0106 0109 010c 0110 0117
+0118 0122 0126 0134 0135 0137 0141 0149 014a 0155
+0156 015a 0165 0168 0170 017b 0181 0183 0190 0191
+0194 0196 0199 01a0 01a4 01aa 01ab 01c6 1011 101b
+101c 1027 1032 103a 105a 105b 106c 108b 1100 1170
+```
+
+For W(3, 13) the searches gave the following. Here h is an element of order 7 of type (C1), and the groups of order 21 and 49 are generated by h and, respectively, an element of order 3 fixing ℓ₂ pointwise and two points of ℓ₁, and the element of order 7 fixing ℓ₂ pointwise.
+
+**Proposition 8.3** (*computer-assisted; reproduced computation by verify.c and nauty; non-existence = solver output*). (a) m = 5: there are 5-ovoids stabilised by an element of order 17; none is stabilised by the cyclic group of order 85 containing it, by the group of order 21, or by the group of order 49. The 5-ovoid of Theorem 8.2 has a stabiliser of order 17 in PGSp(4, 13), which is the automorphism group of W(3, 13). Among 14 further solutions of the model, found by local search from random starting points, there are eight pairwise inequivalent ones, each with a stabiliser of order 17; the eight sets have different numbers of hyperbolic lines meeting them in 0 points (or different numbers for 1 point), namely (102, 680), (85, 731), (136, 578), (119, 595), (102, 595), (119, 765), (68, 527), (153, 697). A further 31 solutions, found by parallel tempering in the cyclic model of Section 8.4, have 13 different lists of numbers of hyperbolic lines: the eight above and five more, with the numbers (85, 612), (136, 544), (68, 765), (289, 646), (119, 629) for 0 and 1 points. Each of the thirteen representatives has a stabiliser of order 17. So W(3, 13) has at least thirteen pairwise inequivalent 5-ovoids with an automorphism of order 17; the frequencies in the sample (from 5 down to 1) suggest that there are more. (b) m = 3: no 3-ovoid is stabilised by an element of order 17, by the group of order 21, or by the group of order 49. For an element of order 5 the search (476 variables) was undecided after 1000 s. For a single element of order 7 of type (C1) it (352 variables) was undecided after 2400 s. Parallel tempering (Section 12) found no solution in 240 s in either model. So a 3-ovoid of W(3, 13), if there is one, has a stabiliser in PGSp(4, 13) of order dividing 105, with elements of order 7 of type (C1) and elements of order 3 of type (S1) only: the order is odd by Theorem 4.2 and prime to 13 and to 17 by the above; a subgroup of order 49 contains elements of type (C2), a subgroup of order 9 contains elements of type (S2), and 25 ∤ |PGSp(4, 13)|.
+
+### 8.3 q = 17: a 7-ovoid
+
+For q = 17 we have (q+1)/2 = 9, and the values to decide are m = 3, 5, 7. The odd primes dividing |PGSp(4, 17)| are 3, 5, 17, 29, and elements of order 5 and 29 are of type (Irr). As for q = 13, an example was found with the subgroup of index 5 in the cyclic group of order (q²+1)/2 that acts on the points without fixed points; here it has order 29. Let g be the matrix with rows (1, 1, 1, 4), (9, 14, 0, 13), (6, 9, 5, 0), (2, 8, 6, 1) ∈ Sp(4, 17), acting on column vectors. It has order 29 and fixes no point, so it has 180 orbits of length 29 on the points. In Table 5 a word x₀x₁x₂x₃ denotes the point (x₀, x₁, x₂, x₃), with a, …, g for 10, …, 16.
+
+**Theorem 8.4** (*computer-assisted; reproduced computation*). The union of the orbits under ⟨g⟩ of the 70 points of Table 5 is a 7-ovoid of W(3, 17). Consequently W(3, 17) has an m-ovoid for every m with 2 ≤ m ≤ 16, except possibly m ∈ {3, 5, 13, 15}.
+
+*Proof.* The set has 70 · 29 = 2030 = 7 · 290 points, and each of the 5220 t.i. lines of W(3, 17) contains exactly seven of them; this was checked by two separate programs. The complement is an 11-ovoid; m-ovoids exist for m even [4] and for m = 9 [6]. *q.e.d.*
+
+**Table 5** (*reproduced computation; the printed representatives*). Representatives of the 70 orbits of ⟨g⟩ in the 7-ovoid of Theorem 8.4.
+
+```text
+0010 0015 0016 0017 001d 001e 0100 0102 0103 0104
+0106 0108 0111 0113 0118 011f 0121 0123 0124 0125
+012b 012f 012g 0130 0131 0133 013g 0140 0141 0142
+0144 0149 014a 014d 014g 0156 015b 015d 0161 0173
+0179 0187 018f 01a0 01a1 01a7 01b8 01c1 01c8 01c9
+01cb 01d3 01e5 01g5 01gf 1003 1008 100c 1028 102b
+1032 103b 1069 106d 108g 1097 10e7 10eb 110g 1110
+```
+
+**Proposition 8.5** (*computer-assisted; reproduced computation; non-existence = solver output*). For W(3, 17) the searches gave the following. (a) m = 7: there are 7-ovoids stabilised by an element of order 29, and none stabilised by the cyclic group of order 145 containing it. The 7-ovoid of Theorem 8.4 has a stabiliser of order 29 in PGSp(4, 17), which is the automorphism group of W(3, 17). (b) m = 3: no 3-ovoid is stabilised by an element of order 29. (c) m = 5: no 5-ovoid is stabilised by the cyclic group of order 145. For an element of order 29 the question is open: CP-SAT was undecided after 330 s and, in the cyclic model, after 660 s, and the local search found no solution in 2138 restarts. This is weak evidence: for m = 7 the same search succeeded once, after 491 restarts, and failed in more than 1900 further restarts. Parallel tempering (Section 12), which found a 7-ovoid in this model after 73 seconds, found no 5-ovoid in five runs of 240 to 300 s; the smallest values of the cost (line sum − 5) reached were 20, 10, 20, 20, 20. For the cyclic group of order 9 generated by an element that fixes a hyperbolic line pointwise, CP-SAT was undecided after 75 s for each of m = 3, 5, 7.
+
+### 8.4 Summary for small q, and larger q
+
+**Table 6** (table; existence cited [4], [6], [2], Theorems 8.2, 8.4; non-existence Lemma 2.2 and [2, Theorem 1.1]). Non-trivial m-ovoids of W(3, q), 1 ≤ m ≤ q, for odd q ≤ 25. From [2]: the values 3, 7 for q = 9 in the second column and the odd values 1 < m < q in the third column for q = 7, 11, 19, 23. From this paper: the values 5, 9 for q = 13 and 7, 11 for q = 17 in the second column.
+
+| q | m-ovoids exist for m = | none for m = | open |
+|---|---|---|
+| 3 | 2 | 1, 3 | |
+| 5 | 2, 3, 4 | 1, 5 | |
+| 7 | 2, 4, 6 | 1, 3, 5, 7 | |
+| 9 | 2, 3, 4, 5, 6, 7, 8 | 1, 9 | |
+| 11 | 2, 4, 6, 8, 10 | 1, 3, 5, 7, 9, 11 | |
+| 13 | 2, 4, 5, 6, 7, 8, 9, 10, 12 | 1, 13 | 3, 11 |
+| 17 | 2, 4, 6, 7, 8, 9, 10, 11, 12, 14, 16 | 1, 17 | 3, 5, 13, 15 |
+| 19 | 2, 4, …, 18 | 1, 3, …, 19 | |
+| 23 | 2, 4, …, 22 | 1, 3, …, 23 | |
+| 25 | 2, 4, …, 24 and 13 | 1, 25 | 3, 5, …, 23 except 13 |
+
+**The cyclic group of order (q²+1)/2.** Let F = GF(q⁴) with primitive element ω, and take the form B(x, y) = Tr_{F/GF(q)}(θxy^{q²}) with θ = ω^{(q²+1)/2}, so that θ^{q²} = −θ. It is alternating and non-degenerate, so (F, B) is a model of W(3, q), and multiplication by an element β with β^{q²+1} = 1 preserves it. These multiplications form a cyclic group of order q²+1, which induces a cyclic group C of order (q²+1)/2 on the points; C fixes no point. If r is an odd prime dividing q²+1, then r does not divide q²−1, a Sylow r-subgroup of PGSp(4,q) is cyclic, and every element of order r is conjugate to an element of C; these are the elements of type (Irr) of Theorem 6.2, for which that theorem gives no restriction. For the whole group C there is one.
+
+**Proposition 8.6** (*prose; checkC.py reproduced computation*). Let q be odd. There is an involution σ ∈ PGSp(4,q) that maps every orbit of C on the points to itself. Consequently an m-ovoid of W(3,q) that is invariant under C has m even or m = (q+1)/2. In particular, if (q²+1)/2 is a prime r, then no element of order r of PGSp(4,q) stabilises an m-ovoid with m odd and m ≠ (q+1)/2.
+
+*Proof.* Let σ(x) = x^{q²}. It is GF(q)-linear, and B(σx, σy) = Tr(θx^{q²}y) = Tr(θ^{q²}xy^{q²}) = −B(x, y), because the trace is invariant under z ↦ z^{q²}. So σ is a similitude, and it induces an involution in PGSp(4,q); it is not the identity on the points, since it fixes the points of GF(q²) and of θGF(q²) only. For x ≠ 0 we have σ(x) = βx with β = x^{q²−1} and β^{q²+1} = x^{q⁴−1} = 1. So σ maps the point ⟨x⟩ into its orbit under C. A set invariant under C is therefore invariant under σ, and Theorem 4.2 applies: if m is odd, then m = (q+1)/2. If (q²+1)/2 = r is prime, an element of order r generates a conjugate of C. *q.e.d.*
+
+The lines GF(q²) and θGF(q²) are totally isotropic, so σ is of type (I2). For q ≤ 29 the number (q²+1)/2 is prime exactly when q ∈ {3, 5, 9, 11, 19, 25, 29}; so the proposition contains the statement about elements of order 41 in Proposition 8.1(b), and the statements about the groups of order 85 and 145 in Propositions 8.3 and 8.5, which were first found by computation. For q = 25 and q = 29 it shows that no element of order 313, respectively 421, stabilises an m-ovoid with m odd, m ≠ (q+1)/2; our searches had found the same. Proper subgroups of C are not covered, and the examples for q = 13 and q = 17 show that they can stabilise m-ovoids with m odd. The value m = (q+1)/2, which the proposition allows, does occur for q = 9: there is a 5-ovoid of W(3, 9) with an element of order 41. It does not occur for q = 5, 13, 17, 29: for the primes q ∈ {5, 7, 11, 13, 17, 29} we solved the model for C, which has 2(q+1) variables, for every m, and found m-ovoids invariant under C exactly for the even values of m.
+
+**A pattern.** In the three new examples m = (q+1)/2 − 2; for q = 5 this value is 1, and there is no ovoid. For q = 13 and q = 17 the prescribed group is the subgroup of index 5 in C; such a subgroup exists when q² ≡ −1 (mod 5). In this situation the sets are unions of cyclotomic classes. The point ⟨ω^a⟩ depends on a modulo (q+1)(q²+1), the orbits of C are the residue classes modulo 2(q+1), and those of its subgroup of index 5 are the residue classes modulo 10(q+1). So a set invariant under this subgroup is {⟨ω^a⟩ : a mod 10(q+1) ∈ D} for a set D of residues, and for an m-ovoid |D| = 10m. The supplement contains such sets D for the examples of Theorems 8.2 and 8.4 (50 residues modulo 140 and 70 residues modulo 180, with respect to a primitive element of the field GF(q)[g]), and for a further 5-ovoid of W(3, 13) in the model (F, B) above, with the polynomial defining ω. We saw no structure in them. The next prime powers q ≡ 1 (mod 4) with q² ≡ −1 (mod 5) are 37, 53, 73, 97. For q = 37 and m = 17 the model has 380 variables, and neither the local search (260 restarts) nor parallel tempering (400 s, smallest cost 222) came close to a solution, so we do not know whether the pattern continues; the methods do not scale. For q = 25 and q = 29 we tried no other group, so nothing is known about odd m ≠ (q+1)/2 there.
+
+## 9. An explicit model for type (C1), and the classification for q = 9
+
+The examples for q = 9 are invariant under a group of order (q+1)/2 that fixes a hyperbolic line pointwise. For such a group the orbits and the t.i. lines can be written down, and an invariant m-ovoid becomes an array of zeros and ones with q+1 rows and 2(q−1) columns. We describe this model, in which all searches of this section were made. Let q ≡ 1 (mod 4), E = GF(q²) with primitive element ω and norm N(z) = z^{q+1}, and let δ ∈ E with δ^q = −δ. Then T(x, x′) = Tr_{E/GF(q)}(δxx′^q) = δ(xx′^q − x^q x′) is a non-degenerate alternating form on the GF(q)-space E, and V = E ⊕ E, B((x, y), (x′, y′)) = T(x, x′) + T(y, y′) is a model of W(3, q) in which ℓ₁ = E ⊕ 0 and ℓ₂ = 0 ⊕ E = ℓ₁⊥ are hyperbolic lines. Let K be the subgroup of order (q+1)/2 of E* and H = {(x, y) ↦ (x, ky) : k ∈ K}. Since N(k) = 1, H is a subgroup of Sp(V); it is cyclic of odd order (q+1)/2, acts faithfully on the points and fixes ℓ₁ pointwise, and its elements of prime order are of type (C1). For q = 9 it is conjugate to the group ⟨h⟩ of Section 8.1. Write log for the logarithm to the base ω and put ζ = ω^{q−1}, an element of order q+1.
+
+**Proposition 9.1** (*prose; the counting clauses of (iii) Lean: `colSum_split`, `array_row_total`, `array_total_size`*). Let q ≡ 1 (mod 4). (i) The t.i. lines of (V, B) are the (q+1)² lines that join a point of ℓ₁ to a point of ℓ₂, and the q(q²−1) lines L_{α,β} = {(x, αx + βx^q) : x ∈ E}, α, β ∈ E, N(α) − N(β) = −1. (ii) The orbits of H on the points are: the q+1 points ⟨(x, 0)⟩ of ℓ₁, labelled by i = log x mod (q+1); two orbits of length (q+1)/2 on ℓ₂, labelled by e = log y mod 2; and 2(q²−1) orbits of length (q+1)/2 on the other points ⟨(x, y)⟩, labelled by the pairs (i, c) = (log x mod (q+1), (log y − log x) mod 2(q−1)) ∈ Z_{q+1} × Z_{2(q−1)}. (iii) Let O be a set of points invariant under H, and let a_i, b_e, t(i, c) ∈ {0, 1} say whether the orbit with that label is in O. Then O is an m-ovoid if and only if
+
+```text
+a_i + b_e + Σ_{c ≡ e−i (2)} t(i,c) = m   for all i ∈ Z_{q+1}, e ∈ Z_2,
+Σ_i t(i, log(α + βζ^i) mod 2(q−1)) = m   for all α, β with N(α) − N(β) = −1.
+```
+
+The pairs (α, β) and (kα, kβ), k ∈ K, give the same equation, so there are at most 2(q+1) + 2q(q−1) different equations in q+3+2(q²−1) unknowns.
+
+*Proof.* (i) The plane ⟨(x, 0)⟩⊥ is GF(q)x ⊕ E, so every t.i. line through a point of ℓ₁ meets ℓ₂, and conversely. A t.i. line that meets neither ℓ₁ nor ℓ₂ is the graph of a GF(q)-linear bijection φ of E with T(φx, φx′) = −T(x, x′). Every GF(q)-linear map of E has the form φ(x) = αx + βx^q, and a direct computation gives φ(x)φ(x′)^q − φ(x)^qφ(x′) = (N(α) − N(β))(xx′^q − x^qx′). The equation N(β) = N(α) + 1 has q+1 solutions β for each of the q²−q−1 elements α with N(α) ≠ −1 and the solution β = 0 for each of the q+1 elements with N(α) = −1; this gives q(q²−1) lines, and (q+1)² + q(q²−1) = (q+1)(q²+1). (ii) Two pairs (x, y), (x′, y′) with xy ≠ 0 give points in the same orbit if and only if (log x′, log y′) − (log x, log y) lies in the subgroup U of Z_{2q²−1} generated by (q+1, q+1) (scalars) and (0, 2(q−1)) (the group K). The map (u, v) ↦ (u mod (q+1), (v−u) mod 2(q−1)) is a homomorphism onto Z_{q+1} × Z_{2(q−1)}; its kernel contains U and has the same order (q²−1)²/2(q²−1) = (q−1)(q+1)/2 as U, since the two generators generate subgroups of orders q−1 and (q+1)/2 that meet trivially. The points of ℓ₁ are fixed. On ℓ₂ the point ⟨(0, y)⟩ is given by log y modulo q+1, and K adds the multiples of 2(q−1); modulo q+1 these are the multiples of 4, hence, (q+1)/2 being odd, all even residues. So H has two orbits on ℓ₂, given by log y modulo 2. (iii) The line through ⟨(x, 0)⟩ and ⟨(0, y)⟩ contains the points ⟨(x, λy)⟩, λ ∈ GF(q)*, with labels (i, log y − log x + (q+1)j), 0 ≤ j ≤ q−2. Because (q+1)/2 is odd, gcd(q+1, 2(q−1)) = 2, and these second coordinates are the q−1 residues of the parity of log y − log x, each once; and log x ≡ i (mod 2). The point of L_{α,β} over x is (x, x(α + βx^{q−1})), and x^{q−1} = ζ^i with i = log x mod (q+1); here α + βζ^i ≠ 0 because N(α) ≠ N(β). So L_{α,β} contains one point of each of the orbits (i, log(α + βζ^i)), i ∈ Z_{q+1}, and no point of ℓ₁ ∪ ℓ₂. Finally L_{kα,kβ} is the image of L_{α,β} under an element of H. *q.e.d.*
+
+**Geometric meaning.** For ν ∈ GF(q)* the quadric H_ν : N(y) = νN(x) is hyperbolic. These q−1 quadrics partition the points off ℓ₁ ∪ ℓ₂, and each is invariant under H. The plane π_i = ⟨(x, 0)⟩ ⊕ ℓ₂ meets H_ν in a conic, on which H has two orbits; we call them half-conics. The orbit (i, c) is a half-conic in the plane π_i on the quadric with ν = N(ω)^c, which depends on c modulo q−1, and the orbits (i, c) and (i, c + q−1) are the two halves of one conic; they are interchanged by the involution (x, y) ↦ (x, −y). So an H-invariant set consists of points of ℓ₁, of none, one or both halves of ℓ₂, and of half-conics in the q+1 planes through ℓ₂; the first family of equations in (iii) says how many half-conics it contains in each plane, and the second is a condition on the N-circles {α + βz : N(z) = 1} of E. By Lemma 2.1(b), Σ_i a_i + ((q+1)/2)(b₀ + b₁) = 2m. The collineations (x, y) ↦ (ux, uy), u ∈ E*, and (x, y) ↦ (x^q, y^q) normalise H and act on the labels by (i, c) ↦ (i + log u, c) and (i, c) ↦ (−i, qc); the isometries (x, y) ↦ (φ(x), y), φ ∈ SL(2, q), commute with H and act on the arrays in a less transparent way.
+
+**The case q = 9.** Here the arrays have 10 rows and 16 columns, and the model has 172 unknowns and 164 equations, of rank 91. Table 7 shows one solution with m = 3 in each of the six classes of Proposition 8.1(d). In each of them six points of ℓ₁ are in the set and no point of ℓ₂, the rows with a_i = 1 contain two half-conics of each parity and the other rows three, and three of the cells (i, log(α + βζ^i)), i ∈ Z₁₀, are occupied for each of the 720 pairs (α, β) with N(α) − N(β) = −1. This is a description of the six sets that can be checked by hand in principle, and it is all the structure we found: by Proposition 8.1(d) the arrays have no symmetry beyond H, and we see no rule in them.
+
+**Table 7** (*reproduced computation; checked by `check_arrays.py` and by the independent program*). Six 3-ovoids of W(3, 9) in the model of Proposition 9.1, one in each class of Proposition 8.1(d); class 1 is the class of the 3-ovoid of [2]. Row i = 0, …, 9 shows a_i and then t(i, c) for c = 0, …, 15, with a dot for 0; here b₀ = b₁ = 0. The field GF(81) is GF(3)[X]/(X⁴ + X + 2) with ω = X.
+
+```text
+class 1: a = 0 0 1 1 1 0 0 1 1 1
+1.1...1....1.1.1
+11.11......11...
+....1.11.......1
+.........1.11.1.
+..11.11.........
+...1...1.11.1.1.
+1...11.11......1
+1..1......11....
+1.1....1.....1..
+.1........1...11
+
+class 2: a = 1 1 1 1 0 1 0 0 1 0
+....1..1....11..
+1.........11.1..
+1..1..1........1
+..1......11....1
+1.1...11.1...1..
+1...11....11...1
+1...1....1.11..1
+.1........1..11.
+......1.11...1..
+..1..1....111..1
+
+class 3: a = 0 1 1 1 0 1 1 0 0 1
+..1........11..1
+...11.1.11.....1
+...1......11..1.
+1..11..1..11....
+..1....1..1....1
+.11....11.......
+11.1....1.11....
+1.....11.11.11..
+.1..11....1.....
+..11........11..
+
+class 4: a = 1 1 1 1 0 0 0 1 1 0
+11...1........1.
+...11.11........
+...11....1..1...
+...1.11.......1.
+11....11..11....
+11.....1..1.....
+.1...11.1.1....1
+1..1....11..11..
+...1.11.....1...
+.1..111..11.....
+
+class 5: a = 1 0 1 0 1 1 0 0 1 1
+1..1..1.....11.1
+...11.1..1......
+.1...1....1...1.
+1.....11...1....
+1.111..1.......1
+...111........1.
+......1...11.1..
+11....11...11...
+.1...1.11.1...1.
+.1......11..1...
+
+class 6: a = 1 1 1 1 0 0 1 1 0 0
+..........1.11.1
+......1.11...1..
+1....1..1......1
+....1.11.1......
+1....1..1.11.1..
+......11.11...11
+.......11...1..1
+...1..1....1..1.
+....1.1....111.1
+....1.1....1.111
+```
+
+**Theorem 9.2** (*computer-assisted; reproduced computation: the three enumerations re-run complete, 0/6/0 solutions, two runs each; nauty certificates and lines re-checked*). Up to the action of PΓSp(4, 9) there are exactly six 3-ovoids of W(3, 9) that admit an automorphism of order 5, namely the six sets of Proposition 8.1(d) and Table 7. Each of them has a stabiliser of order 5.
+
+*Proof.* Let g be an automorphism of order 5 of a 3-ovoid O. It lies in PSp(4, 9), which has index 4 in PΓSp(4, 9), and by Theorem 6.2 it is of type (C1), since types (C2) and (C3) require 5 | m. The subgroups of order 5 of type (C1) are conjugate, so we may assume that O is invariant under H, that is, a solution of the model of Proposition 9.1 with m = 3. Let a be the number of points of O on ℓ₁. By Lemma 2.1(b) either a = 6 and O ∩ ℓ₂ = ∅, or a = 1 and O contains exactly one of the two orbits of H on ℓ₂. The normaliser N(H) of H in PΓSp(4, 9) has order 28800: its elements are induced by the pairs (g₁, g₂) of semilinear maps of E with the same field automorphism and the same multiplier for the form T, where g₁ is arbitrary and g₂(y) = uy^φ with u ∈ E* and φ ∈ Aut(E); there are 720 · 320 such pairs and 8 scalars. It permutes the solutions of the model, and it induces a group of order 5760 on the 172 labels, generated by the permutations induced by (x, y) ↦ (ωx, ωy), (x⁹, y⁹), (x³, y³), (x, −y) and (φ(x), y) for two elements φ of SL(2, 9). This group induces PΓL(2, 9) on ℓ₁, which has two orbits on the sets of four points, of lengths 30 (the Baer sublines) and 180; and it is transitive on the 20 pairs consisting of a point of ℓ₁ and an orbit of H on ℓ₂. So there are three cases: (A1) a = 6 and the complement of O in ℓ₁ is a Baer subline; (A2) a = 6 and it is not; (B) a = 1. In each case the unknowns a_i, b_e were fixed to one representative, whose stabiliser S in the group of order 5760 has order 192, 32 and 288 respectively, and CP-SAT enumerated all solutions t that are lexicographically least in their orbit under S; this condition was imposed by the constraints t ≤_lex t ∘ s for all s ∈ S. The three enumerations ran to completion:
+
+| case | \|S\| | solutions | time |
+|---|---|---|---|
+| (A1) | 192 | 0 | 319 s |
+| (A2) | 32 | 6 | 959 s |
+| (B) | 288 | 0 | 165 s |
+
+The six solutions of case (A2) were checked to be 3-ovoids. Their nauty certificates are those of the six sets of Proposition 8.1(d), and they have the six different lists of numbers of hyperbolic lines given there. Every 3-ovoid that is invariant under H is mapped by an element of N(H) to a solution of one of the three cases, and then by an element of S to the solution that is least in its orbit; so it is equivalent to one of these six. The stabilisers were computed for Proposition 8.1(d). That the enumerations are complete rests on the solver: no certificate was produced. Cases (A1) and (B) were run a second time, with other representatives of the cases and another seed of the solver, with the same result (481 s and 241 s); so was case (A2), again with six solutions in the six classes (989 s). Proposition 9.5 below is a further check of case (A2). The run for case (B) took less than three minutes, whereas without the symmetry constraints the same solver had left this case undecided after 500 s (Section 8.1). *q.e.d.*
+
+**Corollary 9.3** (*prose; depends on the solver output behind Proposition 8.1(c)*). The stabiliser in PΓSp(4, 9) of a 3-ovoid of W(3, 9) either has order 5, and the 3-ovoid is one of the six of Theorem 9.2, or is a 3-group all of whose elements of order 3 are transvections.
+
+*Proof.* The stabiliser G has odd order by Theorem 4.2, and |PΓSp(4, 9)| = 2¹⁰ · 3⁸ · 5² · 41. There is no element of order 41 by Proposition 8.6. If 5 divides |G|, Theorem 9.2 applies. Otherwise G is a 3-group. An element of order 3 of PΓSp(4, 9) lies in PSp(4, 9) and is induced by an element 1 + N of order 3 of Sp(4, 9), which is unipotent. The Jordan blocks of a non-trivial unipotent element of Sp(4, q) have sizes (2,1,1), (2,2) or (4), and in the last case the order is 9. So N² = 0, and N has rank 1, in which case 1 + N is a transvection, or rank 2, which is excluded by Proposition 8.1(c). *q.e.d.*
+
+For transvections there is a restriction that can be proved by counting. In W(3, 9) a transvection has order 3 and does not generate the root group of its centre, so Theorem 5.1 does not apply to it.
+
+**Proposition 9.4** (*prose: the counting; the arithmetic cases are an explicit computation, `transv_count.py`*). Let O be a non-trivial m-ovoid of W(3, 9) that is invariant under a transvection with centre C. Then 3 ≤ m ≤ 7. If m = 3, then C ∉ O, and of the 81 hyperbolic lines through C exactly 15 are disjoint from O, 60 meet O in three points and 6 in six points.
+
+*Proof.* Let τ : x ↦ x + aB(x, c)c, a ≠ 0, be the transvection, C = ⟨c⟩, and ε = χ(C). If ℓ is a hyperbolic line through C, then B(x, c) ≠ 0 for the points ⟨x⟩ ≠ C of ℓ, so τ permutes these nine points in three orbits of length 3. Hence |ℓ ∩ O| = ε + 3k with 0 ≤ k ≤ 3, and by Lemma 2.1(b) the polar line λ = ℓ⊥ contains a = 2m − ε − 3k ≥ 0 points of O. The lines λ are the 81 lines of C⊥ not through C, and Lemma 2.1(c) with P = C gives Σ_λ a = 9(n_C − ε), Σ_λ a(a − 1) = n_C(n_C − 1) − 10m(m − 1), n_C = 10m − 9ε. Let m = 3. If ε = 1, then a ∈ {5, 2} and n_C = 21; the first sum, 180, forces six lines with a = 5 and 75 with a = 2, and then the second sum is 6 · 20 + 75 · 2 = 270 and not 360. If ε = 0, then a ∈ {6, 3, 0} and n_C = 30; the two sums, 270 and 810, give 15 lines with a = 6, 60 with a = 3 and 6 with a = 0, that is, 15 lines ℓ with no point of O, 60 with three and 6 with six. Let m = 2. If ε = 0, then a ∈ {4, 1} and n_C = 20; the first sum, 180, gives 33 lines with a = 4, and the second is 33 · 12 = 396 and not 360. If ε = 1, then a ∈ {3, 0} and n_C = 11; the first sum, 90, gives 30 lines with a = 3, and the second is 180 and not 90. So m ≠ 2, and m ≠ 8 by complementation. The same count leaves one or two possibilities for the numbers of lines in each of the other cases m = 4, 5, 6 and m = 7 (where C ∈ O); they are listed in the supplement. For m = 5 there is an example: a 5-ovoid of W(3, 9) that is invariant under a transvection was found by parallel tempering in a minute. For m = 3 we could not decide the question: CP-SAT, on the model for the transvection with symmetry constraints for 2999 elements of the normaliser of the transvection group, was undecided after 2401 s, and so were two shorter runs with C ∉ O imposed; two runs of 22 minutes with the further normalisation that two given points on t.i. lines through C are in O (which elations with centre C allow) were undecided as well. Parallel tempering reached cost 6 in 300 s without finding a 3-ovoid. *q.e.d.*
+
+A random search in the model of Proposition 9.1 agrees with Theorem 9.2.
+
+**Proposition 9.5** (*computer-assisted; reproduced computation: 600 seeds re-run*). Parallel tempering (Section 12) was run on the model of Proposition 9.1 for q = 9 and m = 3 with 600 different seeds. Every run ended with a 3-ovoid, after about one second on average. All 600 sets have six points on ℓ₁ and none on ℓ₂, and each has one of the six lists of numbers of hyperbolic lines of Proposition 8.1(d); the six lists occurred 97, 91, 109, 109, 103 and 91 times, in the order of that proposition.
+
+Since the stabiliser of each of the six sets is H, each class consists of |N(H)|/|H| = 5760 solutions of the model, so the model has exactly 34560 solutions with m = 3, and the frequencies are what one expects if the search samples them uniformly.
+
+**Larger q.** For q = 13 the model has 352 unknowns and 340 equations, of rank 183, and for q = 17 it has 596 unknowns and 580 equations. For q = 13 and m = 5, where Lemma 2.1(b) leaves the two cases a = 10, O ∩ ℓ₂ = ∅ and a = 3 with one orbit of ℓ₂ in O, we found no solution: CP-SAT was undecided after 600 s in the first case and after 240 s in the second, and parallel tempering ended with costs 16 and 44 after 420 s and 200 s. This says little: the same search found no solution with m = 6 or m = 7 in 90 s either, and we do not know whether any m-ovoid of W(3, 13) is invariant under H. So we do not know whether the examples of type (C1) for q = 9 have analogues for larger q; the enumeration behind Theorem 9.2 is out of reach for q = 13 with our means, because the arrays have 14 rows and 24 columns and the stabilisers of the cases are small.
+
+## 10. Regular systems of Q(4, q) and Q+(5, q)
+
+An m-regular system of a polar space with respect to points is a set of generators such that every point lies on exactly m of them; the notion goes back to Segre [13], and regular systems of the classical polar spaces are studied in [7]. The generalised quadrangle Q(4, q) is the dual of W(3, q), so an m-regular system of Q(4, q) is the same thing as an m-ovoid of W(3, q), as is noted in [7], where for q odd the regular systems of Q(4, q) that are listed are those with m even from [4]. In this language the results of [2] and Theorems 8.2 and 8.4 read as follows.
+
+**Corollary 10.1** (*cited: [2, Corollary 2.9] and [2, Theorem 3.3], Theorems 8.2 and 8.4; the equivalence with m-ovoids is [7]*). For q ≡ 3 (mod 4) the parabolic quadric Q(4, q) has no m-regular system with respect to points with m odd. Q(4, 9) has a 3-regular system, Q(4, 13) a 5-regular system and Q(4, 17) a 7-regular system with respect to points.
+
+The first statement is [2, Corollary 2.9], and the 3-regular system of Q(4, 9) is the 3-ovoid of [2]. For m = 1 the first statement is contained in the classical fact that Q(4, q), q odd, has no spread [11, 3.4.1].
+
+An m-ovoid of W(3, q) also gives a regular system of the Klein quadric. Under the Klein correspondence the points of Q+(5, q) are the lines of PG(3, q), and its generators are the planes of two families, which correspond to the points and to the planes of PG(3, q); a point of Q+(5, q) lies on a generator if and only if the line is incident with the point or the plane.
+
+**Corollary 10.2** (*Lean: `klein_regular`; the construction of the generators is prose; the lift of a regular system of Q(4,q) to Q+(5,q) is [7, Theorem 3.3(2)]*). Let O be an m-ovoid of W(3, q). The generators of Q+(5, q) that correspond to the points of O and to the planes P⊥, P ∈ O, form a 2m-regular system of Q+(5, q) with respect to points. In particular Q+(5, 9) has a 6-regular system, Q+(5, 13) a 10-regular system and Q+(5, 17) a 14-regular system with respect to points.
+
+*Proof.* A line ℓ of PG(3, q) lies in the plane P⊥ if and only if P ∈ ℓ⊥. So the number of chosen generators on the point ℓ of Q+(5, q) is |ℓ ∩ O| + |ℓ⊥ ∩ O|, which is 2m: for a t.i. line because ℓ⊥ = ℓ, and for a hyperbolic line by Lemma 2.1(b). *q.e.d.*
+
+The first statement is the case of [7, Theorem 3.3] in which a regular system of Q(4, q) is lifted to Q+(5, q); for q odd the corollary drawn there [7, Corollary 3.7] gives 2m-regular systems of Q+(5, q) for even m, so the three systems above, with 2m ≡ 2 (mod 4) and 2m ≠ q+1, have parameters that are not obtained there. We did not examine whether they can be obtained in another way, and the parity argument of [2] says nothing about regular systems of Q+(5, q) that do not come from W(3, q).
+
+## 11. Open problems
+
+1. For which q ≡ 1 (mod 4) does W(3, q) have a 3-ovoid, or an m-ovoid for every m with 2 ≤ m ≤ q−1, as it does for q = 5 and q = 9? The open cases for q ≤ 25 are in Table 6; the smallest is m = 3 in W(3, 13) (Proposition 8.3). Are the 3-ovoid of [2] and the examples of Theorems 8.2 and 8.4 members of a family, and do they have descriptions without coordinates? In all three m = (q+1)/2 − 2. Is there a ((q+1)/2 − 2)-ovoid of W(3, q) for every q ≡ 1 (mod 4), q ≥ 9? For q ≡ −1 (mod 5), is there one that is a union of cyclotomic classes of order 10(q+1) of GF(q⁴), as for q = 13, 17 (Section 8.4)? Is the complement of any of these sets the union of a (q+1)/2-ovoid and a 2-ovoid?
+2. Is there a 3-ovoid of W(3, 9) other than the six of Theorem 9.2? By Corollary 9.3 its stabiliser would be a 3-group all of whose elements of order 3 are transvections; is there one with trivial stabiliser, or one that is invariant under a transvection (Proposition 9.4)? Do the arrays of Table 7 follow a rule that extends to other q ≡ 1 (mod 4), and is there an m-ovoid with m odd, m ≠ (q+1)/2, invariant under the group H of Proposition 9.1 for some q > 9?
+3. No 3-ovoid of W(3, 5) admits an element of order 13, while for even m there are m-ovoids with an element of type (Irr) for q = 3, 5, 7. For q ≡ 1 (mod 4), an element of prime order dividing q²+1 can stabilise an m-ovoid with m odd: the examples for q = 13 and q = 17 have m = 5, 7 and elements of order 17, 29. It cannot if m ≠ (q+1)/2 and the element generates the whole cyclic group of order (q²+1)/2 (Proposition 8.6). For m = (q+1)/2 and q ≡ 1 (mod 4) the question is open; for q = 9 there is a 5-ovoid with an element of order 41.
+4. For q = p^h, h ≥ 2: which single elements of order p, and which field automorphisms, can stabilise a non-trivial m-ovoid? For q = 9 a transvection stabilises a 5-ovoid. Whether it can stabilise a 3-ovoid is open; it stabilises no 2-ovoid (Proposition 9.4).
+
+## 12. Computations
+
+All computations are for q prime, except those for q = 9 in Sections 8.1 and 9 and one run for q = 25. They use the model B(x, y) = x₀y₁ − x₁y₀ + x₂y₃ − x₃y₂, with Python 3.13, OR-Tools 9.15 (CP-SAT, two workers unless said otherwise) and CaDiCaL 1.5.3 through PySAT. Sections 8 and 9 also use nauty through pynauty 2.8.8 and programs in C for the local search, for parallel tempering and for an independent check. The code and the logs are in the supplement, which is shared with the companion paper [2].
+
+**Representatives.** For each type we used an explicit matrix where one is easy to write down, and otherwise a power of a random product of transvections and a similitude. A type is recognised by its numbers of fixed points, fixed t.i. lines and fixed hyperbolic lines, which are listed in the tables. For q = 3, 5, 7, 11 a random search over 1500 to 2500 elements produced no fixed structure other than those of Lemma 4.1, Section 5 and Proposition 6.1.
+
+**Searches.** For an element g and a value m, the model has one 0/1 variable for each orbit of g on points and one equation for each t.i. line, together with the implied equations of Lemma 2.1(a). Every example found was checked directly against the definition and against invariance under g. In Tables 1–3 every cell was decided; all but two took under 2 s, and the cells for type (S1) with m = 3, 5 in W(3, 7) took 82 s and 97 s. For the two entries c with m = 3 in Table 3 a second run of CP-SAT, with representatives found by an independent random search, gave the same answer, and the SAT solver CaDiCaL, on a clause encoding of the same systems written by a separate program, reports them unsatisfiable. In all tables the solver agrees with the theorems: no example was found in a cell excluded by a theorem.
+
+**Checks.** The identities of Lemma 2.1 were verified on m-ovoids of W(3, 3) (m = 2), W(3, 5) (m = 2, 3) and W(3, 7) (m = 2, 4). The two polynomial identities in the proof of Theorem 5.1 were verified symbolically. The statements of Theorems 4.2(b),(c), 5.3 and 6.2 (S1),(S2) about the position of O on the fixed points were verified on the examples found for q = 5 and q = 7.
+
+**Section 8.1.** For q = 9 the group elements are 4 × 4 matrices over GF(9), with table arithmetic. Representatives of the classes of elements of prime order were taken from 400 random products of transvections (powers of elements of suitable order) and, for order 3, from explicit matrices; a class is recognised by its numbers of fixed points and fixed t.i. lines. The model is the one described above under Searches, solved with CP-SAT. For the element of type (C1) and m = 3 it has 172 variables and 164 distinct line equations, and a solution was returned after 2 to 4 seconds in three runs. The 3-ovoid of [2] is in the file ovoid_q9_m3.json of the supplement, and verify_q9.py is an independent program that checks it; it uses no other file. As a calibration, the same search finds 5-ovoids for the elements of types (C1), (C2), (C3), (Irr) and one class of order 3, and 2-ovoids for types (C1) and (Irr). Before this search, a simulated annealing program had been run for q = 9; with the cooling schedule used it did not even find the 4-ovoids that exist (420 s), so it says nothing about m = 3, and it was stopped. For q = 13 the model for an element of order 7 of type (C1) has 352 variables and 340 distinct line equations. We added the equation of Lemma 2.1(b) and assumed that e₀, e₁ ∈ O and e₀ + e₁ ∉ O; this is no loss of generality, because the centraliser of h in PGSp(4, q) induces PGL(2, q) on ℓ₁, which is transitive on triples of distinct points, and |ℓ₁ ∩ O| = 6. With these additions CP-SAT was undecided after 2400 s, on two processor cores shared with other runs (and when it was stopped after 12 minutes in an earlier run with fewer subsolvers; the run for an element of order 5 took 17 minutes). The 5-ovoid of Theorem 8.2 was returned after 6 s by the model for an element of order 17 (140 variables), a power of a random product of transvections; it is in the file ovoid_q13_m5_rand-17.json, with the matrix g, and verify_prime.py is the separate program mentioned in the proof. A further program, check_table_q13.py, rebuilds the set of Theorem 8.2 from the source of this paper (the matrix g and Table 4) and checks it again. For the searches with q ≥ 13 the elements of order 5, 17, 29, 313, 421 are powers of random products of transvections, and the other groups are generated by block-diagonal matrices.
+
+**Sections 8.1–8.4: local search, stabilisers, the cyclic model.** The local search works on the same orbit model: one 0/1 variable per point orbit, the cost Σ_j (Σ_j c_j x_j − m)² over the distinct line equations, single flips accepted by the Metropolis rule, geometric cooling, and restarts from random sets of density m/(q + 1). With the element of order 5 for q = 9 it finds a 3-ovoid in about a second; with the element of order 17 for q = 13 a 5-ovoid in 1 to 40 seconds; with the element of order 29 for q = 17 it found the 7-ovoid of Theorem 8.4 after 491 restarts (197 s), and in further runs with more than 1900 restarts in all it found nothing. Without a prescribed group it does not even find the 2-ovoids of W(3, 9). So a failure of this search means little. For q = 13 and m = 3 it found nothing in 735 restarts with an element of order 7 of type (C1), and nothing in 713 restarts with an element of order 5. Stabilisers and equivalence were computed with nauty [10], on the incidence graph of W(3, q) with the points of the set, the other points and the lines as colour classes. As a check, for q = 9 the group of the graph with two colour classes has order 6886425600 = |PΓSp(4, 9)|. For the cyclic model of Section 8.4, q prime, GF(q⁴) is GF(q)[t]/(f) with f primitive, with tables of powers and logarithms; the model is computed from the q + 1 t.i. lines through each of the points ⟨ω^a⟩, 0 ≤ a < 10(q + 1). For q = 13 and q = 17 it has the same numbers of variables and of distinct equations as the model built from matrices, and a 5-ovoid of W(3, 13) found in it was converted to coordinates and checked. The 7-ovoid of Theorem 8.4 is in the file ovoid_q17_m7_rand-29.json. It was checked by verify_prime.py and by verify.c, a second independent program, in C, which visits every t.i. line from each of its points; check_table.py rebuilds the sets of Theorems 8.2 and 8.4 from the source of this paper.
+
+**Sections 9 and 10: parallel tempering, the model for type (C1), enumeration with symmetry.** In the last round of computations the local search with restarts was replaced by parallel tempering on the same orbit model and with the same cost: twelve copies of the system at temperatures in geometric progression from 0.3 to 3, each making 1000 single flips by the Metropolis rule between two rounds in which neighbouring copies are exchanged with probability min{1, exp((1/T_i − 1/T_j)(E_i − E_j))}. On the model for the element of order 29 and m = 7 (q = 17), where the earlier search had succeeded once in about 2400 restarts, a run with these parameters found a 7-ovoid after 73 seconds; for q = 13 and m = 5 with the element of order 17 every one of 31 runs found a 5-ovoid within 60 seconds, and for q = 9 a run takes about a second. For the open cases it found nothing: for q = 17 and m = 5 see Proposition 8.5; for q = 13 and m = 3 the smallest costs reached in 240 s were 60 with the element of order 7 and 108 with the element of order 5; for q = 37 and m = 17 it was 222 after 400 s. As before, a run that finds nothing proves nothing. A variant for the model of Proposition 9.1, in which the equations of the lines meeting ℓ₁ are built in and a move exchanges two half-conics of one plane, was not better.
+
+The model of Proposition 9.1 is built by the script c1model.py from a table of logarithms of GF(q²); for q = 9, 13, 17 it has the same numbers of unknowns and of equations as the model built from matrices for an element of type (C1). Its solutions are converted to coordinates in which the form is x₀y₁ − x₁y₀ + x₂y₃ − x₃y₂ and are then checked on all t.i. lines by a count that does not use the model. The six arrays of Table 7 were matched with the six classes of Proposition 8.1(d) by their nauty certificates, and the script check_arrays.py rebuilds the six sets from the table as it is printed in the source of this paper and checks them on all t.i. lines. For Theorem 9.2 the script classify9.py generates the group induced by N(H) on the 172 labels from the maps named in the proof, checks that it has order 5760 and permutes the 164 equations, adds for every element s of the stabiliser of the case the constraint t ≤_lex t ∘ s on the 160 unknowns t(i, c), encoded with auxiliary variables for the prefixes, and runs CP-SAT with one worker in the mode that enumerates all solutions; the six solutions of case (A2) were then checked on all lines, and their nauty certificates are those of the six classes. For the transvection of Proposition 9.4 the script symsolve.py builds the orbit model, generates 2999 permutations of the orbits from eight matrices that normalise the transvection group, checks that each permutes the equations, and adds the lex-leader constraints on a prefix of length 40; CP-SAT was undecided for m = 3 after 2401 s, and after about 10 minutes in two further runs with C ∉ O imposed. Parallel tempering on the model for a transvection (334 unknowns) reached cost 6 in 300 s without finding a 3-ovoid, while it found a 5-ovoid in under a minute. The same kind of enumeration was tried in the cyclic model for q = 13 and m = 5 (140 unknowns, with the 40 maps a ↦ q^e a + t of Z₁₄₀ that permute the equations as symmetries). It was stopped after 11 minutes, when it had listed one solution; so the number of classes of 5-ovoids of W(3, 13) with an automorphism of order 17 is not known. The census of Proposition 8.3(a) classifies the solutions by their numbers of hyperbolic lines; the thirteen representatives were checked by verify.c, and their stabilisers were computed with nauty.
+
+**What is not certified.** The infeasibility results marked c in the tables rest on solver output; no proof certificate was produced or checked. The theorems of Sections 4–6 do not depend on any computation. Theorems 8.2 and 8.4, like the 3-ovoid of [2], are statements about explicit sets of 850, 2030 and 246 points, and they are certified by direct counts that the reader can repeat in any system; the statements of Propositions 8.1, 8.3 and 8.5 that something does not exist rest on solver output only, and the orders of the stabilisers on nauty. That the six 3-ovoids of Proposition 8.1(d) and the thirteen 5-ovoids of Proposition 8.3(a) are pairwise inequivalent is certified by the numbers of hyperbolic lines given there, and each of these sets was checked by an independent program; that there are no other 3-ovoids of W(3, 9) with an element of order 5 is Theorem 9.2, which rests on solver output as described below. Proposition 8.6 does not depend on computation; like the other proofs added last, it has not been read by anyone else. Proposition 9.1, Proposition 9.4 and Corollaries 10.1 and 10.2 do not depend on computation beyond the theorems they quote. Theorem 9.2 does: that the six sets are 3-ovoids and are pairwise inequivalent is certified as before, but that there are no others with an automorphism of order 5 rests on three runs of CP-SAT that reported the enumeration complete, on the correctness of the symmetry constraints, which the script derives from an explicitly generated permutation group that it checks to permute the equations, and, for the reduction to the three cases, on Theorem 6.2 and Lemma 2.1. Each of the three cases was run twice, with different representatives and solver seeds. Proposition 9.5 is a report of a random experiment, and it is consistent with the theorem. Corollary 9.3 rests in addition on the solver output behind Proposition 8.1(c). The non-existence of m-ovoids with m odd for q ≡ 3 (mod 4), which is used in Table 6 and in Section 7, is the theorem of [2] and does not depend on computation.
+
+**Literature.** We read [4, 3, 9, 8, 5] for statements about m-ovoids of W(3, q), q odd, with m odd, about collineations stabilising an m-ovoid, and about small cases. In [4] we found the question quoted in the Introduction, the remark that the situation for odd m is unclear, and no statement about involutions or other collineations stabilising an m-ovoid of W(3, q); the computer results there concern Q(4, q). In [3] it is reported that, by computer, the only m-ovoids of W(3, 3) are 2-ovoids, which agrees with Table 1. In [9, 8, 5] we found no result on odd m in W(3, q); the bounds of [5] are for rank greater than 2. We could not read [6], where the stabilisers of the (q+1)/2-ovoids constructed there are determined; our statements for m = (q+1)/2 should be compared with it. Web searches for later work on 3-ovoids of W(3, q) and on automorphisms of m-ovoids found nothing further, but they were not exhaustive: no citation index was used, and theses and conference talks were not searched. The journal reference of [7] was written from memory; we read [7] in the arXiv version, through an automated reader, and the numbers of Theorem 3.3 and Corollary 3.7 quoted in Section 10 are those reported to us for that version. Corollaries 10.1 and 10.2 do not depend on [7]. For Theorems 8.2 and 8.4 we searched the web for m-ovoids of W(3, q), q odd, with m odd and m ≠ (q+1)/2, and found none; the summaries of known results in [9] (2020) and in the later papers we read list only even m and m = (q+1)/2. This search was short, and specialists who have run computer searches may know such examples. Theorems 4.2, 5.1, 5.3 and 6.2 were not found in the sources read; they are elementary, people who have searched for m-ovoids with prescribed groups may know them, and we do not claim that they are new.
+
+## 13. Verification
+
+**Pinned Lean tree.** Lean 4.25.0 with Mathlib v4.25.0; repository commit `fe38dea`; modules `MOvoidB`, `MOvoidB.Frame`, `MOvoidB.Orbit`, `MOvoidB.Congruence`, `MOvoidB.Arrays`, `MOvoidB.Regular`, `MOvoidB.Bridge`. The development has 1,027 lines in six files: `Frame.lean` (329 lines, one structure, 13 definitions and lemmas), `Orbit.lean` (140 lines), `Congruence.lean` (363 lines), `Arrays.lean` (93 lines), `Regular.lean` (45 lines) and `Bridge.lean` (57 lines, 7 bridge lemmas). The battery directory `records/battery_fe38dea/` is named after the pinned commit.
+
+| check | result |
+|---|---|
+| `lake build MOvoidB` | exit 0, 3024 jobs, modules `MOvoidB`, `MOvoidB.Frame`, `MOvoidB.Orbit`, `MOvoidB.Congruence`, `MOvoidB.Arrays`, `MOvoidB.Regular`, `MOvoidB.Bridge` |
+| axioms of the headline declarations | `propext`, `Classical.choice`, `Quot.sound` only; no `sorryAx` |
+| `gate.sh` | PASS (33 declarations, standard axioms only) |
+| `sorryAx` reachable | no |
+| `tests/tamper.sh` (six planted statement defects) | 6/6 rejected, tree restored |
+| conclusion mutations (layer 4) | 98 mutants: 97 rejected by error, 0 by heartbeat timeout, **1 SURVIVED** (`type4_nontrivial`, conclusion `False → True`: benign, the mutated conclusion is a tautology), 0 unattributed; 7 statements generated no mutant and were inspected by hand (`inv_caseF_even`, `inv_mem_of_mem`, `mem_colPts`, `mem_linePts`, `mem_linesThrough`, `ss_C2_dvd`, `ss_C3_dvd`) |
+| contradiction probe (layer 5) | no contradictions detected by the probes: 0 contradictory, 29 probed ok, 13 without hypotheses |
+| hypothesis ablation (layer 6) | 84 jobs: 82 needed, 2 unused (`colSum_split` `_hN : 0 < N`; `type22_minus` `hp : 3 ≤ p`, implied by `2 ≤ m ≤ p−1`), 0 skipped, 0 timeout; bad controls 0 |
+| linter (layer 7) | 0 warnings in 7 files (library and scratch) |
+| satisfiability (layer 8) | partial: the local-model witness pass was stopped after 2 of the 42 statements — `colSum_split` SAT-CERTIFIED, `array_row_total` unresolved; the other 40 statements were not audited (a coverage hole, not a pass) |
+| bridge inventory (layer 9) | 9 notions, 1 flagged has-bridge, 8 flagged no-bridge by the heuristic; `Bridge.lean` gives explicit bridges for 7 notions (layer 10) |
+
+**What the Lean development proves.** The structure `Frame` carries the incidence axioms of a generalised quadrangle of order (q,q), the hyperbolic lines and the polarity as fields; no Lean object instantiates W(3,q). `ovoid_size` (`Frame.lean:125`) and `nP_eq` (`Frame.lean:158`) give |O| = m(q²+1) and Lemma 2.1(a); `hyp_sum` (`Frame.lean:236`) is Lemma 2.1(b). `card_modEq_fixed` (`Orbit.lean:42`) is the orbit congruence for a cyclic group of prime order, and `fixed_line_ti` (`Congruence.lean:30`), `fixed_line_hyp` (`Congruence.lean:42`), `fixed_pair_congr` (`Congruence.lean:54`) apply it to a fixed t.i. line and to a fixed hyperbolic line and its polar (formula (1)). `inv_caseF_even` (`Congruence.lean:69`) gives Theorem 4.2(a). `inv_I1_arith` (`Congruence.lean:87`) and `inv_I2_arith` (`Congruence.lean:137`) are the arithmetic conclusions of Theorem 4.2(b) and (c): from the parity congruences along the fixed lines and the involution's pairing of the two lines (a bijection in case (I2)), m odd forces 2m = q+1 and m even gives the alternatives {0, q+1}; the congruences themselves are Lemma 3.1 and formula (1). `root_identity_zero`, `root_identity_one` (`Congruence.lean:161`, `:168`) are the two polynomial identities of Theorem 5.1 and `root_group_conclusion` (`Congruence.lean:177`) the arithmetic conclusion (over ℤ, 3 ≤ q, 0 ≤ m ≤ q+1, only m = 0 or m = q+1). `type4_congr` and `type4_nontrivial` (`Congruence.lean:209`, `:235`) are the arithmetic of the types (4) and (2,2)⁺ of Theorem 5.3, and `type22_minus` (`Congruence.lean:243`) the arithmetic of type (2,2)⁻. `ss_S1_congr`, `ss_S3_congr`, `ss_C1_congr`, `ss_C2_dvd`, `ss_C3_dvd` (`Congruence.lean:270`, `:293`, `:310`, `:337`, `:347`) are the clauses of Theorem 6.2. `colSum_split`, `array_row_total`, `array_total_size` (`Arrays.lean:29`, `:46`, `:62`) are the counting clauses of Proposition 9.1. `klein_regular` (`Regular.lean:30`) is Corollary 10.2. `Bridge.lean` gives the seven layer-10 bridge lemmas (`bridge_IsMOvoid` `Bridge.lean:22`, `bridge_linePts` `:26`, `bridge_colPts` `:30`, `bridge_nP_eq` `:34`, `bridge_hyp_sum` `:39`, `bridge_fixed_line_ti` `:44`, `bridge_regCount` `:51`).
+
+**What is not proved in Lean.** No Lean instance of W(3,q) is constructed. Lemma 4.1 and Proposition 6.1 (the classifications of elements of prime order), the passage from eigenspaces to fixed lines, Lemma 2.1(c), the group actions on lines and the arguments that identify the fixed lines in Theorems 4.2, 5.3 and 6.2 are prose; the Lean theorems about them are the congruences and the arithmetic conclusions as listed above. The array model of Proposition 9.1 is a definition in the paper; Lean proves the counting consequences of the row equations, not that the arrays of Table 7 solve the model (that is reproduced computation). No numerical statement is formalised.
+
+**Reproduced computational record.** The shared supplement zip is shipped in the deposit; its unpacked tree was re-checked (397 entries of `SHA256SUMS`). The Paper B scripts were re-run (stock Python 3 with numpy and OR-Tools, pynauty 2.8.8 and python-sat; `verify.c`, `pt.c` compiled with gcc): the README checks `ext3/check_table.py` for Theorems 8.2 and 8.4 (2380 and 5220 t.i. lines, all intersection numbers 5 and 7; equal to the json sets), `ext4/check_arrays.py` (six arrays: 246 points each, 3-ovoid, equal to the solution files); `ext2/verify_prime.py` and `ext3/verify_prime.py`, `ext3/verify.c` on the two json/pts sets; `ext4/c1model.py` (172 unknowns, 164 equations), `classify9.py` for the three cases and a second run each — (A1) 0 solutions complete (456 s and 602 s), (A2) 6 solutions complete (978 s and 1148 s), (B) 0 solutions complete (185 s and 225 s), the six solutions with the six hyperbolic-line lists and nauty certificates of Proposition 8.1(d) and stabiliser order 5 (`classify9_check.py`); `verify_six.py`; `transv_count.py 3 2` (m = 2 impossible; m = 3 counts 15/60/6 for ε = 0 and none for ε = 1); `census9.py` (600 seeds of `pt`: all end in 3-ovoids, frequencies recorded); `verify.py` (Lemma 2.1 identities on the small examples; the two factorisations of Theorem 5.1); `f2.py 3 5 7`; `satcheck.py 7 3 S1,Irr 2` and `7 5 S1,Irr 2` (CaDiCaL: unsatisfiable). Logs with SHA-256 are listed in `records/repro/LOG_SHA256SUMS.txt` and summarised in `REPRO.md`. An own implementation, `checks/independent_check.py`, parses the matrices g and Tables 4, 5 and 7 directly from `paperB.tex`, builds W(3,q) and the model of Proposition 9.1 from the definitions with its own arithmetic, and confirms: the 5-ovoid of W(3,13) and the 7-ovoid of W(3,17) on all lines; the six arrays on all row equations and all 720 pair equations; 164 distinct equations of rank 91; the six hyperbolic-line distributions; see `checks/independent_check.log`. `NUMBERS.md` traces every number. No supplement claim failed to reproduce.
+
+**Status of each numbered result.** *Lean* = a formal proof in the pinned tree; *reproduced computation* = re-run here and reproduced; *cited* = a published proof we quote; *prose* = paper proof, no Lean counterpart; *solver output* = an existence or non-existence statement resting on a solver run without a certificate; *open*.
+
+| result | status |
+|---|---|
+| Theorem 1.1(a) / Theorem 9.2 | reproduced computation (three CP-SAT enumerations re-run complete, two seeds each); solver output for completeness; reproduced computation for the six sets and their inequivalence |
+| Theorem 1.1(b) / Theorem 8.2 | reproduced computation (direct count by two programs and the independent implementation); complement and [4], [6] for the other m |
+| Theorem 1.1(c) / Theorem 8.4 | reproduced computation (two programs and the independent implementation) |
+| Theorem 1.2 / Theorem 4.2 | (a) Lean (`inv_caseF_even`); (b) arithmetic Lean (`inv_I1_arith`), congruence prose; (c) arithmetic Lean (`inv_I2_arith`), congruence prose; Lemma 4.1 prose |
+| Theorem 1.3 / Theorem 5.1, 5.3 | identities and arithmetic conclusions Lean (`root_identity_zero`, `root_identity_one`, `root_group_conclusion`, `type4_congr`, `type4_nontrivial`, `type22_minus`); group theory and line structure prose |
+| Theorem 1.4 / Theorem 6.2 | congruences Lean (`ss_S1_congr`, `ss_S3_congr`, `ss_C1_congr`, `ss_C2_dvd`, `ss_C3_dvd`); Proposition 6.1 prose |
+| Lemma 2.1 | (a) Lean (`nP_eq`), (b) Lean (`hyp_sum`), (c) prose |
+| Lemma 2.2 | cited [11, 3.4.1] (proof recalled) |
+| Lemma 3.1 | Lean in the prime-order form used (`card_modEq_fixed`, `fixed_line_ti`, `fixed_line_hyp`, `fixed_pair_congr`) |
+| Lemma 4.1 | prose |
+| Corollary 4.3 | Lean clauses (`inv_caseF_even`, `inv_I1_arith`, `inv_I2_arith` combined); prose |
+| Remark 4.4 | reproduced computation (Table 2) |
+| Remark 5.2 | prose + reproduced computation |
+| Corollary 5.4 | Lean clauses combined; prose |
+| Remark 5.5 | prose |
+| Proposition 6.1 | prose |
+| Corollary 6.3 | Lean clauses combined; prose |
+| Tables 1–3 | reproduced computation; the two c entries of Table 3 confirmed by CaDiCaL |
+| Proposition 8.1 | reproduced computation for the examples and nauty data; non-existence solver output |
+| Proposition 8.3 | reproduced computation (verify.c, nauty); non-existence solver output |
+| Proposition 8.5 | reproduced computation; non-existence solver output |
+| Table 6 | table: cited [4], [6], [2], Theorems 8.2, 8.4, Lemma 2.2, [2, Theorem 1.1] |
+| Proposition 8.6 | prose; `checkC.py` reproduced computation |
+| Proposition 9.1 | (i),(ii) prose; counting clauses of (iii) Lean (`colSum_split`, `array_row_total`, `array_total_size`) |
+| Table 7 | reproduced computation (supplement and independent implementation) |
+| Corollary 9.3 | prose (depends on solver output behind Proposition 8.1(c)) |
+| Proposition 9.4 | prose; arithmetic cases computed (`transv_count.py`) |
+| Proposition 9.5 | reproduced computation (600 seeds) |
+| Corollary 10.1 | cited [2], [7]; Theorems 8.2, 8.4 |
+| Corollary 10.2 | Lean (`klein_regular`); lift cited [7] |
+| Open problems | open |
+
+**Layers 10–13.** Layer 10 definition bridges: `Bridge.lean` (seven bridge lemmas). Layer 11 name/line anchors: every Lean name and every `File.lean:NN` anchor in this paper exists at the pinned commit and points at a declaration line; the statement sheet `STATEMENT_SHEET.md` carries the correspondence. Layer 12: two independent reviews on one frozen revision of this text, full remit each (including the two-inventory check), dispositions in `REVIEW_TRIAGE.md`; changed text was re-reviewed. Layer 13: a blind re-formalisation of the formalised core by a model that wrote neither the Lean nor the reviews, and a statement-by-statement comparison, recorded in `LAYER13_BLIND.md`. The kernel accepts proof terms and their axiom reports (build and gate); mutation, contradiction, ablation and linter runs are diagnostic tests of the stated results and proofs (a heartbeat timeout is not a rejection), and layer 8 is a witness search, not a proof check. Layers 1–8 do not show that the formal statements express the prose; the bridges, anchors, reviews and blind comparison narrow that interpretation gap and do not close it.
+
+## 14. Prior art
+
+Searches were run on 2026-12-21 (arXiv API: 20 queries including `all:"m-ovoids"` (18 records), `all:"m-ovoids" AND all:"symplectic"`, `AND all:"collineation"`, `AND all:"automorphism"`, `AND all:"regular system"`, `AND all:"W(3,9)"`, `AND all:"W(3,13)"`, `AND all:"W(3,17)"`, `AND all:"tight sets"`, `all:"regular systems" AND all:"polar spaces"`; OpenAlex: 16 searches including `m-ovoid W(3,q)`, `m-ovoids of W3(q)`, `regular systems finite classical polar spaces`, `m-ovoids automorphism group polar space`; full texts read for arXiv:2103.09336 ([7]), arXiv:2208.13023 ([8]), arXiv:1909.07954 ([9]), arXiv:2403.11188, arXiv:2406.03043, arXiv:2409.11131; metadata for the journal papers [3], [4], [6]; Mathlib v4.25.0 searched for ovoids, polar spaces and generalised quadrangles — nothing). The claim sheet, verdicts and search gaps are in `GATE.md` and `SCOUT.md` (43 rows).
+
+| earlier work | what it covers | overlap with this paper |
+|---|---|---|
+| Bamberg–Kelly–Law–Penttila [3]; Bamberg–Law–Penttila [4] | tight sets and m-ovoids; the question on 3-ovoids of W(3,q), q > 5; the intriguing-set identity; the tight-set intersection | Lemma 2.1(a), (b) cited (and formalised as a check); existence for even m cited; no parity restriction, no collineation statement |
+| Cossidente–Culbert–Ebert–Marino [6] (not read) | (q+1)/2-ovoids of W(3,q) and their stabilisers | existence for m = (q+1)/2 cited; the paper says [6] was not read either |
+| Cossidente–Marino–Pavese–Smaldore [7] | regular systems of finite classical polar spaces: m-ovoids of W(3,q) ↔ m-regular systems of Q(4,q); Theorem 3.3(2) lifts to Q+(5,q); Corollary 3.7 gives 2m-regular systems of Q+(5,q) for even m only (q odd) | Corollary 10.1 and the lift in Corollary 10.2 cited; the three systems with 2m = 6, 10, 14 ≡ 2 (mod 4) are not covered there |
+| Feng–Wang–Xiang [9]; Feng–Li–Tao [8]; De Beule–Mannaert–Smaldore [5] | constructions, classification of transitive-irreducible m-ovoids, bounds for rank > 2 | no result on odd m in W(3,q); no collineation-stabiliser result |
+| Payne–Thas [11, 3.4.1]; Qvist [12] | no 1-ovoid/q-ovoid; tangents to an oval | Lemma 2.2 cited |
+| companion paper [2] | no odd m for q ≡ 3 (mod 4); a 3-ovoid of W(3,9); parity obstruction | 3-ovoid cited; Corollary 10.1, Table 6 and Section 7 use it |
+| [1] (own draft) | collineations of Cameron–Liebler line classes of PG(3,q) | the plan of Sections 3–6 follows the same scheme with different identities |
+
+**What is new in this paper.** The explicit 5-ovoid of W(3,13), the 7-ovoid of W(3,17), and the complete enumeration of the 3-ovoids of W(3,9) with an automorphism of order 5 (Theorem 9.2) were not found in the sources searched; the explicit array model of Proposition 9.1 and the counting argument of Proposition 9.4 were not either. Theorems 4.2, 5.1, 5.3 and 6.2 were not found in the sources read; they are elementary, and no priority is claimed for them (Section 12). We could compare the statements for m = (q+1)/2 with [6] only through the draft's statement that [6] determines the stabilisers of the (q+1)/2-ovoids constructed there; we could not read [6]. **Coverage limits.** [4] full text was not opened (metadata only; the question and Theorem 4.3 are quoted from the draft); [3] metadata only; [6] not read; the Cossidente–Penttila construction papers were not reached in full text (one arXiv query was rate-limited); no citation index (Scopus, zbMATH) was queried; theses and conference talks were searched only via arXiv and OpenAlex full text. These gaps are recorded in `GATE.md`.
+
+## 15. Limits
+
+For an abstract generalised quadrangle with the counting axioms of `Frame` as fields, the Lean development proves Lemma 2.1(a),(b), the orbit congruence for prime order (Lemma 3.1 in the form used), Theorem 4.2(a) and the arithmetic conclusions of Theorem 4.2(b),(c), the polynomial identities and the arithmetic conclusion of Theorem 5.1, the arithmetic cores of Theorem 5.3, the congruence clauses of Theorem 6.2, the counting clauses of Proposition 9.1 and Corollary 10.2. No Lean instance of W(3,q) is constructed, and the classification of elements of prime order, the line-structure arguments and the identification of fixed lines are prose. The computer-assisted statements are about explicit coordinate sets, which do not depend on the searches; the completeness of the enumeration of Theorem 9.2 rests on solver output and on symmetry constraints generated and checked by the script. The assertions about the literature follow the searches recorded in Section 14 and are subject to the limits stated there. Nothing is claimed about the existence of 3-ovoids for q > 9 beyond W(3,13), W(3,17), or about any element of order 29 stabilising a 5-ovoid of W(3,17).
+
+## 16. Acknowledgements and use of AI
+
+A large-language-model AI assistant was used to write the Lean proofs and the Python checking scripts, to run the prior-art searches, the numerical checks and the verification battery, and to draft this paper. The research idea, the choice of problem and the direction of the work were the author's, and the assistant worked under the author's direction throughout. The author reviewed the paper, checked each numbered statement against its informal counterpart by hand, and takes responsibility for all content. Every formalised statement is checked by the Lean kernel; where a numbered result has no Lean formalisation, the paper says so in its verification section.
+
+## References
+
+References keep the draft numbering.
+
+* [1] J. Bald, *Collineations of Cameron–Liebler line classes of PG(3, q)*, draft, December 2026.
+* [2] J. Bald, *A parity obstruction for m-ovoids of W(3, q), q odd, and a 3-ovoid of W(3, 9)*, draft, December 2026.
+* [3] J. Bamberg, S. Kelly, M. Law, T. Penttila, *Tight sets and m-ovoids of finite polar spaces*, J. Combin. Theory Ser. A 114 (2007) 1293–1314.
+* [4] J. Bamberg, M. Law, T. Penttila, *Tight sets and m-ovoids of generalised quadrangles*, Combinatorica 29 (2009) 1–17.
+* [5] J. De Beule, J. Mannaert, V. Smaldore, *Some non-existence results on m-ovoids in classical polar spaces*, European J. Combin. 118 (2024) 103943; arXiv:2305.06285.
+* [6] A. Cossidente, C. Culbert, G. L. Ebert, G. Marino, *On m-ovoids of W₃(q)*, Finite Fields Appl. 14 (2008) 76–84.
+* [7] A. Cossidente, G. Marino, F. Pavese, V. Smaldore, *On regular systems of finite classical polar spaces*, European J. Combin. 100 (2022) 103439; arXiv:2103.09336.
+* [8] T. Feng, W. Li, R. Tao, *On m-ovoids of finite classical polar spaces with an irreducible transitive automorphism group*, Sci. China Math. 67 (2024), no. 3; arXiv:2208.13023.
+* [9] T. Feng, Y. Wang, Q. Xiang, *On m-ovoids of symplectic polar spaces*, J. Combin. Theory Ser. A 175 (2020); arXiv:1909.07954.
+* [10] B. D. McKay, A. Piperno, *Practical graph isomorphism, II*, J. Symbolic Comput. 60 (2014) 94–112.
+* [11] S. E. Payne, J. A. Thas, *Finite Generalized Quadrangles*, 2nd ed., European Mathematical Society, 2009.
+* [12] B. Qvist, *Some remarks concerning curves of the second degree in a finite plane*, Ann. Acad. Sci. Fenn. Ser. A I 134 (1952).
+* [13] B. Segre, *Forme e geometrie hermitiane, con particolare riguardo al caso finito*, Ann. Mat. Pura Appl. (4) 70 (1965) 1–201.
+* [14] J. A. Thas, *Interesting pointsets in generalized quadrangles and partial geometries*, Linear Algebra Appl. 114/115 (1989) 103–131.
+
+VERIFICATION RECORD (verbatim):
+
+# VERIFICATION — PaperMOvoidB
+
+Pinned revision: `PAPER.md` sha256 77c470089b533646cb89a85d7804df5382aa2806349b3ec5a8b1abef01d0a0ee (`paper.pdf` sha256 5c8fea39e10baeb66edaf6d6c954e47a3b6a0c3b66a19e9cea9e28c5c474b526); Lean tree
+commit `fe38dea0a1cf08e6fb4c48cbe856b3b40675c29d` (`MOvoidB/Frame.lean` 329 lines, `MOvoidB/Orbit.lean`
+140, `MOvoidB/Congruence.lean` 363, `MOvoidB/Arrays.lean` 93, `MOvoidB/Regular.lean` 45, `MOvoidB/Bridge.lean`
+57, `MOvoidB.lean`; 1,027 lines in the six module files, 42 theorem/lemma declarations); Lean 4.25.0 with
+Mathlib v4.25.0.
+
+## Lean (layers 1–9; `records/battery_fe38dea/`)
+
+| check | result |
+|---|---|
+| `lake build MOvoidB` | exit 0, 3024 jobs, modules `MOvoidB`, `MOvoidB.Frame`, `MOvoidB.Orbit`, `MOvoidB.Congruence`, `MOvoidB.Arrays`, `MOvoidB.Regular`, `MOvoidB.Bridge` |
+| `gate.sh` | PASS (33 declarations, standard axioms only); sweep of 183 `MOvoidB` constants, 0 nonstandard |
+| axioms of the headline declarations | `propext`, `Classical.choice`, `Quot.sound` only; no `sorryAx` |
+| `tests/tamper.sh` (six planted statement defects) | 6/6 rejected, tree restored |
+| theorem statements audited | 42 theorem/lemma declarations (the ones with hypotheses) |
+| conclusion mutations (layer 4) | 98 mutants: 97 rejected by error, 0 by heartbeat timeout, **1 SURVIVED** (`type4_nontrivial`, conclusion `False → True`: benign, the mutated conclusion is a tautology; the original conclusion is `False`), 0 unattributed; 7 statements generated no mutant and were inspected by hand (`inv_caseF_even`, `inv_mem_of_mem`, `mem_colPts`, `mem_linePts`, `mem_linesThrough`, `ss_C2_dvd`, `ss_C3_dvd`) |
+| contradiction probe (layer 5) | no contradictions detected by the probes: 0 contradictory, 29 probed ok, 13 without hypotheses, 0 invalid, 0 timeout |
+| hypothesis ablation (layer 6) | 84 jobs: 82 needed, 2 unused (`colSum_split` `_hN : 0 < N`, not needed; `type22_minus` `hp : 3 ≤ p`, implied by `2 ≤ m ≤ p−1`), 0 skipped, 0 timeout, bad controls 0 (a 6-thread copy of the same harness resumed the sequential pass after it stalled on the loaded host) |
+| linter (layer 7) | 0 warnings in 7 files (library and scratch) |
+| satisfiability (layer 8) | only 2 of the 42 statements were processed before the local-model witness pass was stopped on the loaded host: `colSum_split` SAT-CERTIFIED (witness proposed by the local model and checked by Lean), `array_row_total` unresolved; no statement-invalid. The remaining 40 statements were **not audited**; this is a coverage hole, not a pass |
+| bridge inventory (layer 9) | 9 notions, 1 flagged has-bridge, 8 flagged no-bridge by the heuristic (which does not see the explicit `Bridge.lean` bridges) |
+
+**What the Lean development proves.** The structure `Frame` (`Frame.lean:28`) carries the incidence axioms
+of a generalised quadrangle of order (q,q), the hyperbolic lines and the polarity as fields; no Lean
+object instantiates W(3,q) and the formal theorems are stated for an abstract `Frame q`. `ovoid_size`
+and `nP_eq` give |O| = m(q²+1) and Lemma 2.1(a), `hyp_sum` is Lemma 2.1(b); the geometric counts used
+are among the structure fields. `card_modEq_fixed` (`Orbit.lean:42`) proves the orbit congruence for a
+cyclic group of prime order; `fixed_line_ti`, `fixed_line_hyp` and `fixed_pair_congr` are Lemma 3.1 on a
+fixed t.i. line and a fixed hyperbolic line and formula (1). `inv_caseF_even` is Theorem 4.2(a);
+`inv_I1_arith` and `inv_I2_arith` are the arithmetic conclusions of Theorem 4.2(b),(c).
+`root_identity_zero`, `root_identity_one` are the two polynomial identities of Theorem 5.1 and
+`root_group_conclusion` its arithmetic conclusion. `type4_congr`, `type4_nontrivial` and `type22_minus`
+are the arithmetic cores of Theorem 5.3. `ss_S1_congr`, `ss_S3_congr`, `ss_C1_congr`, `ss_C2_dvd`,
+`ss_C3_dvd` are the congruence clauses of Theorem 6.2. `colSum_split`, `array_row_total`,
+`array_total_size` are the counting clauses of Proposition 9.1, and `klein_regular` is Corollary 10.2.
+`Bridge.lean` supplies the layer-10 bridges.
+
+**What is not proved in Lean.** No Lean instance of W(3,q) is constructed. The classifications of
+elements of prime order (Lemma 4.1, Proposition 6.1), the passage from eigenspaces to fixed lines, the
+line-structure arguments inside Theorems 4.2, 5.1, 5.3 and 6.2, and Lemma 2.1(c) are prose; the Lean
+theorems are the congruences and the arithmetic conclusions listed above. The construction of the array
+model of Proposition 9.1 and the array-to-ovoid equivalence are prose; Lean proves the counting
+consequences of the row equations only. All numerical statements are reproduced computation or solver
+output.
+
+## Reproduced computations (records in `records/repro/`, `REPRO.md`, `NUMBERS.md`)
+
+- Shared supplement: 397/397 entries of `SHA256SUMS` match; no file edited.
+- The checks printed in the supplement README: `ext3/check_table.py` for Theorems 8.2 and 8.4 (the
+  printed sets rebuilt from the matrices and Tables 4, 5: 2380 lines with 5 points, 5220 lines with 7
+  points; equal to the json files); `ext4/check_arrays.py` (the six printed arrays: 54 orbits, 246
+  points, 3-ovoid on all 820 lines, equal to the solution files).
+- Further Paper B scripts: `ext2/verify_prime.py`, `ext3/verify_prime.py`, `ext3/verify.c` (both sets),
+  `ext3/verify_six.py`, `ext4/c1model.py 3^2 c1_q9.txt` (172 variables, 164 line orbits), the three
+  `classify9.py` enumerations and their second runs — (A1) 0 solutions complete in 456 s and 602 s,
+  (A2) 6 solutions complete in 978 s and 1148 s, (B) 0 solutions complete in 185 s and 225 s, with the
+  six hyperbolic-line lists of Proposition 8.1(d) —, `classify9_check.py` (six solutions, nauty
+  certificates of the six classes, stabiliser order 5), `transv_count.py 3 2` (m = 2 impossible; m = 3:
+  15/60/6 lines and no solution for ε = 1; m = 8 none), `census9.py 1 600` (600 seeds: 598 runs ended with a verified 3-ovoid (2 runs without a solution within the time limit under load); all 598 have six points on ℓ₁ and none on ℓ₂; the six hyperbolic-line lists occurred 96, 91, 108, 109, 103, 91 times (the paper reports 97, 91, 109, 109, 103, 91 for its 600 seeds; the counts differ by at most 1 in three classes)), `verify.py`
+  (Lemma 2.1 identities on the small examples; the two factorisations of Theorem 5.1 `eps=0:
+  m*q*(-m*q+3*m+q^2-2*q-1)`, `eps=1: q*(-m+q+1)*(m*q-3*m+2)`), `f2.py 3 5 7`, `satcheck.py 7 3 S1,Irr 2`
+  and `7 5 S1,Irr 2` (both cells UNSAT for CaDiCaL). Logs and their SHA-256:
+  `records/repro/LOG_SHA256SUMS.txt`.
+- Independent re-implementation `checks/independent_check.py` (own code; parses the matrices g, Tables 4,
+  5 and the six arrays of Table 7 from the supplement's `paper/paperB.tex`, builds W(3,q) from the
+  alternating form and GF(81) = GF(3)[X]/(X⁴+X+2) with its own arithmetic): the 5-ovoid of W(3,13)
+  (850 points, 2380 lines all meeting it in 5, 140 orbits of ⟨g⟩ of length 17, g¹⁷ = −I) and the 7-ovoid
+  of W(3,17) (2030 points, 5220 lines all 7, 180 orbits of length 29, g²⁹ = I); the six arrays: row
+  equations and all 720 pair equations hold, 20 row + 144 distinct pair equations = 164 distinct
+  equations of rank 91, 246 points each, hyperbolic-line distributions equal to the six printed lists.
+  It also builds W(3,9) in the model E ⊕ E from the definitions (820 points, 820 t.i. lines, 6642 hyperbolic lines computed as polar intersections) and finds the six hyperbolic-line distributions (351,815,1330,1650), (321,885,1320,1590), (291,935,1390,1410), (306,935,1255,1650), (331,865,1310,1630), (361,755,1480,1450), equal to the six printed lists. Log: `checks/independent_check.log`; final line INDEPENDENT CHECK OK. In the same run g has projective order 17 with g¹⁷ = −I at q = 13 and order 29 with g²⁹ = I at q = 17.
+- Nothing failed to reproduce.
+
+## Layers 10–13
+
+- Layer 10: `Bridge.lean`, seven bridge lemmas; gate REQUIRED 33 declarations.
+- Layer 11: `check_paper_format.py --lean-tree lean` anchors 28/28 resolve to declaration lines;
+  `namecheck.py` reports 0 unknown backticked names.
+- Layer 12: `REVIEW_TRIAGE.md`; two independent full-remit reviews (Astra, Opus 5.5) on the same frozen
+  revision, with the two-inventory check; all findings dispositioned there; changed text re-reviewed;
+  the dispositions and rounds are recorded in `REVIEW_TRIAGE.md`.
+- Layer 13: `LAYER13_BLIND.md`; blind writer gemini-4-argon on a 1,095-word extract, 16 statements
+  `blind_1`–`blind_16`, type-checked on the compute host (16 sorry warnings, 0 errors); pairing and
+  comparison by inspection.
+
+## Interpretation gap
+
+Kernel acceptance and axiom reports (build and gate) check the proof terms; layers 4–7 are diagnostic
+tests of the stated results and proofs (a heartbeat timeout is inconclusive, not a rejection; the linter
+is not a proof), layer 8 is a witness search and was only partly run (2 of 42 statements), and none of
+layers 1–8 shows that the formal statements mean what the prose says; layers 9–13 narrow this gap
+without closing it. The Lean forms of the collineation theorems are the congruences and arithmetic
+conclusions stated in `STATEMENT_SHEET.md`; the group-theoretic deductions are prose.
+
+
+STATEMENT SHEET (paper <-> Lean correspondence):
+
+# STATEMENT SHEET — PaperMOvoidB (paper ↔ Lean correspondence, pin `fe38dea`)
+
+Pinned tree: `lean/` (commit `fe38dea`), modules `MOvoidB.Frame`, `MOvoidB.Orbit`, `MOvoidB.Congruence`, `MOvoidB.Arrays`, `MOvoidB.Regular`, `MOvoidB.Bridge`.
+Every Lean declaration named below exists at the pinned commit; line anchors are in `PAPER.md` §13.
+
+## Formalised (Lean)
+
+`Frame q` (`Frame.lean:28`): an abstract finite generalised quadrangle of order `(q,q)`
+with `2 ≤ q`, incidence `on`, collinearity `col`, the GQ counting axioms (`n_ptsOnLine`,
+`n_linesThrough`, `unique_line`, `gq_axiom`, `card_pt`, `card_line`) as fields, a type `Hyp`
+of hyperbolic lines (`hypPts`, `hyp_card`, `hyp_noncol`) with a polarity `polar`
+(`polar_invol`, `polar_disjoint`, `polar_mem`, `hyp_dichotomy`). `linePts`, `linesThrough`,
+`colPts`, `IsMOvoid m O := ∀ l, (O ∩ linePts l).card = m`.
+
+| paper item | Lean declaration | statement |
+|---|---|---|
+| size of an m-ovoid | `ovoid_size` (`Frame.lean:125`) | `IsMOvoid m O → O.card = m * (q²+1)` |
+| Lemma 2.1(a) | `nP_eq` (`Frame.lean:158`) | `(O ∩ colPts P).card + q * (if P ∈ O then 1 else 0) = m * (q+1)` |
+| Lemma 2.1(b) | `hyp_sum` (`Frame.lean:236`) | `(O ∩ hypPts H).card + (O ∩ hypPts (polar H)).card = 2*m` |
+| Lemma 3.1 (core) | `card_modEq_fixed` (`Orbit.lean:42`), `inv_mem_of_mem` (`Orbit.lean:21`) | for a permutation σ of a finite type with σ^p = 1 (p prime) and a σ-invariant `A`: `(A.filter (fun x => σ x = x)).card ≡ A.card [MOD p]` |
+| Lemma 3.1 (t.i. line) | `fixed_line_ti` (`Congruence.lean:30`) | σ^p=1, σ stabilises `l` and `O`, `IsMOvoid m O` ⇒ `|O ∩ Fix σ on l| ≡ m [MOD p]` |
+| Lemma 3.1 (hyperbolic line) | `fixed_line_hyp` (`Congruence.lean:42`) | same with `hypPts H` on the right |
+| formula (1) | `fixed_pair_congr` (`Congruence.lean:54`) | `|O ∩ F| + |O ∩ F'| ≡ 2m [MOD p]` for a hyperbolic line and its polar |
+| Theorem 4.2(a) | `inv_caseF_even` (`Congruence.lean:69`) | involution without fixed points, stabilising `O` and a t.i. line ⇒ `Even m` |
+| Theorem 4.2(b) arithmetic | `inv_I1_arith` (`Congruence.lean:87`) | χX, χY ∈ {0,1}, χX(x)+χY(y) ≡ m (mod 2) for all x,y, |X| = |Y| = q+1, sums add to 2m, q odd ⇒ (m even ∧ sums in {0,0} or {q+1,q+1}) ∨ (m odd ∧ 2m = q+1) |
+| Theorem 4.2(c) arithmetic | `inv_I2_arith` (`Congruence.lean:137`) | b : X ≃ Y, |X| = q+1, χX(x)+χY(bx) ≡ m (mod 2), m odd, sums add to 2m ⇒ 2m = q+1 |
+| Theorem 5.1 identities | `root_identity_zero`, `root_identity_one` (`Congruence.lean:161`, `:168`) | the two differences of the second-moment identity factor as printed (over ℤ) |
+| Theorem 5.1 arithmetic conclusion | `root_group_conclusion` (`Congruence.lean:177`) | ℤ, 3 ≤ q, 0 ≤ m ≤ q+1, ε ∈ {0,1}, N1 = m(q−1)+ε, b = 2m−ε, n = m(q+1)−qε, second-moment identity ⇒ m = 0 ∨ m = q+1 |
+| Theorem 5.3 types (4), (2,2)+ | `type4_congr` (`Congruence.lean:209`), `type4_nontrivial` (`Congruence.lean:235`) | m ≡ e (mod p), e ∈ {0,1}, m ≤ p+1, p ≥ 3 ⇒ m ∈ {0,1,p,p+1}; 2 ≤ m ≤ p−1 impossible |
+| Theorem 5.3 type (2,2)− | `type22_minus` (`Congruence.lean:243`) | c : ι → {0,..,2}, |ι| = p+1, 2m ≡ c(i) (mod p), Σ c = 2m, 2 ≤ m ≤ p−1, p ≥ 3 ⇒ 2m = p+1 |
+| Theorem 6.2 (S1) | `ss_S1_congr` (`Congruence.lean:270`) | χ ∈ {0,1}, e1,e2 ∈ {0,1}, χ(x)+e_i ≡ m (mod r), r prime ≥ 3 ⇒ e1 = e2 ∧ χ constant ∧ m ≡ e1 + χ(x₀) |
+| Theorem 6.2 (S3) | `ss_S3_congr` (`Congruence.lean:293`) | a1+b1 ≡ a1+b2 ≡ a2+b1 ≡ a2+b2 ≡ m (mod r) ⇒ a1 = a2 ∧ b1 = b2 ∧ m ≡ a1+b1 |
+| Theorem 6.2 (C1) | `ss_C1_congr` (`Congruence.lean:310`) | σ^r = 1 stabilising `polar H` and fixing no point there ⇒ r ∣ |O ∩ H⊥| and |O ∩ H| ≡ 2m [MOD r] |
+| Theorem 6.2 (C2) | `ss_C2_dvd` (`Congruence.lean:337`) | r prime, r ≠ 2, r ∣ 2m ⇒ r ∣ m |
+| Theorem 6.2 (C3) | `ss_C3_dvd` (`Congruence.lean:347`) | σ^r = 1 fixing a t.i. line with no fixed point on it, stabilising O ⇒ r ∣ m |
+| Prop 9.1 (iii) counting | `colSum_split` (`Arrays.lean:29`), `array_row_total` (`Arrays.lean:46`) | the two parity classes split the columns; `Σ_c t(i,c) + 2 a_i + b_0 + b_1 = 2m` for a row equation |
+| Prop 9.1 / ovoid size | `array_total_size` (`Arrays.lean:62`) | 2X = q+1, `Σ a + X(b₀+b₁) = 2m`, row equations ⇒ `Σ a + X(b₀+b₁) + X Σ t = m(q²+1)` |
+| Cor 10.2 | `klein_regular` (`Regular.lean:30`) | `regCount O x = 2m` for every point x of Q+(5,q) (t.i. line or hyperbolic line) |
+| Cor 10.1 (dual notion) | `IsDualRegularSystem` (`Regular.lean:40`) | definition: a set of lines meeting the star of every point in m lines |
+| layer 10 | `Bridge.lean:22,26,30,34,39,44,51` | `bridge_IsMOvoid`, `bridge_linePts`, `bridge_colPts`, `bridge_nP_eq`, `bridge_hyp_sum`, `bridge_fixed_line_ti`, `bridge_regCount` |
+
+## Not formalised
+
+Lemma 2.1(c); Lemma 2.2 (cited [11, 3.4.1]); Lemma 4.1 and Proposition 6.1 (classifications of
+elements of prime order — prose linear algebra); the line-structure arguments inside the
+proofs of Theorems 4.2, 5.1, 5.3 and 6.2 (the Lean theorems are the congruences and the
+arithmetic conclusions); the construction of the array model of Proposition 9.1 and the
+array-to-ovoid equivalence; Table 7 (reproduced computation); Theorem 9.2 (reproduced
+computation, solver output); Corollary 9.3; Proposition 9.4; Proposition 9.5; Tables 1–3,
+Table 6; Propositions 8.1, 8.3, 8.5, 8.6; Theorems 8.2, 8.4; Corollary 10.1 (cited [2], [7]);
+open problems.
+
+## Status labels used in the paper
+
+Lean; reproduced computation; solver output; cited; prose; open.
+
+
+LEAN SOURCES (pinned commit; read the statements and check what is actually claimed):
+
+
+
+--- lean/MOvoidB/Frame.lean ---
+import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Finset.Card
+import Mathlib.GroupTheory.PGroup
+
+/-!
+# `MOvoidB.Frame`: the counting frame for m-ovoids of W(3,q)
+
+An abstract finite generalized quadrangle of order `(q,q)` (the incidence axioms of a
+symplectic quadrangle) together with its hyperbolic lines and the polarity on them, with
+the standard counting axioms as structure fields.
+
+Proved here:
+* `ovoid_size`: an m-ovoid has `m * (q^2 + 1)` points;
+* `nP_eq`: Lemma 2.1(a), `n_P = m(q+1) - q χ(P)`;
+* `hyp_sum`: Lemma 2.1(b), `|H ∩ O| + |H^⊥ ∩ O| = 2m` for a hyperbolic line `H`;
+* `orbit_congruence`: the core of Lemma 3.1 (a cyclic group of prime order, see `Orbit.lean`).
+-/
+
+open Finset
+open scoped BigOperators
+
+namespace MOvoidB
+
+/-- A finite generalized quadrangle of order `(q,q)` (points, totally isotropic lines,
+collinearity, the GQ axioms) with a set `Hyp` of hyperbolic lines, each a `(q+1)`-set of
+pairwise non-collinear points, and a polarity `polar` on them. -/
+structure Frame (q : ℕ) where
+  hq : 2 ≤ q
+  Pt : Type
+  Line : Type
+  Hyp : Type
+  ptFintype : Fintype Pt
+  lineFintype : Fintype Line
+  hypFintype : Fintype Hyp
+  ptDecEq : DecidableEq Pt
+  lineDecEq : DecidableEq Line
+  hypDecEq : DecidableEq Hyp
+  on : Pt → Line → Prop
+  onDec : DecidableRel on
+  n_ptsOnLine : ∀ l, (univ.filter (fun P => on P l)).card = q + 1
+  n_linesThrough : ∀ P, (univ.filter (fun l => on P l)).card = q + 1
+  col : Pt → Pt → Prop
+  colDec : DecidableRel col
+  col_iff : ∀ P Q, col P Q ↔ ∃ l, on P l ∧ on Q l
+  col_self : ∀ P, col P P
+  unique_line : ∀ P Q, P ≠ Q → col P Q → ∃! l, on P l ∧ on Q l
+  gq_axiom : ∀ P l, ¬ on P l → ∃! Q, on Q l ∧ col P Q
+  card_pt : Fintype.card Pt = (q + 1) * (q * q + 1)
+  card_line : Fintype.card Line = (q + 1) * (q * q + 1)
+  hypPts : Hyp → Finset Pt
+  hyp_card : ∀ H, (hypPts H).card = q + 1
+  hyp_noncol : ∀ H {X Y}, X ∈ hypPts H → Y ∈ hypPts H → X ≠ Y → ¬ col X Y
+  polar : Hyp → Hyp
+  polar_invol : ∀ H, polar (polar H) = H
+  polar_disjoint : ∀ H, Disjoint (hypPts H) (hypPts (polar H))
+  polar_mem : ∀ H (Y : Pt), Y ∈ hypPts (polar H) ↔ ∀ X ∈ hypPts H, col X Y
+  hyp_dichotomy : ∀ H (Y : Pt), Y ∈ hypPts (polar H) ∨ ∃! X ∈ hypPts H, col X Y
+
+attribute [instance] Frame.ptFintype Frame.lineFintype Frame.hypFintype
+  Frame.ptDecEq Frame.lineDecEq Frame.hypDecEq Frame.onDec Frame.colDec
+
+namespace Frame
+
+variable {q : ℕ} (G : Frame q)
+
+/-- The points of a totally isotropic line. -/
+def linePts (l : G.Line) : Finset G.Pt := univ.filter (fun P => G.on P l)
+
+/-- The lines through a point. -/
+def linesThrough (P : G.Pt) : Finset G.Line := univ.filter (fun l => G.on P l)
+
+/-- `P^⊥`, the set of points collinear with `P` (including `P`). -/
+def colPts (P : G.Pt) : Finset G.Pt := univ.filter (fun Q => G.col P Q)
+
+/-- An m-ovoid: every totally isotropic line meets `O` in exactly `m` points. -/
+def IsMOvoid (m : ℕ) (O : Finset G.Pt) : Prop := ∀ l, (O ∩ G.linePts l).card = m
+
+lemma mem_linePts {l : G.Line} {P : G.Pt} : P ∈ G.linePts l ↔ G.on P l := by
+  simp [linePts]
+
+lemma mem_linesThrough {P : G.Pt} {l : G.Line} : l ∈ G.linesThrough P ↔ G.on P l := by
+  simp [linesThrough]
+
+lemma mem_colPts {P Q : G.Pt} : Q ∈ G.colPts P ↔ G.col P Q := by
+  simp [colPts]
+
+lemma mem_erase_inter (O : Finset G.Pt) (l : G.Line) (P Q : G.Pt) :
+    Q ∈ (O ∩ G.linePts l).erase P ↔ Q ≠ P ∧ Q ∈ O ∧ G.on Q l := by
+  simp only [Finset.mem_erase, Finset.mem_inter, mem_linePts]
+
+lemma linePts_card (l : G.Line) : (G.linePts l).card = q + 1 := G.n_ptsOnLine l
+lemma linesThrough_card (P : G.Pt) : (G.linesThrough P).card = q + 1 := G.n_linesThrough P
+
+/-- A line through `P` meets `O` in exactly `m` points, of which `P` is one iff `P ∈ O`. -/
+lemma erase_card (hO : G.IsMOvoid m O) {l : G.Line} (P : G.Pt) (hl : G.on P l) :
+    ((O ∩ G.linePts l).erase P).card = m - (if P ∈ O then 1 else 0) := by
+  have hPmem : P ∈ O ∩ G.linePts l ↔ P ∈ O := by simp [linePts, hl]
+  have hcard0 : (O ∩ G.linePts l).card = m := hO l
+  by_cases hPO : P ∈ O
+  · rw [if_pos hPO, Finset.card_erase_of_mem (hPmem.2 hPO), hcard0]
+  · rw [if_neg hPO, Finset.erase_eq_of_notMem (by rwa [hPmem]), hcard0]
+    simp
+
+/-- Double counting: `Σ_l |O ∩ l| = Σ_{P ∈ O} #{lines through P}`. -/
+lemma sum_lines_card_eq (O : Finset G.Pt) :
+    (∑ l : G.Line, (O ∩ G.linePts l).card) = ∑ P ∈ O, (G.linesThrough P).card := by
+  have h1 : ∀ l : G.Line, (O ∩ G.linePts l).card =
+      ∑ P ∈ O, (if G.on P l then (1 : ℕ) else 0) := by
+    intro l
+    have hfil : (∑ P ∈ O, (if G.on P l then (1 : ℕ) else 0)) =
+        (O.filter (fun P => G.on P l)).card := by
+      rw [← Finset.sum_filter]; simp
+    have hinter : O ∩ G.linePts l = O.filter (fun P => G.on P l) := by
+      ext P; simp [linePts]
+    rw [hfil, ← hinter]
+  rw [Finset.sum_congr rfl (fun l _ => h1 l), Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun P _ => ?_)
+  have hfil : (∑ l : G.Line, (if G.on P l then (1 : ℕ) else 0)) =
+      (G.linesThrough P).card := by
+    rw [← Finset.sum_filter]; simp [linesThrough]
+  exact hfil
+
+/-- Double counting of the incidences of an m-ovoid with the lines: `|O| = m(q^2+1)`. -/
+lemma ovoid_size {m : ℕ} {O : Finset G.Pt} (hO : G.IsMOvoid m O) :
+    O.card = m * (q * q + 1) := by
+  have h2 := G.sum_lines_card_eq O
+  have h3 : (∑ l : G.Line, (O ∩ G.linePts l).card) = (q + 1) * (q * q + 1) * m := by
+    rw [Finset.sum_congr rfl (fun l _ => hO l), Finset.sum_const, Finset.card_univ,
+      G.card_line, smul_eq_mul]
+  have h4 : (∑ P ∈ O, (G.linesThrough P).card) = O.card * (q + 1) := by
+    rw [Finset.sum_congr rfl (fun P _ => G.linesThrough_card P), Finset.sum_const, smul_eq_mul,
+      mul_comm]
+  have hq : 0 < q + 1 := by omega
+  have h5 : O.card * (q + 1) = (m * (q * q + 1)) * (q + 1) := by
+    rw [← h4, ← h2, h3]; ring
+  exact Nat.eq_of_mul_eq_mul_right hq h5
+
+/-- The elementary partition: the `q+1` lines through `P` together with `{P}` cover `P^⊥`. -/
+lemma colPts_eq_union (P : G.Pt) :
+    G.colPts P = {P} ∪ (G.linesThrough P).biUnion (fun l => (G.linePts l).erase P) := by
+  ext Q
+  simp only [mem_colPts, Finset.mem_union, Finset.mem_singleton, Finset.mem_biUnion,
+    mem_linesThrough, Finset.mem_erase, mem_linePts]
+  constructor
+  · intro h
+    by_cases hQ : Q = P
+    · exact Or.inl hQ
+    · right
+      rw [G.col_iff] at h
+      obtain ⟨l, hPl, hQl⟩ := h
+      exact ⟨l, hPl, hQ, hQl⟩
+  · rintro (rfl | ⟨l, hPl, hQ, hQl⟩)
+    · exact G.col_self Q
+    · rw [G.col_iff]; exact ⟨l, hPl, hQl⟩
+
+/-- Lemma 2.1(a): `n_P = m(q+1) - q χ(P)` for an m-ovoid `O`, written without subtraction. -/
+theorem nP_eq {m : ℕ} {O : Finset G.Pt} (hO : G.IsMOvoid m O) (P : G.Pt) :
+    (O ∩ G.colPts P).card + q * (if P ∈ O then 1 else 0) = m * (q + 1) := by
+  have hpart : O ∩ G.colPts P = (if P ∈ O then {P} else ∅) ∪
+      (G.linesThrough P).biUnion (fun l => (O ∩ G.linePts l).erase P) := by
+    rw [colPts_eq_union]
+    ext Q
+    simp only [Finset.mem_inter, Finset.mem_union, Finset.mem_singleton, Finset.mem_biUnion,
+      mem_linesThrough, Finset.mem_erase, mem_linePts]
+    constructor
+    · rintro ⟨hQO, hQP | ⟨l, hPl, hQP, hQl⟩⟩
+      · by_cases hP : P ∈ O
+        · left; rw [if_pos hP]; simp [hQP]
+        · exact absurd (hQP ▸ hQO) hP
+      · exact Or.inr ⟨l, hPl, hQP, hQO, hQl⟩
+    · rintro (h | ⟨l, hPl, hQP, hQO, hQl⟩)
+      · by_cases hP : P ∈ O
+        · rw [if_pos hP] at h
+          simp only [Finset.mem_singleton] at h
+          subst h
+          exact ⟨hP, Or.inl rfl⟩
+        · rw [if_neg hP] at h; simp at h
+      · exact ⟨hQO, Or.inr ⟨l, hPl, hQP, hQl⟩⟩
+  have hdisj : Disjoint (if P ∈ O then {P} else (∅ : Finset G.Pt))
+      ((G.linesThrough P).biUnion (fun l => (O ∩ G.linePts l).erase P)) := by
+    rw [Finset.disjoint_left]
+    intro Q hQ1 hQ2
+    simp only [Finset.mem_biUnion, mem_linesThrough, Finset.mem_erase, Finset.mem_inter,
+      mem_linePts] at hQ2
+    obtain ⟨l, _, hQP, _, _⟩ := hQ2
+    split_ifs at hQ1 with hPO
+    · simp only [Finset.mem_singleton] at hQ1; exact hQP hQ1
+    · simp at hQ1
+  have hbiU : ((G.linesThrough P).biUnion (fun l => (O ∩ G.linePts l).erase P)).card =
+      (q + 1) * (m - (if P ∈ O then 1 else 0)) := by
+    rw [Finset.card_biUnion (fun l1 hl1 l2 hl2 hne => by
+      rw [Finset.mem_coe, mem_linesThrough] at hl1 hl2
+      show Disjoint ((O ∩ G.linePts l1).erase P) ((O ∩ G.linePts l2).erase P)
+      rw [Finset.disjoint_left]
+      intro Q hQ1 hQ2
+      rw [mem_erase_inter] at hQ1 hQ2
+      obtain ⟨h1, _, hQl1⟩ := hQ1
+      obtain ⟨_, _, hQl2⟩ := hQ2
+      obtain ⟨l', hl', hunt⟩ :=
+        G.unique_line P Q (Ne.symm h1) ((G.col_iff P Q).2 ⟨l1, hl1, hQl1⟩)
+      have e1 : l1 = l' := hunt l1 ⟨hl1, hQl1⟩
+      have e2 : l2 = l' := hunt l2 ⟨hl2, hQl2⟩
+      exact hne (by rw [e1, e2]))]
+    have hsum : (∑ l ∈ G.linesThrough P, ((O ∩ G.linePts l).erase P).card) =
+        ∑ l ∈ G.linesThrough P, (m - (if P ∈ O then 1 else 0)) :=
+      Finset.sum_congr rfl (fun l hl => by
+        rw [mem_linesThrough] at hl
+        exact G.erase_card hO P hl)
+    rw [hsum, Finset.sum_const, G.linesThrough_card, smul_eq_mul]
+  have hcard : (O ∩ G.colPts P).card =
+      (if P ∈ O then 1 else 0) + (q + 1) * (m - (if P ∈ O then 1 else 0)) := by
+    rw [hpart, Finset.card_union_of_disjoint hdisj, hbiU]
+    congr 1
+    split_ifs <;> simp
+  rw [hcard]
+  by_cases hP1 : P ∈ O
+  · have hm1 : 1 ≤ m := by
+      have hne : (G.linesThrough P).Nonempty := by
+        rw [← Finset.card_pos, G.linesThrough_card]; omega
+      obtain ⟨l, hl⟩ := hne
+      rw [mem_linesThrough] at hl
+      have : 0 < (O ∩ G.linePts l).card :=
+        Finset.card_pos.2 ⟨P, by simp [linePts, hl, hP1]⟩
+      rw [hO l] at this; exact this
+    simp only [if_pos hP1]
+    have h1 : (q + 1) * (m - 1) = (q + 1) * m - (q + 1) := by
+      rw [Nat.mul_sub_left_distrib, mul_one]
+    rw [h1, mul_comm m (q + 1)]
+    have h2 : (q + 1) ≤ (q + 1) * m := Nat.le_mul_of_pos_right (q + 1) hm1
+    omega
+  · simp only [if_neg hP1, Nat.mul_zero, add_zero, Nat.sub_zero]
+    rw [mul_comm (q + 1) m]; simp
+
+/-- Lemma 2.1(b): for a hyperbolic line `H`, `|H ∩ O| + |H^⊥ ∩ O| = 2m`. -/
+theorem hyp_sum {m : ℕ} {O : Finset G.Pt} (hO : G.IsMOvoid m O) (H : G.Hyp) :
+    (O ∩ G.hypPts H).card + (O ∩ G.hypPts (G.polar H)).card = 2 * m := by
+  set a := (O ∩ G.hypPts H).card with ha
+  set b := (O ∩ G.hypPts (G.polar H)).card with hb
+  -- the sum S = Σ_{X ∈ H} |O ∩ X^⊥|, by double counting over Y ∈ O
+  have hS : (∑ X ∈ G.hypPts H, (O ∩ G.colPts X).card) = O.card + q * b := by
+    have e : ∀ X ∈ G.hypPts H, (O ∩ G.colPts X).card =
+        ∑ Y ∈ O, (if G.col X Y then (1 : ℕ) else 0) := by
+      intro X _
+      have hfil : (∑ Y ∈ O, (if G.col X Y then (1 : ℕ) else 0)) =
+          (O.filter (fun Y => G.col X Y)).card := by
+        rw [← Finset.sum_filter]; simp
+      have hinter : O ∩ G.colPts X = O.filter (fun Y => G.col X Y) := by
+        ext Y; simp [colPts]
+      rw [hfil, ← hinter]
+    rw [Finset.sum_congr rfl e, Finset.sum_comm]
+    have hinner : ∀ Y ∈ O, (∑ X ∈ G.hypPts H, (if G.col X Y then (1 : ℕ) else 0)) =
+        1 + q * (if Y ∈ G.hypPts (G.polar H) then 1 else 0) := by
+      intro Y _
+      have hfil : (∑ X ∈ G.hypPts H, (if G.col X Y then (1 : ℕ) else 0)) =
+          ((G.hypPts H).filter (fun X => G.col X Y)).card := by
+        rw [← Finset.sum_filter]; simp
+      rw [hfil]
+      by_cases hY : Y ∈ G.hypPts (G.polar H)
+      · simp only [if_pos hY]
+        have hfil2 : (G.hypPts H).filter (fun X => G.col X Y) = G.hypPts H := by
+          ext X
+          simp only [Finset.mem_filter]
+          constructor
+          · exact fun h => h.1
+          · intro hX
+            exact ⟨hX, (G.polar_mem H Y).1 hY X hX⟩
+        rw [hfil2, G.hyp_card H]; ring
+      · simp only [if_neg hY, mul_zero, add_zero]
+        rcases G.hyp_dichotomy H Y with h | ⟨X0, hX0, huniq⟩
+        · exact absurd h hY
+        · have hfil2 : (G.hypPts H).filter (fun X => G.col X Y) = {X0} := by
+            ext X
+            simp only [Finset.mem_filter, Finset.mem_singleton]
+            constructor
+            · intro h; exact huniq X h
+            · rintro rfl; exact hX0
+          rw [hfil2]; simp
+    rw [Finset.sum_congr rfl hinner, Finset.sum_add_distrib]
+    have hb1 : (∑ Y ∈ O, (if Y ∈ G.hypPts (G.polar H) then (1 : ℕ) else 0)) = b := by
+      have hfil : (∑ Y ∈ O, (if Y ∈ G.hypPts (G.polar H) then (1 : ℕ) else 0)) =
+          (O.filter (fun Y => Y ∈ G.hypPts (G.polar H))).card := by
+        rw [← Finset.sum_filter]; simp
+      rw [hfil]
+      exact hb.symm
+    have hq1 : (∑ x ∈ O, q * (if x ∈ G.hypPts (G.polar H) then (1 : ℕ) else 0)) = q * b := by
+      rw [← Finset.mul_sum, hb1]
+    rw [hq1]
+    have h1 : (∑ x ∈ O, (1 : ℕ)) = O.card := by simp
+    rw [h1]
+  -- the same sum S from Lemma 2.1(a)
+  have hqa : (∑ X ∈ G.hypPts H, q * (if X ∈ O then 1 else 0)) = q * a := by
+    rw [← Finset.mul_sum]
+    congr 1
+    have hfe : (G.hypPts H).filter (fun X => X ∈ O) = O ∩ G.hypPts H := by
+      ext X; simp only [Finset.mem_filter, Finset.mem_inter]; tauto
+    have hfil : (∑ X ∈ G.hypPts H, (if X ∈ O then (1 : ℕ) else 0)) = (O ∩ G.hypPts H).card := by
+      rw [← Finset.sum_filter, hfe]; simp
+    rw [hfil, ha]
+  have hS2 : (∑ X ∈ G.hypPts H, (O ∩ G.colPts X).card) + q * a =
+      m * (q + 1) * (q + 1) := by
+    have hterm : ∀ X ∈ G.hypPts H,
+        (O ∩ G.colPts X).card = m * (q + 1) - q * (if X ∈ O then 1 else 0) := by
+      intro X _
+      have := G.nP_eq hO X
+      omega
+    have hle : ∀ X ∈ G.hypPts H, q * (if X ∈ O then 1 else 0) ≤ m * (q + 1) := by
+      intro X _
+      have := G.nP_eq hO X
+      omega
+    have hle2 : q * a ≤ (q + 1) * (m * (q + 1)) := by
+      have hsum := Finset.sum_le_sum hle
+      rw [Finset.sum_const, G.hyp_card H, smul_eq_mul, hqa] at hsum
+      exact hsum
+    rw [Finset.sum_congr rfl hterm, Finset.sum_tsub_distrib (G.hypPts H) hle]
+    rw [Finset.sum_const, G.hyp_card H, smul_eq_mul, hqa, Nat.sub_add_cancel hle2]
+    ring
+  -- combine
+  rw [hS, G.ovoid_size hO] at hS2
+  have hq2 : q * (a + b) = 2 * q * m := by
+    have hexp : m * (q * q + 1) + 2 * q * m = m * (q + 1) * (q + 1) := by ring
+    nlinarith [hS2, hexp]
+  have hqpos : 0 < q := by have := G.hq; omega
+  rw [ha, hb]
+  exact Nat.eq_of_mul_eq_mul_left hqpos (by rw [hq2]; ring)
+
+end Frame
+
+end MOvoidB
+
+
+--- lean/MOvoidB/Orbit.lean ---
+import Mathlib.Tactic
+import Mathlib.Data.Finset.Card
+import Mathlib.GroupTheory.PGroup
+import Mathlib.GroupTheory.GroupAction.FixedPoints
+
+/-!
+# `MOvoidB.Orbit`: the orbit congruence (Lemma 3.1, core)
+
+If a cyclic group of prime order `p` acts on a finite type `X` by a permutation `σ`
+(`σ ^ p = 1`) and `A` is a `σ`-invariant finset, then `|A| ≡ |A ∩ Fix σ| (mod p)`.
+This is Lemma 3.1 in the form in which the paper uses it (orders `2`, `p`, `r` are prime):
+on a fixed line the points not fixed by `σ` fall into orbits of length `p`.
+-/
+
+open Finset
+open scoped BigOperators
+
+namespace MOvoidB
+
+/-- If `A` is invariant under `σ` and `σ ^ p = 1` (`p ≥ 1`), then `A` is invariant under `σ⁻¹`. -/
+lemma inv_mem_of_mem {X : Type*} {p : ℕ} (hp : 0 < p) (σ : Equiv.Perm X) (hσ : σ ^ p = 1)
+    (A : Finset X) (hA : ∀ x ∈ A, σ x ∈ A) {x : X} (hx : x ∈ A) : σ.symm x ∈ A := by
+  have hsymm : (σ.symm : Equiv.Perm X) = σ ^ (p - 1) := by
+    have h1 : σ ^ (p - 1) = σ.symm := by
+      have := eq_inv_of_mul_eq_one_right (a := σ) (b := σ ^ (p - 1))
+        (by rw [← pow_succ', Nat.sub_add_cancel hp, hσ])
+      simpa using this
+    exact h1.symm
+  rw [hsymm]
+  have hpow : ∀ m : ℕ, ∀ y ∈ A, (σ ^ m) y ∈ A := by
+    intro m
+    induction m with
+    | zero => intro y hy; simpa using hy
+    | succ k ih =>
+      intro y hy
+      rw [pow_succ, Equiv.Perm.mul_apply]
+      exact ih (σ y) (hA y hy)
+  exact hpow (p - 1) x hx
+
+/-- Lemma 3.1, core.  A cyclic group of prime order `p` acting on a finite type `X`:
+for a `σ`-invariant finset `A`, `|A| ≡ |A ∩ Fix σ| (mod p)`. -/
+theorem card_modEq_fixed {X : Type} [Fintype X] [DecidableEq X] (p : ℕ) [Fact p.Prime]
+    (σ : Equiv.Perm X) (hσ : σ ^ p = 1) (A : Finset X) (hA : ∀ x ∈ A, σ x ∈ A) :
+    (A.filter (fun x => σ x = x)).card ≡ A.card [MOD p] := by
+  classical
+  have hp : 0 < p := (Fact.out : p.Prime).pos
+  have hAinv : ∀ x, x ∈ A → σ.symm x ∈ A := fun x hx => inv_mem_of_mem hp σ hσ A hA hx
+  -- the permutation induced by `σ` on the subtype `A`
+  have hPA : ∀ x : X, (σ x ∈ A) ↔ (x ∈ A) := by
+    intro x
+    constructor
+    · intro hx
+      have := hAinv (σ x) hx
+      rwa [Equiv.symm_apply_apply] at this
+    · exact fun hx => hA x hx
+  set σA : Equiv.Perm {x // x ∈ A} := σ.subtypePerm hPA with hσAdef
+  have hσAp : σA ^ p = 1 := by
+    apply Equiv.ext
+    intro x
+    apply Subtype.ext
+    have h1 : (⇑(σA ^ p)) x = (⇑σA)^[p] x := rfl
+    rw [show (⇑(σA ^ p)) x = σA^[p] x from rfl]
+    -- (σA)^[p] x = x because σA is the restriction of σ and σ^p = 1
+    have : ∀ n : ℕ, ((σA ^ n) x).1 = (σ ^ n) x.1 := by
+      intro n
+      induction n with
+      | zero => rfl
+      | succ k ih =>
+        rw [pow_succ', Equiv.Perm.mul_apply]
+        -- (σA * σA^k) x = σA ((σA^k) x)
+        show σ (((σA ^ k) x).1) = (σ ^ (k + 1)) x.1
+        rw [ih, pow_succ', Equiv.Perm.mul_apply]
+    have h2 := this p
+    rw [hσ] at h2
+    exact h2
+  set Z : Subgroup (Equiv.Perm {x // x ∈ A}) := Subgroup.zpowers σA
+  have hZ : IsPGroup p Z := by
+    rw [IsPGroup.iff_orderOf]
+    intro g
+    have hg : ((g : Equiv.Perm {x // x ∈ A})) ^ p = 1 := by
+      obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp g.2
+      have hk' : σA ^ k = (g : Equiv.Perm {x // x ∈ A}) := hk
+      rw [← hk']
+      rw [← zpow_natCast]
+      rw [← zpow_mul, mul_comm]
+      rw [zpow_mul]
+      have h1 : σA ^ (p : ℤ) = 1 := by rw [zpow_natCast, hσAp]
+      rw [h1, one_zpow]
+    have hgZ : g ^ p = 1 := by
+      apply Subtype.ext
+      simpa using hg
+    have hdvd : orderOf g ∣ p := orderOf_dvd_of_pow_eq_one hgZ
+    rcases (Nat.dvd_prime (Fact.out : p.Prime)).mp hdvd with h1 | hp'
+    · exact ⟨0, by simp [h1]⟩
+    · exact ⟨1, by simp [hp']⟩
+  have hcong := hZ.card_modEq_card_fixedPoints {x // x ∈ A}
+  -- rewrite both sides
+  have hL : Nat.card {x // x ∈ A} = A.card := by
+    rw [Nat.card_eq_fintype_card, Fintype.card_coe]
+  have hfix : ∀ (x : {x // x ∈ A}), (x : {x // x ∈ A}) ∈ MulAction.fixedPoints Z {x // x ∈ A} ↔
+      σ x.1 = x.1 := by
+    intro x
+    rw [MulAction.mem_fixedPoints]
+    constructor
+    · intro h
+      have hx := h ⟨σA, Subgroup.mem_zpowers σA⟩
+      have hv : (σA x).1 = x.1 := congrArg Subtype.val hx
+      rw [hσAdef, Equiv.Perm.subtypePerm_apply] at hv
+      exact hv
+    · intro h g
+      have hx : σA x = x := by
+        apply Subtype.ext
+        rw [hσAdef, Equiv.Perm.subtypePerm_apply]
+        exact h
+      have hmem : σA ∈ MulAction.stabilizer (Equiv.Perm {x // x ∈ A}) x := by
+        rw [MulAction.mem_stabilizer_iff]
+        exact hx
+      have hle : Z ≤ MulAction.stabilizer (Equiv.Perm {x // x ∈ A}) x :=
+        Subgroup.zpowers_le.mpr hmem
+      have hg : (g : Equiv.Perm {x // x ∈ A}) ∈
+          MulAction.stabilizer (Equiv.Perm {x // x ∈ A}) x := hle g.2
+      rw [MulAction.mem_stabilizer_iff] at hg
+      exact hg
+  have hR : Nat.card (MulAction.fixedPoints Z {x // x ∈ A}) =
+      (A.filter (fun x => σ x = x)).card := by
+    rw [Nat.card_eq_fintype_card]
+    have e : MulAction.fixedPoints Z {x // x ∈ A} ≃ {x : X // x ∈ A ∧ σ x = x} :=
+      { toFun := fun z => ⟨z.1.1, z.1.2, (hfix z.1).mp z.2⟩
+        invFun := fun x => ⟨⟨x.1, x.2.1⟩, (hfix ⟨x.1, x.2.1⟩).mpr x.2.2⟩
+        left_inv := fun z => by rfl
+        right_inv := fun x => by rfl }
+    rw [Fintype.card_congr e]
+    rw [Fintype.card_subtype]
+    congr 1
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  rw [hL, hR] at hcong
+  exact hcong.symm
+
+end MOvoidB
+
+
+--- lean/MOvoidB/Congruence.lean ---
+import MOvoidB.Frame
+import MOvoidB.Orbit
+
+/-!
+# `MOvoidB.Congruence`: Lemma 3.1 and the arithmetic content of Theorems 4.2, 5.1, 5.3, 6.2
+
+* `fixed_line_ti`, `fixed_line_hyp`, `fixed_pair_congr`: Lemma 3.1 in the frame (the
+  hyperbolic pair congruence is formula (1) of the paper);
+* `inv_caseF_even` (Theorem 4.2(a));
+* `inv_I1_arith` (Theorem 4.2(b), the arithmetic conclusion);
+* `inv_I2_arith` (Theorem 4.2(c), the arithmetic conclusion);
+* `root_identity_zero`, `root_identity_one`, `root_group_conclusion` (Theorem 5.1);
+* `type4_congr`, `type4_nontrivial`, `type22_minus` (Theorem 5.3, types (4), (2,2)+, (2,2)-);
+* `ss_S1_congr`, `ss_S3_congr`, `ss_C1_congr`, `ss_C2_dvd`, `ss_C3_dvd` (Theorem 6.2).
+-/
+
+open Finset
+open scoped BigOperators
+
+namespace MOvoidB
+
+namespace Frame
+
+variable {q : ℕ} (G : Frame q)
+
+/-! ### Lemma 3.1 in the frame -/
+
+/-- Lemma 3.1, totally isotropic line: a permutation `σ` of prime order `p` that stabilises
+the ovoid `O` and the t.i. line `l` satisfies `m ≡ |O ∩ Fix(σ)| (mod p)` on `l`. -/
+theorem fixed_line_ti {m p : ℕ} [Fact p.Prime] {l : G.Line} (σ : Equiv.Perm G.Pt)
+    (hσ : σ ^ p = 1) (hl : ∀ x, x ∈ G.linePts l → σ x ∈ G.linePts l)
+    {O : Finset G.Pt} (hO : G.IsMOvoid m O) (hσO : ∀ x ∈ O, σ x ∈ O) :
+    ((O ∩ G.linePts l).filter (fun x => σ x = x)).card ≡ m [MOD p] := by
+  have hA : ∀ x ∈ O ∩ G.linePts l, σ x ∈ O ∩ G.linePts l := by
+    intro x hx
+    rw [Finset.mem_inter] at hx ⊢
+    exact ⟨hσO x hx.1, hl x hx.2⟩
+  have h := card_modEq_fixed p σ hσ (O ∩ G.linePts l) hA
+  rwa [hO l] at h
+
+/-- Lemma 3.1, hyperbolic line: `|O ∩ H| ≡ |O ∩ Fix(σ)| (mod p)` on the hyperbolic line `H`. -/
+theorem fixed_line_hyp {m p : ℕ} [Fact p.Prime] (H : G.Hyp) (σ : Equiv.Perm G.Pt)
+    (hσ : σ ^ p = 1) (hH : ∀ x, x ∈ G.hypPts H → σ x ∈ G.hypPts H)
+    {O : Finset G.Pt} (_hO : G.IsMOvoid m O) (hσO : ∀ x ∈ O, σ x ∈ O) :
+    ((O ∩ G.hypPts H).filter (fun x => σ x = x)).card ≡ (O ∩ G.hypPts H).card [MOD p] := by
+  have hA : ∀ x ∈ O ∩ G.hypPts H, σ x ∈ O ∩ G.hypPts H := by
+    intro x hx
+    rw [Finset.mem_inter] at hx ⊢
+    exact ⟨hσO x hx.1, hH x hx.2⟩
+  exact card_modEq_fixed p σ hσ (O ∩ G.hypPts H) hA
+
+/-- Formula (1) of the paper: if `σ` of prime order `p` stabilises `H` and `H^⊥` and the
+ovoid, then `2m ≡ |O ∩ F| + |O ∩ F'| (mod p)` for the fixed points on the two lines. -/
+theorem fixed_pair_congr {m p : ℕ} [Fact p.Prime] (H : G.Hyp) (σ : Equiv.Perm G.Pt)
+    (hσ : σ ^ p = 1) (hH : ∀ x, x ∈ G.hypPts H → σ x ∈ G.hypPts H)
+    (hH' : ∀ x, x ∈ G.hypPts (G.polar H) → σ x ∈ G.hypPts (G.polar H))
+    {O : Finset G.Pt} (hO : G.IsMOvoid m O) (hσO : ∀ x ∈ O, σ x ∈ O) :
+    ((O ∩ G.hypPts H).filter (fun x => σ x = x)).card +
+        ((O ∩ G.hypPts (G.polar H)).filter (fun x => σ x = x)).card ≡ 2 * m [MOD p] := by
+  have h1 := G.fixed_line_hyp H σ hσ hH hO hσO
+  have h2 := G.fixed_line_hyp (G.polar H) σ hσ hH' hO hσO
+  have hsum := G.hyp_sum hO H
+  exact (h1.add h2).trans (by rw [hsum])
+
+/-! ### Theorem 4.2: involutions -/
+
+/-- Theorem 4.2(a) (case (F)): an involution without fixed points that stabilises `O` and a
+t.i. line forces `m` even. -/
+theorem inv_caseF_even {m : ℕ} (σ : Equiv.Perm G.Pt) (hσ : σ ^ 2 = 1)
+    (hnofix : ∀ x, σ x ≠ x) {O : Finset G.Pt} (hO : G.IsMOvoid m O)
+    (hσO : ∀ x ∈ O, σ x ∈ O) (l : G.Line) (hl : ∀ x, x ∈ G.linePts l → σ x ∈ G.linePts l) :
+    Even m := by
+  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have h := G.fixed_line_ti (l := l) σ hσ hl hO hσO
+  have hzero : ((O ∩ G.linePts l).filter (fun x => σ x = x)) = ∅ := by
+    rw [Finset.filter_eq_empty_iff]
+    intro x _ hx
+    exact hnofix x hx
+  rw [hzero, Finset.card_empty] at h
+  have h' : (0 : ℕ) % 2 = m % 2 := h
+  have hm : m % 2 = 0 := by omega
+  exact Nat.even_iff.mpr hm
+
+/-- Theorem 4.2(b), arithmetic: `χ(X) + χ(Y) ≡ m (mod 2)` for all `X ∈ ℓ, Y ∈ ℓ^⊥`, with
+`|ℓ| = |ℓ^⊥| = q+1`, `q` odd, gives in case `m` even only `{0, q+1}` and in case `m` odd
+`2m = q+1`. -/
+theorem inv_I1_arith {m : ℕ} (_hq : Odd q) {X Y : Type} [Fintype X] [Fintype Y]
+    (hx : Fintype.card X = q + 1) (hy : Fintype.card Y = q + 1)
+    (χX : X → ℕ) (χY : Y → ℕ) (hχX : ∀ x, χX x ≤ 1) (hχY : ∀ y, χY y ≤ 1)
+    (hcong : ∀ x y, (χX x + χY y) ≡ m [MOD 2])
+    (hsum : (∑ x, χX x) + (∑ y, χY y) = 2 * m) :
+    ((m % 2 = 0) ∧ (((∑ x, χX x) = 0 ∧ (∑ y, χY y) = 0) ∨
+                   ((∑ x, χX x) = q + 1 ∧ (∑ y, χY y) = q + 1))) ∨
+    ((m % 2 = 1) ∧ 2 * m = q + 1) := by
+  classical
+  have hX : Nonempty X := by
+    rw [← Fintype.card_pos_iff]; omega
+  have hY : Nonempty Y := by
+    rw [← Fintype.card_pos_iff]; omega
+  obtain ⟨x0⟩ := hX
+  obtain ⟨y0⟩ := hY
+  -- χX is constant, χY is constant
+  have hconstX : ∀ x, χX x = χX x0 := by
+    intro x
+    have a := hcong x y0
+    have b := hcong x0 y0
+    have hab : (χX x + χY y0) % 2 = (χX x0 + χY y0) % 2 := a.trans b.symm
+    have := hχX x; have := hχX x0; have := hχY y0
+    omega
+  have hconstY : ∀ y, χY y = χY y0 := by
+    intro y
+    have a := hcong x0 y
+    have b := hcong x0 y0
+    have hab : (χX x0 + χY y) % 2 = (χX x0 + χY y0) % 2 := a.trans b.symm
+    have := hχX x0; have := hχY y; have := hχY y0
+    omega
+  have hsX : (∑ x, χX x) = χX x0 * (q + 1) := by
+    rw [Finset.sum_congr rfl (fun x _ => hconstX x), Finset.sum_const, Finset.card_univ, hx,
+      smul_eq_mul]; ring
+  have hsY : (∑ y, χY y) = χY y0 * (q + 1) := by
+    rw [Finset.sum_congr rfl (fun y _ => hconstY y), Finset.sum_const, Finset.card_univ, hy,
+      smul_eq_mul]; ring
+  have hpar : (χX x0 + χY y0) % 2 = m % 2 := hcong x0 y0
+  have hc0 : χX x0 = 0 ∨ χX x0 = 1 := by have := hχX x0; omega
+  have hd0 : χY y0 = 0 ∨ χY y0 = 1 := by have := hχY y0; omega
+  rw [hsX, hsY] at hsum ⊢
+  rcases hc0 with hc | hc <;> rcases hd0 with hd | hd <;>
+    rw [hc, hd] at hpar hsum ⊢ <;>
+    simp only [zero_mul, one_mul, add_zero, zero_add] at hpar hsum ⊢
+  · left; exact ⟨by omega, Or.inl ⟨trivial, trivial⟩⟩
+  · right; exact ⟨by omega, by omega⟩
+  · right; exact ⟨by omega, by omega⟩
+  · left; exact ⟨by omega, Or.inr ⟨trivial, trivial⟩⟩
+
+/-- Theorem 4.2(c), arithmetic: if `χ(X) + χ(X') ≡ m (mod 2)` along a bijection `b : M1 → M2`
+of two `(q+1)`-sets and `|O ∩ M1| + |O ∩ M2| = 2m`, then for `m` odd `2m = q+1`. -/
+theorem inv_I2_arith {m : ℕ} {X Y : Type} [Fintype X] [Fintype Y] (b : X ≃ Y)
+    (hx : Fintype.card X = q + 1)
+    (χX : X → ℕ) (χY : Y → ℕ) (hχX : ∀ x, χX x ≤ 1) (hχY : ∀ y, χY y ≤ 1)
+    (hm : Odd m) (hcong : ∀ x, (χX x + χY (b x)) ≡ m [MOD 2])
+    (hsum : (∑ x, χX x) + (∑ y, χY y) = 2 * m) :
+    2 * m = q + 1 := by
+  classical
+  have hm1 : m % 2 = 1 := by
+    rw [Nat.odd_iff] at hm; exact hm
+  have hodd : ∀ x, χX x + χY (b x) = 1 := by
+    intro x
+    have h := hcong x
+    change (χX x + χY (b x)) % 2 = m % 2 at h
+    have hlt : χX x + χY (b x) ≤ 2 := by have := hχX x; have := hχY (b x); omega
+    omega
+  have hcard : (∑ x, (χX x + χY (b x))) = Fintype.card X := by
+    rw [Finset.sum_congr rfl (fun x _ => hodd x)]
+    simp
+  have hsumY : (∑ x, χY (b x)) = ∑ y, χY y := Equiv.sum_comp b χY
+  rw [Finset.sum_add_distrib, hsumY] at hcard
+  rw [hx] at hcard
+  omega
+
+/-- Theorem 5.1, the algebraic identity for `ε = 0`. -/
+theorem root_identity_zero (q m : ℤ) :
+    (q ^ 2 - m * (q - 1)) * (2 * m) * (2 * m - 1) +
+        m * (q - 1) * (2 * m - q) * (2 * m - q - 1) -
+        (m * (q + 1) * (m * (q + 1) - 1) - (q + 1) * m * (m - 1))
+      = m * q * (q ^ 2 - 2 * q - 1 - m * (q - 3)) := by ring
+
+/-- Theorem 5.1, the algebraic identity for `ε = 1`. -/
+theorem root_identity_one (q m : ℤ) :
+    (q ^ 2 - (m * (q - 1) + 1)) * (2 * m - 1) * (2 * m - 1 - 1) +
+        (m * (q - 1) + 1) * (2 * m - 1 - q) * (2 * m - 1 - q - 1) -
+        ((m * (q + 1) - q) * (m * (q + 1) - q - 1) - (q + 1) * m * (m - 1))
+      = q * (q + 1 - m) * ((q - 3) * m + 2) := by ring
+
+/-- Theorem 5.1, the arithmetic conclusion: for `3 ≤ q`, `0 ≤ m ≤ q+1` the second-moment
+identity (with `N1 = m(q−1)+ε`, `b = 2m−ε`, `n = m(q+1)−qε`, `ε ∈ {0,1}`) has only the
+trivial solutions `m = 0` and `m = q+1`. -/
+theorem root_group_conclusion {q m ε N1 b n : ℤ} (hq : 3 ≤ q) (hm0 : 0 ≤ m) (hm : m ≤ q + 1)
+    (hε : ε = 0 ∨ ε = 1) (hN1 : N1 = m * (q - 1) + ε) (hb : b = 2 * m - ε)
+    (hn : n = m * (q + 1) - q * ε)
+    (hid : (q ^ 2 - N1) * b * (b - 1) + N1 * (b - q) * (b - q - 1)
+      = n * (n - 1) - (q + 1) * m * (m - 1)) :
+    m = 0 ∨ m = q + 1 := by
+  rcases hε with rfl | rfl
+  · rw [hN1, hb, hn] at hid
+    have h0 := root_identity_zero q m
+    have h : m * q * (q ^ 2 - 2 * q - 1 - m * (q - 3)) = 0 := by nlinarith [hid, h0]
+    rcases mul_eq_zero.mp h with h1 | h1
+    · rcases mul_eq_zero.mp h1 with h2 | h2
+      · left; exact h2
+      · exfalso; omega
+    · right
+      have hfact : (q - 3) * (q + 1 - m) + 2 = q ^ 2 - 2 * q - 1 - m * (q - 3) := by ring
+      nlinarith [h1, hfact, hq, hm]
+  · rw [hN1, hb, hn] at hid
+    have h0 := root_identity_one q m
+    have h : q * (q + 1 - m) * ((q - 3) * m + 2) = 0 := by nlinarith [hid, h0]
+    have hq0 : q ≠ 0 := by omega
+    have hpos : (q - 3) * m + 2 ≠ 0 := by nlinarith
+    rcases mul_eq_zero.mp h with h1 | h1
+    · rcases mul_eq_zero.mp h1 with h2 | h2
+      · exfalso; exact hq0 h2
+      · right; omega
+    · exfalso; exact hpos h1
+
+/-! ### Theorem 5.3: elements of order `p` -/
+
+/-- Arithmetic core of Theorem 5.3 (types (4) and (2,2)+): `m ≡ e (mod p)` with `e ∈ {0,1}`
+and `m ≤ p+1` forces `m ∈ {0, 1, p, p+1}`. -/
+theorem type4_congr {p m e : ℕ} (hp : 3 ≤ p) (he : e = 0 ∨ e = 1) (hm : m ≤ p + 1)
+    (h : m ≡ e [MOD p]) : m = 0 ∨ m = 1 ∨ m = p ∨ m = p + 1 := by
+  have hep : e % p = e := Nat.mod_eq_of_lt (by omega)
+  by_cases hlt : m < p
+  · have hmp : m % p = m := Nat.mod_eq_of_lt hlt
+    have hme : m = e := by
+      have h' : m % p = e % p := h
+      rw [hmp, hep] at h'
+      exact h'
+    rcases he with rfl | rfl
+    · left; exact hme
+    · right; left; exact hme
+  · have hcases : m = p ∨ m = p + 1 := by omega
+    rcases hcases with rfl | rfl
+    · right; right; left; rfl
+    · have h1 : (p + 1) % p = 1 := by
+        have hlt : (1 : ℕ) < p := by omega
+        rw [Nat.add_mod, Nat.mod_self, zero_add, Nat.mod_eq_of_lt hlt, Nat.mod_eq_of_lt hlt]
+      have h' : (p + 1) % p = e % p := h
+      rw [h1, hep] at h'
+      rcases he with rfl | rfl
+      · exfalso; omega
+      · right; right; right; rfl
+
+/-- Arithmetic core of Theorem 5.3: a non-trivial value `2 ≤ m ≤ p−1` is impossible when
+`m ≡ e (mod p)`, `e ∈ {0,1}`, `p ≥ 3`. -/
+theorem type4_nontrivial {p m e : ℕ} (hp : 3 ≤ p) (he : e = 0 ∨ e = 1) (hm2 : 2 ≤ m)
+    (hm1 : m ≤ p - 1) (h : m ≡ e [MOD p]) : False := by
+  have := type4_congr hp he (by omega) h
+  omega
+
+/-- Arithmetic core of Theorem 5.3, type (2,2)⁻: `c(u) = χ(u) + χ(τu) ∈ {0,1,2}` is
+constant with `2m ≡ c (mod p)` and `2m = (p+1)c`; for `2 ≤ m ≤ p−1` this gives `c = 1` and
+`2m = p+1`. -/
+theorem type22_minus {p m : ℕ} (hp : 3 ≤ p) {ι : Type} [Fintype ι]
+    (hι : Fintype.card ι = p + 1) (c : ι → ℕ) (hc : ∀ i, c i ≤ 2)
+    (hcong : ∀ i, (2 * m) ≡ c i [MOD p]) (hsum : ∑ i, c i = 2 * m)
+    (hm2 : 2 ≤ m) (hm1 : m ≤ p - 1) :
+    2 * m = p + 1 := by
+  classical
+  have hne : Nonempty ι := by
+    rw [← Fintype.card_pos_iff]; omega
+  obtain ⟨i0⟩ := hne
+  have hconst : ∀ i, c i = c i0 := by
+    intro i
+    have h1 : c i ≡ c i0 [MOD p] := (hcong i).symm.trans (hcong i0)
+    exact Nat.ModEq.eq_of_lt_of_lt h1 (by have := hc i; omega) (by have := hc i0; omega)
+  have hsum2 : (∑ i, c i) = Fintype.card ι * c i0 := by
+    rw [Finset.sum_congr rfl (fun i _ => hconst i), Finset.sum_const, Finset.card_univ,
+      smul_eq_mul]
+  rw [hsum2, hι] at hsum
+  have hc0 := hc i0
+  have hcases : c i0 = 0 ∨ c i0 = 1 ∨ c i0 = 2 := by omega
+  rcases hcases with h | h | h
+  · rw [h] at hsum; simp at hsum; omega
+  · rw [h] at hsum; simpa using hsum.symm
+  · rw [h] at hsum; omega
+
+/-! ### Theorem 6.2: semisimple elements of odd prime order -/
+
+/-- Theorem 6.2 (S1): `χ = f` on the fixed line, `e = χ(E1) = χ(E2)`, and `m ≡ e + f`. -/
+theorem ss_S1_congr {r m : ℕ} [Fact r.Prime] (hr : 3 ≤ r) {ι : Type} (x0 : ι)
+    (χ : ι → ℕ) (hχ : ∀ x, χ x ≤ 1) (e1 e2 : ℕ) (he1 : e1 ≤ 1) (he2 : e2 ≤ 1)
+    (h1 : ∀ x, (χ x + e1) ≡ m [MOD r]) (h2 : ∀ x, (χ x + e2) ≡ m [MOD r]) :
+    e1 = e2 ∧ (∀ x, χ x = χ x0) ∧ m ≡ e1 + χ x0 [MOD r] := by
+  have heq : e1 = e2 := by
+    have := (h1 x0).trans (h2 x0).symm
+    have ha : χ x0 + e1 < r := by have := hχ x0; omega
+    have hb : χ x0 + e2 < r := by have := hχ x0; omega
+    have := Nat.ModEq.eq_of_lt_of_lt this ha hb
+    omega
+  have hconst : ∀ x, χ x = χ x0 := by
+    intro x
+    have := (h1 x).trans (h1 x0).symm
+    have ha : χ x + e1 < r := by have := hχ x; omega
+    have hb : χ x0 + e1 < r := by have := hχ x0; omega
+    have := Nat.ModEq.eq_of_lt_of_lt this ha hb
+    omega
+  refine ⟨heq, hconst, ?_⟩
+  rw [add_comm e1 (χ x0)]
+  exact (h1 x0).symm
+
+/-- Theorem 6.2 (S3): the four fixed points `E1, E2` on `ℓ` and `E3, E4` on `ℓ^⊥` give
+`χ(E1) = χ(E2) = e`, `χ(E3) = χ(E4) = f` and `m ≡ e + f (mod r)`. -/
+theorem ss_S3_congr {r m : ℕ} [Fact r.Prime] (hr : 3 ≤ r) (a1 a2 b1 b2 : ℕ)
+    (ha1 : a1 ≤ 1) (ha2 : a2 ≤ 1) (hb1 : b1 ≤ 1) (hb2 : b2 ≤ 1)
+    (h11 : (a1 + b1) ≡ m [MOD r]) (h12 : (a1 + b2) ≡ m [MOD r])
+    (h21 : (a2 + b1) ≡ m [MOD r]) (_h22 : (a2 + b2) ≡ m [MOD r]) :
+    a1 = a2 ∧ b1 = b2 ∧ m ≡ a1 + b1 [MOD r] := by
+  have e1 : a1 = a2 := by
+    have := h11.trans h21.symm
+    have := Nat.ModEq.eq_of_lt_of_lt this (by omega) (by omega)
+    omega
+  have e2 : b1 = b2 := by
+    have := h11.trans h12.symm
+    have := Nat.ModEq.eq_of_lt_of_lt this (by omega) (by omega)
+    omega
+  exact ⟨e1, e2, h11.symm⟩
+
+/-- Theorem 6.2 (C1): `σ` of prime order `r` fixes the hyperbolic line `H` pointwise and no
+point of `H^⊥`; then `|O ∩ H^⊥| ≡ 0` and `|O ∩ H| ≡ 2m (mod r)`. -/
+theorem ss_C1_congr {m r : ℕ} [Fact r.Prime] {H : G.Hyp} (σ : Equiv.Perm G.Pt)
+    (hσ : σ ^ r = 1) (hH2 : ∀ x, x ∈ G.hypPts (G.polar H) → σ x ∈ G.hypPts (G.polar H))
+    (hfix2 : ∀ x, x ∈ G.hypPts (G.polar H) → σ x ≠ x)
+    {O : Finset G.Pt} (hO : G.IsMOvoid m O) (hσO : ∀ x ∈ O, σ x ∈ O) :
+    r ∣ (O ∩ G.hypPts (G.polar H)).card ∧
+        ((O ∩ G.hypPts H).card ≡ 2 * m [MOD r]) := by
+  have hh := G.fixed_line_hyp (G.polar H) σ hσ hH2 hO hσO
+  have hzero : ((O ∩ G.hypPts (G.polar H)).filter (fun x => σ x = x)) = ∅ := by
+    rw [Finset.filter_eq_empty_iff]
+    intro x hx hfix
+    rw [Finset.mem_inter] at hx
+    exact hfix2 x hx.2 hfix
+  rw [hzero, Finset.card_empty] at hh
+  have hdvd : r ∣ (O ∩ G.hypPts (G.polar H)).card := by
+    have := hh.symm
+    exact Nat.modEq_zero_iff_dvd.mp this
+  refine ⟨hdvd, ?_⟩
+  have hsum := G.hyp_sum hO H
+  have hb0 : (O ∩ G.hypPts (G.polar H)).card ≡ 0 [MOD r] := by
+    have := hh.symm
+    exact this
+  have : (O ∩ G.hypPts H).card ≡ (O ∩ G.hypPts H).card + (O ∩ G.hypPts (G.polar H)).card [MOD r] := by
+    have := (Nat.ModEq.refl (O ∩ G.hypPts H).card).add hb0
+    simpa using this.symm
+  rwa [hsum] at this
+
+/-- Theorem 6.2 (C2): `r | 2m` and `r ≠ 2` force `r | m`. -/
+theorem ss_C2_dvd {r m : ℕ} [Fact r.Prime] (hr : r ≠ 2) (h : r ∣ 2 * m) : r ∣ m := by
+  rcases (Fact.out : r.Prime).dvd_mul.mp h with h2 | hm
+  · exfalso
+    have hle : r ≤ 2 := Nat.le_of_dvd (by norm_num) h2
+    have h2le : 2 ≤ r := (Fact.out : r.Prime).two_le
+    exact hr (by omega)
+  · exact hm
+
+/-- Theorem 6.2 (C3): `σ` of prime order `r` fixes a t.i. line `l` and has no fixed point
+on it; then `r | m`. -/
+theorem ss_C3_dvd {m r : ℕ} [Fact r.Prime] {l : G.Line} (σ : Equiv.Perm G.Pt)
+    (hσ : σ ^ r = 1) (hl : ∀ x, x ∈ G.linePts l → σ x ∈ G.linePts l)
+    (hnofix : ∀ x, x ∈ G.linePts l → σ x ≠ x)
+    {O : Finset G.Pt} (hO : G.IsMOvoid m O) (hσO : ∀ x ∈ O, σ x ∈ O) :
+    r ∣ m := by
+  have h := G.fixed_line_ti (l := l) σ hσ hl hO hσO
+  have hzero : ((O ∩ G.linePts l).filter (fun x => σ x = x)) = ∅ := by
+    rw [Finset.filter_eq_empty_iff]
+    intro x hx hfix
+    rw [Finset.mem_inter] at hx
+    exact hnofix x hx.2 hfix
+  rw [hzero, Finset.card_empty] at h
+  exact Nat.modEq_zero_iff_dvd.mp h.symm
+
+end Frame
+
+end MOvoidB
+
+
+--- lean/MOvoidB/Arrays.lean ---
+import Mathlib.Tactic
+
+/-!
+# `MOvoidB.Arrays`: the array model of Proposition 9.1, counting part
+
+The `H`-invariant sets of the model of Proposition 9.1 are arrays of zeros and ones with
+`q+1` rows and `2(q-1)` columns: `a i` (points of `ℓ1`), `b e` (the two half-orbits of `ℓ2`),
+and `t i c` (the half-conics).  The row equations (lines joining `ℓ1` to `ℓ2`) read
+
+  `a i + b e + Σ_{c ≡ e - i (mod 2)} t i c = m`   for all `i ∈ Z_{q+1}`, `e ∈ Z_2`.
+
+Proved here:
+* `array_row_total`: `Σ_c t i c + 2 a i + b 0 + b 1 = 2m` for every row;
+* `array_total_size`: the total number of points of an `H`-invariant set given by an array
+  obeying the row equations, with `σ = Σ a + (q+1)/2 (b0+b1) = 2m`, is `m(q²+1)`.
+-/
+
+open Finset
+open scoped BigOperators
+
+namespace MOvoidB
+namespace Arrays
+
+/-- Sum of `f c` over the columns `c` of parity `p`. -/
+def colSum {N : ℕ} (f : Fin N → ℕ) (p : ℕ) : ℕ :=
+  ∑ c : Fin N, (if c.val % 2 = p then f c else 0)
+
+/-- The two parity classes (`p` and `(p+1) % 2`, `p ≤ 1`) split the columns. -/
+lemma colSum_split {N : ℕ} (_hN : 0 < N) (f : Fin N → ℕ) (p : ℕ) (hp : p ≤ 1) :
+    colSum f p + colSum f ((p + 1) % 2) = ∑ c : Fin N, f c := by
+  unfold colSum
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl (fun c _ => ?_)
+  have hc : c.val % 2 ≤ 1 := by omega
+  by_cases h : c.val % 2 = p
+  · rw [if_pos h, if_neg (by omega)]; omega
+  · rw [if_neg h, if_pos (by omega)]; omega
+
+/-- The row equation of the model of Proposition 9.1. -/
+def RowEq (q m : ℕ) (a : Fin (q + 1) → ℕ) (b : Fin 2 → ℕ)
+    (t : Fin (q + 1) → Fin (2 * (q - 1)) → ℕ) : Prop :=
+  ∀ (i : Fin (q + 1)) (e : Fin 2),
+    a i + b e + colSum (t i) ((e.val + i.val) % 2) = m
+
+/-- Summing the two row equations of one row: `Σ_c t i c + 2 a i + b 0 + b 1 = 2m`. -/
+theorem array_row_total {q m : ℕ} (hq : 2 ≤ q) {a : Fin (q + 1) → ℕ} {b : Fin 2 → ℕ}
+    {t : Fin (q + 1) → Fin (2 * (q - 1)) → ℕ} (h : RowEq q m a b t) (i : Fin (q + 1)) :
+    (∑ c : Fin (2 * (q - 1)), t i c) + 2 * a i + b 0 + b 1 = 2 * m := by
+  classical
+  have h0 := h i 0
+  have h1 := h i 1
+  have e0 : ((0 : Fin 2).val + i.val) % 2 = i.val % 2 := by simp
+  have e1 : ((1 : Fin 2).val + i.val) % 2 = (i.val % 2 + 1) % 2 := by
+    simp only [Fin.val_one]; omega
+  rw [e0] at h0
+  rw [e1] at h1
+  have hs := colSum_split (N := 2 * (q - 1)) (by omega) (t i) (i.val % 2) (by omega)
+  omega
+
+/-- Total size of the set given by an array: `σ = Σ a + X (b0 + b1) = 2m` (points of `ℓ1`
+and `ℓ2`) and the row equations give `|O| = m(q²+1)` when `2X = q+1`. -/
+theorem array_total_size {q m X : ℕ} {a : Fin (q + 1) → ℕ} {b : Fin 2 → ℕ}
+    {t : Fin (q + 1) → Fin (2 * (q - 1)) → ℕ}
+    (hX : 2 * X = q + 1) (hσ : (∑ i, a i) + X * (b 0 + b 1) = 2 * m)
+    (hrow : ∀ i, (∑ c : Fin (2 * (q - 1)), t i c) + 2 * a i + b 0 + b 1 = 2 * m) :
+    (∑ i, a i) + X * (b 0 + b 1) + X * (∑ i, ∑ c : Fin (2 * (q - 1)), t i c) = m * (q * q + 1) := by
+  classical
+  set A := ∑ i, a i with hA_def
+  set T := ∑ i, ∑ c : Fin (2 * (q - 1)), t i c with hT_def
+  have hs1 : (∑ i : Fin (q + 1),
+      ((∑ c : Fin (2 * (q - 1)), t i c) + 2 * a i + b 0 + b 1)) = 2 * m * (q + 1) := by
+    rw [Finset.sum_congr rfl (fun i _ => hrow i)]
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_comm]
+  have hs2 : (∑ i : Fin (q + 1),
+      ((∑ c : Fin (2 * (q - 1)), t i c) + 2 * a i + b 0 + b 1)) =
+      T + 2 * A + (q + 1) * (b 0 + b 1) := by
+    simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      smul_eq_mul, ← Finset.mul_sum, ← hT_def, ← hA_def]
+    rw [mul_add]; ring
+  have hsum : T + 2 * A + (q + 1) * (b 0 + b 1) = 2 * m * (q + 1) := hs2.symm.trans hs1
+  have hAZ : (A : ℤ) + X * ((b 0 + b 1 : ℕ) : ℤ) = 2 * m := by exact_mod_cast hσ
+  have hXZ : (2 : ℤ) * X = q + 1 := by exact_mod_cast hX
+  have hsumZ : (T : ℤ) + 2 * (A : ℤ) + (q + 1) * ((b 0 + b 1 : ℕ) : ℤ) =
+      2 * m * (q + 1) := by exact_mod_cast hsum
+  have hT' : (T : ℤ) = 2 * (m : ℤ) * ((q : ℤ) - 1) := by
+    nlinarith [hAZ, hXZ, hsumZ]
+  have hgoal : (A : ℤ) + X * ((b 0 + b 1 : ℕ) : ℤ) + X * (T : ℤ) = (m : ℤ) * (q * q + 1) := by
+    rw [hT']
+    nlinarith [hAZ, hXZ]
+  exact_mod_cast hgoal
+
+end Arrays
+end MOvoidB
+
+
+--- lean/MOvoidB/Regular.lean ---
+import MOvoidB.Frame
+
+/-!
+# `MOvoidB.Regular`: regular systems (Corollary 10.2)
+
+The points of the Klein quadric `Q+(5,q)` are the lines of `PG(3,q)`: the t.i. lines
+(`G.Line`) and the hyperbolic lines (`G.Hyp`).  An m-ovoid `O` of `W(3,q)` gives two families
+of generators: the stars of the points of `O` and the planes `P^⊥`, `P ∈ O`.  Through a point
+`x` of `Q+(5,q)` there are `|O ∩ x| + |O ∩ x^⊥|` of them, which is `2m`: `klein_regular`.
+-/
+
+open Finset
+open scoped BigOperators
+
+namespace MOvoidB
+
+namespace Frame
+
+variable {q : ℕ} (G : Frame q)
+
+/-- The number of generators of the Klein quadric through the point `x` of `Q+(5,q)`
+corresponding to a line (`Sum.inl`, a t.i. line) or a hyperbolic line (`Sum.inr`):
+points `P ∈ O` with `P ∈ x` (stars) plus points `P ∈ O` with `x ⊆ P^⊥`, i.e. `P ∈ x^⊥`. -/
+def regCount (O : Finset G.Pt) : G.Line ⊕ G.Hyp → ℕ
+  | Sum.inl l => (O ∩ G.linePts l).card + (O ∩ G.linePts l).card
+  | Sum.inr H => (O ∩ G.hypPts H).card + (O ∩ G.hypPts (G.polar H)).card
+
+/-- Corollary 10.2: an m-ovoid of `W(3,q)` gives a `2m`-regular system of the Klein
+quadric `Q+(5,q)` with respect to points. -/
+theorem klein_regular {m : ℕ} {O : Finset G.Pt} (hO : G.IsMOvoid m O)
+    (x : G.Line ⊕ G.Hyp) : G.regCount O x = 2 * m := by
+  rcases x with l | H
+  · simp only [regCount, hO l]
+    ring
+  · exact G.hyp_sum hO H
+
+/-- The dual notion: a set of lines meeting the star of every point in `m` lines.  In the
+dual quadrangle `Q(4,q) ≅ W(3,q)^d` this is an `m`-regular system with respect to points
+(Corollary 10.1); `W(3,q)` has an `m`-ovoid if and only if `Q(4,q)` has one (duality). -/
+def IsDualRegularSystem (S : Finset G.Line) (m : ℕ) : Prop :=
+  ∀ P : G.Pt, (S.filter (fun l => G.on P l)).card = m
+
+end Frame
+
+end MOvoidB
+
+
+--- lean/MOvoidB/Bridge.lean ---
+import MOvoidB.Congruence
+import MOvoidB.Arrays
+import MOvoidB.Regular
+
+/-!
+# `MOvoidB.Bridge`: definition bridges (layer 10)
+
+Bridges between the local definitions of `MOvoidB.Frame` and `MOvoidB.Congruence` and the
+informal notions of the paper: `IsMOvoid`, `linePts`, `colPts`, `hypPts`, `nP_eq`,
+`hyp_sum`, `fixed_line_ti`, `regCount`.
+-/
+
+open Finset
+
+namespace MOvoidB
+
+namespace Frame
+
+variable {q : ℕ} (G : Frame q)
+
+/-- `IsMOvoid m O` is the definition: every t.i. line meets `O` in exactly `m` points. -/
+lemma bridge_IsMOvoid {m : ℕ} {O : Finset G.Pt} :
+    G.IsMOvoid m O ↔ ∀ l : G.Line, (O ∩ G.linePts l).card = m := Iff.rfl
+
+/-- `linePts l` is the set of points of the line `l`. -/
+lemma bridge_linePts (l : G.Line) :
+    G.linePts l = univ.filter (fun P => G.on P l) := rfl
+
+/-- `colPts P` is `P^⊥`: the points collinear with `P`, including `P`. -/
+lemma bridge_colPts (P : G.Pt) :
+    G.colPts P = univ.filter (fun Q => G.col P Q) := rfl
+
+/-- Lemma 2.1(a) restated: `n_P + q χ(P) = m(q+1)`. -/
+lemma bridge_nP_eq {m : ℕ} {O : Finset G.Pt} (hO : G.IsMOvoid m O) (P : G.Pt) :
+    (O ∩ G.colPts P).card + q * (if P ∈ O then 1 else 0) = m * (q + 1) :=
+  G.nP_eq hO P
+
+/-- Lemma 2.1(b) restated: `|H ∩ O| + |H^⊥ ∩ O| = 2m`. -/
+lemma bridge_hyp_sum {m : ℕ} {O : Finset G.Pt} (hO : G.IsMOvoid m O) (H : G.Hyp) :
+    (O ∩ G.hypPts H).card + (O ∩ G.hypPts (G.polar H)).card = 2 * m :=
+  G.hyp_sum hO H
+
+/-- Lemma 3.1 restated: the fixed-point congruence on a fixed t.i. line. -/
+lemma bridge_fixed_line_ti {m p : ℕ} [Fact p.Prime] {l : G.Line} (σ : Equiv.Perm G.Pt)
+    (hσ : σ ^ p = 1) (hl : ∀ x, x ∈ G.linePts l → σ x ∈ G.linePts l)
+    {O : Finset G.Pt} (hO : G.IsMOvoid m O) (hσO : ∀ x ∈ O, σ x ∈ O) :
+    ((O ∩ G.linePts l).filter (fun x => σ x = x)).card ≡ m [MOD p] :=
+  G.fixed_line_ti (l := l) σ hσ hl hO hσO
+
+/-- Corollary 10.2 restated: `regCount O x = 2m` at every point `x` of the Klein quadric. -/
+lemma bridge_regCount {m : ℕ} {O : Finset G.Pt} (hO : G.IsMOvoid m O)
+    (x : G.Line ⊕ G.Hyp) : G.regCount O x = 2 * m :=
+  G.klein_regular hO x
+
+end Frame
+
+end MOvoidB
+
+
+YOUR REMIT — check all of it, and report findings:
+
+(A) Mathematics. Is every numbered statement TRUE as stated, with its hypotheses? Attack the proofs of
+Lemma 2.1, Lemma 2.2, Lemma 3.1, Lemma 4.1, Theorem 4.2, Corollary 4.3, Remark 4.4, Theorem 5.1,
+Remark 5.2, Theorem 5.3, Corollary 5.4, Remark 5.5, Proposition 6.1, Theorem 6.2, Corollary 6.3, the
+tables 1–3, Propositions 8.1, 8.3, 8.5, 8.6, Theorems 8.2 and 8.4, Table 6, Proposition 9.1, Theorem 9.2,
+Corollary 9.3, Proposition 9.4, Proposition 9.5, Corollaries 10.1 and 10.2. Look for missing hypotheses,
+wrong quantifiers (q odd, q a prime power, p prime, r prime), edge cases (q = 3, 5, 9), parity and sign
+slips, unsupported steps, and numbers in the tables or in the text that do not match. Check the
+congruences of Theorems 4.2, 5.3, 6.2 and (1) against the Lean statements.
+
+(B) The Lean <-> paper correspondence. Do the Lean declarations say exactly what the paper claims they
+say? In particular: `nP_eq` and `hyp_sum` against Lemma 2.1(a),(b); `card_modEq_fixed` and
+`fixed_line_ti`/`fixed_line_hyp`/`fixed_pair_congr` against Lemma 3.1 and formula (1) (the Lean form is
+for prime order p; is that disclosed?); `inv_caseF_even`, `inv_I1_arith`, `inv_I2_arith` against Theorem
+4.2; `root_identity_zero/one`, `root_group_conclusion` against Theorem 5.1; `type4_congr`,
+`type4_nontrivial`, `type22_minus` against Theorem 5.3; `ss_S1_congr`, `ss_S3_congr`, `ss_C1_congr`,
+`ss_C2_dvd`, `ss_C3_dvd` against Theorem 6.2; `colSum_split`, `array_row_total`, `array_total_size`
+against Proposition 9.1; `klein_regular` against Corollary 10.2. Do the hypotheses of the Lean theorems
+match (a `Frame q` carries the incidence, hyperbolic-line and polarity axioms as fields: is that stated
+honestly in Section 1.2 and 13)? The Lean statements are the authority for what is proved; the paper
+must not claim more. Note any mismatch of domain, hypotheses or conclusion.
+
+(C) Labelling and verification record. Every numbered result must carry an accurate label (Lean,
+reproduced computation, solver output, cited, prose, open) in the statements, the text, and the status
+table in Section 13. Is any label missing or wrong? Does Section 13 claim any layer or number that
+VERIFICATION.md or the battery record does not support? (The numbers in VERIFICATION.md are the
+authority.) Are the independent-check claims supported by what is described?
+
+(D) Numbers and the two-inventory check. Inventory 1: every numbered result against every numbered
+cross-reference (all references resolve to a printed statement of that number and kind; no two statements
+share a number; no residual numbering of the combined draft). Inventory 2: the records against the paper
+(battery counts, reproduction counts, status table, table values). Does any sentence claim more than the
+records support?
+
+(E) Prior art. Is Section 14 correctly scoped? Is any novelty claim too strong given the cited sources?
+Is the overlap table (Bamberg–Kelly–Law–Penttila, Bamberg–Law–Penttila, Cossidente et al, Cossidente–Marino–
+Pavese–Smaldore, Feng et al, De Beule et al, Payne–Thas, the companion paper) accurate, and is the
+coverage-limits paragraph honest? The gate marked [3],[4] intriguing-set/intersection identities and
+[11, 3.4.1] as EXISTS-FULL and [7] as EXISTS-PARTIAL (the regular-system equivalence and lift).
+
+(F) Consistency and presentation. Abstract against the body (including word count and no citations),
+open problems against the body, references cited in the text and vice versa, table numbering, the house
+format rules (British spelling, Unicode mathematics in running text, no machine or host names, no version
+token).
+
+(G) The computational claims. Are the stated reproduction results coherent with the supplement README and
+with the text: the 5-ovoid of W(3,13) and 7-ovoid of W(3,17), the six arrays of Table 7, the enumeration
+Theorem 9.2 (three cases, two runs each), the census Proposition 9.5, the transvection count Proposition
+9.4, the collineation congruence checks?
+
+(H) The interpretation gap. Does the paper say plainly what the Lean battery does not establish, and is
+the blind re-formalisation / definition-bridge / review apparatus described without overclaiming?
+
+OUTPUT FORMAT. Start with one line: "**Verdict: <accept | minor revision | major revision>**" and one
+sentence. Then a numbered list of findings, each: "**F<n> (<major|minor|informational>) — <section>.**
+<what is wrong> <why it matters> <the concrete fix>". Be specific and terse; quote the offending
+phrase. If you find no issue in a category, say so in one line ("Checked: ...; no issue."). Do not invent
+problems; do not praise.

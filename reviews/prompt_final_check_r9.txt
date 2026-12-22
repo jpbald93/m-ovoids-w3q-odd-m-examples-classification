@@ -1,0 +1,13 @@
+Four sentences of a mathematics paper were changed to answer your last delta report (G8, G13, G24, G26). Check only these four final sentences for correctness and internal consistency. Answer with four lines "H<n> — OK / ISSUE: <one sentence>" and then one line "**Verdict: accept | minor revision**". Do not introduce new review topics.
+
+H1 (Proposition 6.1, E24/G24):
+"Otherwise r ∤ q²−1. Let d be the degree of an eigenvalue λ over GF(q); since r | q⁴−1, λ ∈ GF(q⁴) and d ≤ 4; since r ∤ q²−1, d is not 1 or 2; if d = 3, q has odd order modulo r, so −1 ∉ ⟨q mod r⟩, the inverse orbit of λ is distinct, and there would be six eigenvalues, impossible in dimension 4. So d = 4: the eigenvalues form one orbit of length 4 under λ ↦ λ^q, q² ≡ −1 (mod r), and A is irreducible. *q.e.d.*"
+
+H2 (Theorem 9.2 proof, E13/G13):
+"The table gives the author's first runs. The author's second runs (another representative, another seed) took 481 s (A1), 241 s (B) and 989 s (A2) with the same results (0, 0 and six solutions in the six classes); the two replays in this verification took 456 and 602 s (A1), 978 and 1148 s (A2), and 185 and 225 s (B) (Section 13)."
+
+H3 (Section 3, E8/G8):
+"the applications to a group H of order (q+1)/2 (Section 9; odd, and prime for q = 9 and 13) and to the subgroup {1 + aN : a ∈ GF(q)} of rank-two elements in Remark 5.5 rely on the prose form of Lemma 3.1."
+
+H4 (Proposition 8.1(b), E26/G26):
+"(b) Order 41: no 3-ovoid is stabilised by an element of order 41; this also follows from Proposition 8.6, since 41 = (q²+1)/2 divides |PGSp(4, 9)| exactly once, so every element of order 41 generates a conjugate of the cyclic group C, and m = 3 is odd and not 5."

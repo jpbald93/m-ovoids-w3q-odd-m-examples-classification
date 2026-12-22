@@ -1,0 +1,16 @@
+files 7 repos 1
+ablation decls with hypotheses: 32
+ablation jobs done
+# gap checks (ablation + bridge inventory)
+
+## hypothesis ablation
+jobs 136 | UNUSED 42 | NEEDED 94 | SKIP 0 | timeout 0 | bad-control decls 0
+
+- UNUSED `colSum_split` : `(_hN : 0 < N)`
+- UNUSED `type22_minus` : `(hp : 3 ≤ p)`
+- UNUSED `blind_5` : `(hord : sigma ^ p = 1)`
+- UNUSED `blind_6` : `(hinv : sigma ^ 2 = 1)`
+- UNUSED `blind_10` : `(hp : 3 ≤ p)`
+- UNUSED `blind_8` : `(hX : Fintype.card X = q + 1)`
+- UNUSED `blind_4` : `(hord : sigma ^ p = 1)`
+GAPCHECK DONE

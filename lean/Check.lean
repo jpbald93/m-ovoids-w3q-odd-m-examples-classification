@@ -1,0 +1,37 @@
+import MOvoidB
+
+/-! Statements of the Lean part of Paper B (m-ovoids of W(3,q) with m odd: collineation congruences) and their axioms. -/
+open MOvoidB
+#check @Frame.ovoid_size
+#check @Frame.nP_eq
+#check @Frame.hyp_sum
+#check @inv_mem_of_mem
+#check @card_modEq_fixed
+#check @Frame.fixed_line_ti
+#check @Frame.fixed_line_hyp
+#check @Frame.fixed_pair_congr
+#check @Frame.inv_caseF_even
+#check @Frame.inv_I1_arith
+#check @Frame.inv_I2_arith
+#check @Frame.root_identity_zero
+#check @Frame.root_identity_one
+#check @Frame.root_group_conclusion
+#check @Frame.type4_congr
+#check @Frame.type4_nontrivial
+#check @Frame.type22_minus
+#check @Frame.ss_S1_congr
+#check @Frame.ss_S3_congr
+#check @Frame.ss_C1_congr
+#check @Frame.ss_C2_dvd
+#check @Frame.ss_C3_dvd
+#check @Frame.klein_regular
+#check @Frame.bridge_IsMOvoid
+#check @Frame.bridge_linePts
+#check @Frame.bridge_colPts
+#check @Frame.bridge_nP_eq
+#check @Frame.bridge_hyp_sum
+#check @Frame.bridge_fixed_line_ti
+#check @Frame.bridge_regCount
+#check @Arrays.colSum_split
+#check @Arrays.array_row_total
+#check @Arrays.array_total_size

@@ -1,0 +1,3 @@
+q=17 m=7: 2030 distinct points read (0 repeated), expected 2030
+5220 points of PG(3,17); 93960 (point, t.i. line) incidences visited, i.e. 5220 t.i. lines; counts: 7:5220
+VERIFIED: the set is a 7-ovoid of W(3,17)

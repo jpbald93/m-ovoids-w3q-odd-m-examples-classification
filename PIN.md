@@ -1,0 +1,23 @@
+# PIN — PaperMOvoidB
+
+Lean commit `8082858424503f02081667120217604d9051f615` (Lean 4.25.0, Mathlib v4.25.0; first pin `fe38dea0a1cf08e6fb4c48cbe856b3b40675c29d`, later changes comment-only docstring corrections in `Regular.lean` (`c6156bc`), `Frame.lean` and `Congruence.lean` (`8082858`); battery records in `records/battery_fe38dea/`).
+
+PAPER.md sha256 `66266025e84951b1e6bc5f0c03e760e63962bdaf08c75745b7076462ec727eb6`.
+
+Lean source hashes:
+
+```
+7e67b6b1772113345d66c29fdea8550b0e2e1ac9426ce7e8ffd92431af3e7adb  MOvoidB/Frame.lean
+fc5710d247eb3d5a2626dc936c390435562198240cf72dde16c385930ac97554  MOvoidB/Orbit.lean
+c16aa02b3ecfefd4bc2ff986cda8a492dba0d922ef3be06ddcddd1a6607ef3e7  MOvoidB/Congruence.lean
+a9d70f921d15069347188feb6f89f60c8d8685ef4151d91eeff237723e7f446f  MOvoidB/Arrays.lean
+9f3e214a1f8b0f9e24370d32c5f3062aedf53b06f7d0523ea3e00f1806dbc158  MOvoidB/Regular.lean
+e09a657807c4306f75475b1c8cd39ceae8a86302079a088e468ff9b88e6e5635  MOvoidB/Bridge.lean
+45c42a95ac8d21ca79d5ea8a65e228da5e7a612a915c42504ba9df785db09f8d  MOvoidB.lean
+ad3863a79d10ff84d497f7d5a23932440fabc40cb14b44a5529fe0bbee03018f  lakefile.toml
+5bbb950493e12eeab74c003cbb4d2435b7382d6df338b8f788334fa78aab283a  lake-manifest.json
+dbbf063fc415c8e718172605f23a8f86679a3c320eff6d3890cc009534452925  lean-toolchain
+d6d7551046e970a7103e4dd7b0d191a3b39c6a53eb53db40a4660dccc7932bdb  gate.sh
+f5707912a442b3c9e03c27b2fe360fb627c03c7f7fd13a7f5a71ab93a962d425  tests/tamper.sh
+c9a82b89d1fb8b49d9adc58667539009f07a6d72e652836af5f1942a69919d30  Check.lean
+```

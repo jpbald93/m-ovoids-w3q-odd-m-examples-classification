@@ -1,0 +1,79 @@
+You are given a short mathematical text about m-ovoids of a finite generalised quadrangle. Read ONLY the text below; read nothing else and use no external source.
+
+Your task: write a single self-contained Lean 4 file (Lean 4.25.0 with Mathlib) that restates, as formal statements, the numbered items of the text. Use your own Lean definitions for the objects in the text (an abstract structure carrying the needed incidence and counting data is fine; or finite types and functions, whichever you find faithful). Do not attempt proofs: end every statement with `:= by sorry`. Each statement must be named `blind_1`, `blind_2`, ..., in this order:
+blind_1 size of an m-ovoid; blind_2 Lemma 2.1(a); blind_3 Lemma 2.1(b); blind_4 orbit congruence; blind_5 fixed line congruence; blind_6 involution with no fixed point gives m even; blind_7 the arithmetic statement (b) for involutions of type (I1); blind_8 the arithmetic statement (c) for involutions of type (I2); blind_9 the order-p identities and arithmetic conclusion; blind_10 the type-(4)/(2,2)+ arithmetic statement; blind_11 the type-(2,2)- arithmetic statement; blind_12 the S1/S3 congruence statement; blind_13 the C2 divisibility statement; blind_14 the array row total; blind_15 the array total size; blind_16 the regular-system count. Each statement must be preceded by a comment line naming the item. Do not mention any paper, author, or code repository. Reply with the Lean code block only, then one short paragraph listing any ambiguity you had to resolve.
+
+TEXT:
+
+Counting and congruence statements for m-ovoids: a self-contained extract.
+
+An abstract frame: q is a natural number with 2 <= q. There are finite types Pt (points),
+Line (lines) and Hyp (hyperbolic lines). A relation "on" says when a point lies on a line.
+Each line has q+1 points; each point lies on q+1 lines. A symmetric relation "col" is
+collinearity, reflexive, with col P Q iff P and Q lie on a common line; two distinct
+collinear points lie on a unique line (both on it); and for a point P not on a line l there is
+exactly one point of l collinear with P. There are (q+1)(q^2+1) points and (q+1)(q^2+1)
+lines. Each hyperbolic line H is a set hypPts H of q+1 points, any two of which are not
+collinear (for distinct points). There is a polarity polar on Hyp with polar (polar H) = H,
+with hypPts H and hypPts (polar H) disjoint, and for every point Y: Y is in hypPts (polar H)
+if and only if Y is collinear with every point of hypPts H. For every hyperbolic line H and
+every point Y, either Y lies in hypPts (polar H) or there is exactly one point X of hypPts H
+collinear with Y.
+
+An m-ovoid O is a finite set of points such that every line l meets O in exactly m points.
+The size of an m-ovoid is m(q^2+1).
+Lemma 2.1(a): for every point P, the number of points of O collinear with P (P included if P
+is in O) plus q*(1 if P in O else 0) equals m(q+1). Equivalently: n_P = m(q+1) - q*chi(P),
+where chi is the characteristic function of O.
+Lemma 2.1(b): for every hyperbolic line H, the number of points of O on H plus the number of
+points of O on the polar of H equals 2m.
+
+Orbit congruence (prime order): let p be a prime, let sigma be a permutation of a finite type
+X with sigma^p = id, and let A be a finite set of points with sigma(A) contained in A. Then
+the number of points of A fixed by sigma is congruent to |A| modulo p.
+
+Fixed line: if in addition sigma has prime order p and stabilises the m-ovoid O and a line l,
+then the number of points of O on l fixed by sigma is congruent to m modulo p. If sigma
+stabilises a hyperbolic line H and its polar and maps O to itself, then the number of points
+of O on H fixed by sigma, plus the number of points of O on the polar of H fixed by sigma, is
+congruent to 2m modulo p.
+
+Involutions: (a) if an involution (a permutation sigma with sigma^2 = id) has no fixed point,
+stabilises O and stabilises a line l, then m is even. (b) Suppose finite types X and Y of size
+q+1 with functions chiX : X -> N, chiY : Y -> N taking values <= 1; if chiX(x) + chiY(y) is
+congruent to m modulo 2 for all x, y, and the sum of chiX plus the sum of chiY equals 2m, and
+q is odd, then: either m is even and the two sums are both 0 or both q+1, or m is odd and
+2m = q+1. (c) Suppose a bijection b : X -> Y with |X| = q+1, functions chiX, chiY with values
+<= 1, m odd, chiX(x) + chiY(b x) congruent to m modulo 2 for all x, and the two sums adding to
+2m; then 2m = q+1.
+
+Elements of order p: (a) For integers q, m and eps in {0,1}, put N1 = m(q-1)+eps,
+b = 2m - eps, n = m(q+1) - q*eps. Then (q^2 - N1)*b*(b-1) + N1*(b-q)*(b-q-1) minus
+(n(n-1) - (q+1)m(m-1)) equals m*q*(q^2 - 2q - 1 - m(q-3)) when eps = 0 (in the integer
+identity (q^2 - m(q-1))*(2m)*(2m-1) + m(q-1)*(2m-q)*(2m-q-1) - (m(q+1)*(m(q+1)-1) - (q+1)m(m-1)))
+and equals q*(q+1-m)*((q-3)m + 2) when eps = 1. Consequently, if q >= 3, 0 <= m <= q+1,
+eps in {0,1}, N1 = m(q-1)+eps, b = 2m-eps, n = m(q+1)-q*eps and the second-moment identity
+(q^2 - N1)*b*(b-1) + N1*(b-q)*(b-q-1) = n(n-1) - (q+1)m(m-1) holds (in the integers), then
+m = 0 or m = q+1. (b) If p >= 3, e in {0,1}, m <= p+1 and m is congruent to e modulo p, then
+m is 0, 1, p or p+1; and if 2 <= m <= p-1 the congruence is impossible. (c) If p >= 3 and
+c : iota -> N is a function on a finite type iota with |iota| = p+1, all values c(i) <= 2,
+2m is congruent to c(i) modulo p for all i, the sum of the c(i) equals 2m, and 2 <= m <= p-1,
+then 2m = p+1.
+
+Semisimple congruences: (S1/S3) if chi takes values <= 1, e1, e2 <= 1, and chi(x) + e1 and
+chi(x) + e2 are both congruent to m modulo a prime r >= 3 for all x, then e1 = e2, chi is
+constant, and m is congruent to e1 + chi(x0) modulo r. If a1+b1, a1+b2, a2+b1, a2+b2 are all
+congruent to m modulo r for numbers <= 1, then a1 = a2, b1 = b2 and m is congruent to a1 + b1
+modulo r. (C2) If a prime r is not 2 and r divides 2m, then r divides m.
+
+Arrays: for q >= 2, an array has entries a : Fin(q+1) -> N, b : Fin 2 -> N, t : Fin(q+1) ->
+Fin(2(q-1)) -> N. For a row i, let colSum(t i, p) be the sum of t(i,c) over those c whose
+residue mod 2 equals p. Row equations: a(i) + b(e) + colSum(t i, (e + i) mod 2) = m for all
+i and e in {0,1}. From the two row equations of one row: sum_c t(i,c) + 2 a(i) + b(0) + b(1)
+= 2m. If additionally 2X = q+1 and sum_i a(i) + X(b(0)+b(1)) = 2m, then
+sum_i a(i) + X(b(0)+b(1)) + X * sum_{i,c} t(i,c) = m(q^2+1).
+
+Regular systems: for an m-ovoid O, let regCount O be, on a line l (a point of the Klein
+quadric), twice the number of points of O on l, and, on a hyperbolic line H, the number of
+points of O on H plus the number of points of O on the polar of H. Then regCount O = 2m at
+every t.i. line and every hyperbolic line.
