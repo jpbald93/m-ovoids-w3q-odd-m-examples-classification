@@ -8,7 +8,8 @@ Lean commit `8082858`; battery records at the first pin `fe38dea`).
 * `GATE.md`, `SCOUT.md` — the stage-0 prior-art gate on the frozen 43-row claim sheet and its search log.
 * `STATEMENT_SHEET.md` — every numbered result and its label (Lean, reproduced computation, solver output,
   cited, prose, open) and its Lean declaration.
-* `VERIFICATION.md` — the Lean battery (layers 1–9), layers 10–13, reproduced computations and what was not re-run.
+* `VERIFICATION.md` — the Lean battery (layers 1–9), layers 10–15, reproduced computations and what was not re-run.
+* `LAYER14.md`, `LAYER15_CLAIMS.md` — the layer-14 restatement audit and the layer-15 claim-by-claim table from `GATE.md` (added 2026-12-22 on the final text).
 * `REPRO.md`, `records/repro/` — reproduction of the Paper B part of the shared supplement, with logs and SHA-256.
 * `LAYER13_BLIND.md`, `layer13/`, `records/PaperMOvoidBBlind.lean` — the blind re-formalisation (writer: a
   model that wrote neither the Lean nor the reviews; extract, prompt, reply, timing).

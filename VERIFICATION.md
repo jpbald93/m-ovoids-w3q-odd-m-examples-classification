@@ -73,7 +73,7 @@ output.
   It also builds W(3,9) in the model E ⊕ E from the definitions (820 points, 820 t.i. lines, 6642 hyperbolic lines computed as polar intersections) and finds the six hyperbolic-line distributions (351,815,1330,1650), (321,885,1320,1590), (291,935,1390,1410), (306,935,1255,1650), (331,865,1310,1630), (361,755,1480,1450), equal to the six printed lists. Log: `checks/independent_check.log`; final line INDEPENDENT CHECK OK. In the same run g has projective order 17 with g¹⁷ = −I at q = 13 and order 29 with g²⁹ = I at q = 17.
 - No re-run contradicted its claim. Two census runs ended without a solution within the time limit (598 of 600 succeeded; frequencies 96, 91, 108, 109, 103, 91 against the paper's 97, 91, 109, 109, 103, 91 — the two experiments are reported separately in `REPRO.md`); this does not bear on Theorem 9.2. `checks/check_paper_tables.py` confirms that the printed data of Tables 4, 5 and 7 in `PAPER.md` are identical to the data of the supplement's `paperB.tex` (log `checks/check_paper_tables.log`).
 
-## Layers 10–13
+## Layers 10–15
 
 - Layer 10: `Bridge.lean`, seven bridge lemmas; gate REQUIRED 33 declarations.
 - Layer 11: `check_paper_format.py --lean-tree lean` anchors 28/28 resolve to declaration lines;
@@ -96,3 +96,19 @@ is not a proof), layer 8 is a witness search (its completed pass returns 12 SAT-
 layers 1–8 shows that the formal statements mean what the prose says; layers 9–13 narrow this gap
 without closing it. The Lean forms of the collineation theorems are the congruences and arithmetic
 conclusions stated in `STATEMENT_SHEET.md`; the group-theoretic deductions are prose.
+
+## Layers 14 and 15 (2026-12-22)
+
+Run on the final r10 text (`PAPER.md` sha256 `66266025…`, 33 pp). `LAYER14.md` is the restatement
+audit: every numbered statement (Theorems 1.1(a)–(c), 1.2(a)–(c), 1.3(a),(b), 1.4(a),(b), 5.1, 5.3,
+6.2, 8.2, 8.4, 9.2; Corollaries 4.3, 5.4, 6.3, 9.3, 10.1, 10.2; Lemmas 2.1(a)–(c), 2.2, 3.1, 4.1;
+Proposition 6.1; Remarks 4.4, 5.2, 5.5; Proposition 8.1, 8.3, 8.5, 8.6, 9.1, 9.4, 9.5; Tables 1–7)
+against its Lean declaration, prose proof, cited source or reproduced computation, with the arithmetic
+recomputed (cardinalities 246/850/2030, orbit counts 50·17, 70·29, line counts 2380/5220/820, Lemma
+2.1(c)'s two identities, Theorem 5.1's polynomial differences, Theorem 5.3/6.2 arithmetic,
+Proposition 8.1(d)'s hyperbolic-line list 6642 lines / 19926 incidences, Proposition 9.4's 15+60+6
+lines, Proposition 9.5's 600/598 frequency sums). `LAYER15_CLAIMS.md` is the claim-by-claim table from
+`GATE.md` (REFRAME; 43 rows; `EXISTS-FULL`: C7 [3]/[4], C8 [4, Thm 4.3], C10 Payne–Thas [11];
+`EXISTS-PARTIAL`: C12, C21, C30, C37, C38, C42, C43; the rest `NONE-FOUND`; no priority claim for
+Theorems 4.2–6.2, [6] not read). No mathematical finding; the Lean tree and the paper text are unchanged
+(the frozen §13 names layers 10–13; adding 14–15 there would be a text edit and a PDF rebuild).
